@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# HiTechCloud Mail (added by HiTechCloud; not in upstream Nimbra).
+# HiTechCloud Mail (added by HiTechCloud; not in upstream HiTechCloud Mail).
 #
 # A tag like v0.1.0-hitechcloud.1 builds the release APK and publishes a GitHub Release
 # with it. No HiTechCloud release keystore is in CI yet, so the release carries:
@@ -75,8 +75,8 @@ jobs:
           VERSION: ${{ steps.apk.outputs.version }}
         run: |
           cat > notes.md <<EOF
-          HiTechCloud Mail for Android $VERSION, a modified version of Nimbra for Android
-          (https://github.com/nimbra-mail/android), rebranded by HiTechCloud. GPL-3.0-or-later:
+          HiTechCloud Mail for Android $VERSION, a modified version of HiTechCloudMail for Android
+          (https://github.com/hitechcloudvn/hitechcloud-mail-android), rebranded by HiTechCloud. GPL-3.0-or-later:
           the source is this tag. See NOTICE and CHANGES-HITECHCLOUD.md.
 
           **Not signed with a HiTechCloud release key** (none is set up yet):

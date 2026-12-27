@@ -50,7 +50,7 @@ object SampleFiles {
         val stamp = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'").withZone(ZoneOffset.UTC)
         val lines = listOf(
             "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HiTechCloud Mail//Sample//EN", "METHOD:REQUEST",
-            "BEGIN:VEVENT", "UID:offsite-dinner@hitechcloud-mail.sample", "DTSTAMP:${stamp.format(Instant.ofEpochMilli(atMs))}",
+            "BEGIN:VEVENT", "UID:offsite-dinner@hitechcloudmail.sample", "DTSTAMP:${stamp.format(Instant.ofEpochMilli(atMs))}",
             "DTSTART:${stamp.format(start)}", "DTEND:${stamp.format(end)}", "SUMMARY:$title",
             "LOCATION:Alfama, Lisbon", "DESCRIPTION:Dinner at eight for the whole team.",
             "ORGANIZER;CN=Ana Petrović:mailto:ana@northwind.studio",

@@ -203,7 +203,7 @@
     <string name="inbox_type_default">Standard</string>
     <string name="inbox_type_starred_first">Stjernemarkerede først</string>
     <string name="notification_sound">Notifikationslyd</string>
-    <string name="sound_hitechcloud_mail_chime">HiTechCloudMail-klokke (standard)</string>
+    <string name="sound_hitechcloud_mail_chime">HiTechCloud Mail-klokke (standard)</string>
     <string name="sound_classic_bell">Klassisk klokke</string>
     <string name="sound_gentle_ping">Blid ping</string>
     <string name="sound_subtle_chord">Diskret akkord</string>

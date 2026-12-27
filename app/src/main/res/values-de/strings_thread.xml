@@ -134,7 +134,7 @@
     <string name="shows_hidden_messages">Zeigt die ausgeblendeten Nachrichten</string>
     <string name="full_link">Vollständiger Link</string>
     <string name="event_all_day">Ganztägig</string>
-    <string name="copy_hitechcloud_mail_link">HiTechCloudMail-Link kopieren</string>
+    <string name="copy_hitechcloud_mail_link">HiTechCloud Mail-Link kopieren</string>
     <string name="link_copied">Link kopiert</string>
     <string name="link_not_found">HiTechCloud Mail hat diese E-Mail in deinen Konten nicht gefunden.</string>
     <string name="link_not_understood">HiTechCloud Mail kann diesen Link nicht öffnen.</string>

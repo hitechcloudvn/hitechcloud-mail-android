@@ -14,7 +14,7 @@
     <string name="send_from_footnote">Përdoret te Të gjitha kutitë hyrëse dhe për lidhjet nga aplikacione të tjera. Në një llogari të vetme, përdoret adresa e saj.</string>
     <string name="app_header">APLIKACIONI</string>
     <string name="privacy_and_security">Privatësia dhe siguria</string>
-    <string name="about">Rreth HiTechCloudMail-s</string>
+    <string name="about">Rreth HiTechCloud Mail-s</string>
     <string name="settings_footnote">Posta dhe hyrjet mbeten në këtë telefon, të enkriptuara.</string>
     <string name="seconds_10">10 sekonda</string>
     <string name="seconds_30">30 sekonda</string>
@@ -183,7 +183,7 @@
     <string name="fact_only_needs">Vetëm sa i duhet</string>
     <string name="fact_only_needs_detail">HiTechCloud Mail kërkon leje për të lexuar, organizuar dhe dërguar. Për fshirjen përgjithmonë pyet një herë.</string>
     <string name="fact_shown_safely">Posta shfaqet në mënyrë të sigurt</string>
-    <string name="fact_shown_safely_detail">Skriptet nuk ekzekutohen kurrë dhe lidhjet e uebit hapen jashtë HiTechCloudMail-s. Imazhet në distancë, që mund t’u tregojnë dërguesve se e hapët postën e tyre, janë zgjedhja juaj te Preferencat › Pamja.</string>
+    <string name="fact_shown_safely_detail">Skriptet nuk ekzekutohen kurrë dhe lidhjet e uebit hapen jashtë HiTechCloud Mail-s. Imazhet në distancë, që mund t’u tregojnë dërguesve se e hapët postën e tyre, janë zgjedhja juaj te Preferencat › Pamja.</string>
     <string name="version_and_engine">Versioni %1$s · Motori %2$s</string>
     <string name="visit_website">Vizito faqen</string>
     <string name="privacy">Privatësia</string>

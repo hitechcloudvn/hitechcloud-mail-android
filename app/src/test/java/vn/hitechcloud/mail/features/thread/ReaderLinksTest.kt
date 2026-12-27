@@ -24,7 +24,7 @@ class ReaderLinksTest {
     }
 
     @Test fun aLinkToAnEmailIsTappedWithItsWholeAddress() {
-        for (link in listOf("hitechcloud-mail://message/%3Ca@x.test%3E", "hitechcloudmail:message/a@x.test", "https://hitechcloud.vn")) {
+        for (link in listOf("hitechcloud-mail://message/%3Ca@x.test%3E", "hitechcloud-mail:message/a@x.test", "https://hitechcloud.vn")) {
             val opened = mutableListOf<String>()
             val found = links(link, opened).single()
             found.linkInteractionListener!!.onClick(found)
