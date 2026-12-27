@@ -291,6 +291,24 @@ val AppPasswordProvider.helpUrl: String
          '        disable += "InvalidFragmentVersionForActivityResult"\n'
          "    }\n\n"
          "    buildFeatures {\n")
+    # NewApi is fatal: a call above minSdk 29 crashes on Android 10-13.
+    edit(root, "app/build.gradle.kts",
+         '        disable += "InvalidFragmentVersionForActivityResult"\n',
+         '        disable += "InvalidFragmentVersionForActivityResult"\n'
+         "        // A call above minSdk crashes on older Android: fail the build (lintVitalRelease).\n"
+         '        fatal += "NewApi"\n')
+    # LocalDate.ofInstant is API 34; upstream's isToday called it with minSdk 29.
+    edit(root, "app/src/main/java/vn/hitechcloud/mail/model/Display.kt",
+         "== LocalDate.ofInstant(now, zone)", "== now.atZone(zone).toLocalDate()")
+    edit(root, "app/src/main/java/vn/hitechcloud/mail/model/Display.kt",
+         "import java.time.LocalDate\n", "", optional=True)
+    # canScheduleExactAlarms is API 31: before Android 12 exact alarms need no permission.
+    edit(root, "app/src/main/java/vn/hitechcloud/mail/background/SnoozeAlarms.kt",
+         "            if (alarms.canScheduleExactAlarms()) {",
+         "            // Before Android 12 exact alarms need no permission (canScheduleExactAlarms is API 31).\n"
+         "            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) {")
+    edit(root, "app/src/main/java/vn/hitechcloud/mail/background/SnoozeAlarms.kt",
+         "import android.content.Intent\n", "import android.content.Intent\nimport android.os.Build\n")
     # The launcher icon: the adaptive one icons.py writes, round too.
     edit(root, "app/src/main/AndroidManifest.xml",
          '        android:icon="@mipmap/ic_launcher"\n',
