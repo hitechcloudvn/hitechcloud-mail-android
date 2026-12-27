@@ -302,6 +302,13 @@ val AppPasswordProvider.helpUrl: String
          "== LocalDate.ofInstant(now, zone)", "== now.atZone(zone).toLocalDate()")
     edit(root, "app/src/main/java/vn/hitechcloud/mail/model/Display.kt",
          "import java.time.LocalDate\n", "", optional=True)
+    # canScheduleExactAlarms is API 31: before Android 12 exact alarms need no permission.
+    edit(root, "app/src/main/java/vn/hitechcloud/mail/background/SnoozeAlarms.kt",
+         "            if (alarms.canScheduleExactAlarms()) {",
+         "            // Before Android 12 exact alarms need no permission (canScheduleExactAlarms is API 31).\n"
+         "            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) {")
+    edit(root, "app/src/main/java/vn/hitechcloud/mail/background/SnoozeAlarms.kt",
+         "import android.content.Intent\n", "import android.content.Intent\nimport android.os.Build\n")
     # The launcher icon: the adaptive one icons.py writes, round too.
     edit(root, "app/src/main/AndroidManifest.xml",
          '        android:icon="@mipmap/ic_launcher"\n',
