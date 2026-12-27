@@ -42,7 +42,9 @@ can be made again after an upstream merge.
    4. Help, website, privacy and support links go to https://hitechcloud.vn,
       https://hitechcloud.vn/chinh-sach-bao-mat/ and https://support.hitechcloud.vn;
       repository links go to github.com/hitechcloudvn.
-   5. Upstream's sample people's company addresses become `@example.com`.
+   5. "How to make an app password" links go to Google's, Yahoo's, AOL's and Apple's own
+      help pages (upstream linked its own help site).
+   6. Upstream's sample people's company addresses become `@example.com`.
 6. **CI and releases.** CI also lints and builds the release APK. A tag `v*-hitechcloud.*`
    runs `.github/workflows/release.yml`, which publishes the release APK unsigned, the
    same APK signed with a throwaway debug key for testing, and, once the repository has the

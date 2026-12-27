@@ -164,7 +164,7 @@ def desktop(root: Path):
 ANDROID_CORE_VERSION = "0.1.132-hitechcloud.1"
 # HiTechCloudMailCoreAndroid.zip of that release (hitechcloud-mail-desktop-core): set by
 # hand after the core release, as upstream does. Empty: CI builds the engine from core's main.
-ANDROID_CORE_SHA256 = "@@CORE_SHA256@@"
+ANDROID_CORE_SHA256 = "2a5c3e78bf762a5e5c8e57b6e9461ce6db973e52687973aa6075ee08cafb8e3e"
 
 README_BANNER = """<!-- hitechcloud:keep -->
 > **HiTechCloud Mail for Android** is a modified version of
@@ -232,6 +232,43 @@ def android(root: Path):
           path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
 """)
+    # App passwords: each provider's own help page (upstream's help site is gone).
+    edit(root, "app/src/main/java/vn/hitechcloud/mail/engine/AppPasswordHelp.kt",
+         """/** The help page's section on making an app password with this provider. */
+val AppPasswordProvider.helpUrl: String
+    get() {
+        val section = when (this) {
+            AppPasswordProvider.GOOGLE -> "gmail"
+            AppPasswordProvider.YAHOO -> "yahoo"
+            AppPasswordProvider.AOL -> "aol"
+            AppPasswordProvider.APPLE -> "icloud"
+        }
+        return "https://support.hitechcloud.vn$section"
+    }""",
+         """/** The provider's own help page on making an app password. */
+val AppPasswordProvider.helpUrl: String
+    get() = when (this) {
+        AppPasswordProvider.GOOGLE -> "https://support.google.com/accounts/answer/185833"
+        AppPasswordProvider.YAHOO -> "https://help.yahoo.com/kb/SLN15241.html"
+        AppPasswordProvider.AOL -> "https://help.aol.com/articles/Create-and-manage-app-password"
+        AppPasswordProvider.APPLE -> "https://support.apple.com/102654"
+    }""")
+    edit(root, "app/src/test/java/vn/hitechcloud/mail/model/ImapSetupTest.kt",
+         'assertEquals("https://support.hitechcloud.vn$section", refusal.help)',
+         'assertEquals(PROVIDER_HELP.getValue(section), refusal.help)')
+    edit(root, "app/src/test/java/vn/hitechcloud/mail/model/ImapSetupTest.kt",
+         "    @Test fun anAppPasswordSaysHowPerProvider() {",
+         """    private val PROVIDER_HELP = mapOf(
+        "gmail" to "https://support.google.com/accounts/answer/185833",
+        "yahoo" to "https://help.yahoo.com/kb/SLN15241.html",
+        "aol" to "https://help.aol.com/articles/Create-and-manage-app-password",
+        "icloud" to "https://support.apple.com/102654",
+    )
+
+    @Test fun anAppPasswordSaysHowPerProvider() {""")
+    # The link scheme is hitechcloud-mail (the engine's), not the lone identifier.
+    edit(root, "app/src/main/java/vn/hitechcloud/mail/model/AppModelLinks.kt",
+         '.equals("hitechcloudmail", ignoreCase = true)', '.equals("hitechcloud-mail", ignoreCase = true)')
     # The launcher icon: the adaptive one icons.py writes, round too.
     edit(root, "app/src/main/AndroidManifest.xml",
          '        android:icon="@mipmap/ic_launcher"\n',

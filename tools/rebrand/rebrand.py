@@ -107,6 +107,11 @@ URL_RULES = [
     (r"https?://nimbra\.me/downloads?\b/?", RELEASES + "/latest"),
     (r"\[Discord\]\(https?://nimbra\.me/discord/?\)", f"[HiTechCloud Support]({SUPPORT})"),
     (r"https?://nimbra\.me/discord\b/?", SUPPORT),
+    # Making an app password: each provider's own help page.
+    (r"https?://nimbra\.me/help/app-passwords#gmail\b", "https://support.google.com/accounts/answer/185833"),
+    (r"https?://nimbra\.me/help/app-passwords#yahoo\b", "https://help.yahoo.com/kb/SLN15241.html"),
+    (r"https?://nimbra\.me/help/app-passwords#aol\b", "https://help.aol.com/articles/Create-and-manage-app-password"),
+    (r"https?://nimbra\.me/help/app-passwords#icloud\b", "https://support.apple.com/102654"),
     (r"https?://nimbra\.me/help\b[\w/.#?=-]*", SUPPORT),
     (r"https?://nimbra\.me/privacy\b/?", PRIVACY),
     (r"https?://nimbra\.me/terms\b/?", TERMS),
