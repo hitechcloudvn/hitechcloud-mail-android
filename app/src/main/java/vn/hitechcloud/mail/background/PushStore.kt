@@ -26,7 +26,7 @@ import kotlinx.serialization.json.Json
 object PushConfig {
     // HiTechCloud Mail: no push server runs at this address yet, so push stays off until
     // one is deployed (and Firebase is set up for the build). See CHANGES-HITECHCLOUD.md.
-    const val SERVER_URL = "https://push.mail.hitechcloud.vn"
+    const val SERVER_URL = "https://push-mail.hitechcloud.vn"
 
     /** The device is registered again at least this often (the server allows 30 registrations a day, accounts included). */
     const val DEVICE_INTERVAL_MS = 24 * 3_600_000L

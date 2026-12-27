@@ -32,18 +32,23 @@ can be made again after an upstream merge.
    release `v0.1.132-hitechcloud.1` (`HiTechCloudMailCoreAndroid.zip`, pinned by SHA-256 in
    `gradle.properties`).
 5. **Servers and links.** Nothing points at upstream's servers any more:
-   1. Push: the push server address is `https://push.mail.hitechcloud.vn`, which does not
-      exist yet, so push stays off (it also needs Firebase, which this build has not got).
-   2. Usage counts (PostHog), Firebase, Google and Microsoft sign-in only turn on in a build
-      given HiTechCloud's own keys and client ids; the CI builds have none.
-   3. Help, website, privacy and support links go to https://hitechcloud.vn,
+   1. Push: the push server address is `https://push-mail.hitechcloud.vn`, where no server
+      runs yet, so push stays off (it also needs Firebase, which this build has not got).
+   2. No Google or Microsoft OAuth client is built in: Gmail and Outlook sign-in are to come
+      through HiTechCloud's own sign-in (IAM), which has no flow for this app yet, so those
+      two sign-ins stay off. IMAP/SMTP and JMAP accounts work without them.
+   3. Usage counts (PostHog) and Firebase only turn on in a build given HiTechCloud's own
+      keys; the CI builds have none.
+   4. Help, website, privacy and support links go to https://hitechcloud.vn,
       https://hitechcloud.vn/chinh-sach-bao-mat/ and https://support.hitechcloud.vn;
       repository links go to github.com/hitechcloudvn.
-   4. Upstream's sample people's company addresses become `@example.com`.
+   5. Upstream's sample people's company addresses become `@example.com`.
 6. **CI and releases.** CI also lints and builds the release APK. A tag `v*-hitechcloud.*`
-   runs `.github/workflows/release.yml`, which publishes the release APK unsigned, and the
-   same APK signed with a throwaway debug key for testing. No HiTechCloud release key is
-   set up yet. `CODEOWNERS` names HiTechCloud's maintainer.
+   runs `.github/workflows/release.yml`, which publishes the release APK unsigned, the
+   same APK signed with a throwaway debug key for testing, and, once the repository has the
+   `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD` and
+   `ANDROID_KEY_ALIAS` secrets, one signed with HiTechCloud's own key (self-signed by
+   HiTechCloud, not Google Play's app signing). `CODEOWNERS` names HiTechCloud's maintainer.
 7. **Notices.** NOTICE, this file, and a notice at the top of README.md.
 
 ## Keeping up with upstream

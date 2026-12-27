@@ -239,10 +239,10 @@ def android(root: Path):
     # No push server is run for HiTechCloud Mail yet (rebrand.py's PUSH_HOST does not
     # resolve): say so where the address is set.
     edit(root, "app/src/main/java/vn/hitechcloud/mail/background/PushStore.kt",
-         '    const val SERVER_URL = "https://push.mail.hitechcloud.vn"',
+         '    const val SERVER_URL = "https://push-mail.hitechcloud.vn"',
          '    // HiTechCloud Mail: no push server runs at this address yet, so push stays off until\n'
          '    // one is deployed (and Firebase is set up for the build). See CHANGES-HITECHCLOUD.md.\n'
-         '    const val SERVER_URL = "https://push.mail.hitechcloud.vn"')
+         '    const val SERVER_URL = "https://push-mail.hitechcloud.vn"')
 
 
 # --------------------------------------------------------------------------------------

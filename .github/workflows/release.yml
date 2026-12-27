@@ -2,13 +2,16 @@
 # HiTechCloud Mail (added by HiTechCloud; not in upstream HiTechCloud Mail).
 #
 # A tag like v0.1.0-hitechcloud.1 builds the release APK and publishes a GitHub Release
-# with it. No HiTechCloud release keystore is in CI yet, so the release carries:
+# with it. The release carries:
+#   hitechcloud-mail-android-<version>.apk               signed with HiTechCloud's own key,
+#                                                        when the ANDROID_KEYSTORE_BASE64,
+#                                                        ANDROID_KEYSTORE_PASSWORD,
+#                                                        ANDROID_KEY_PASSWORD and
+#                                                        ANDROID_KEY_ALIAS secrets are set
 #   hitechcloud-mail-android-<version>-unsigned.apk      the release build, NOT signed
 #   hitechcloud-mail-android-<version>-debug-signed.apk  the same, signed with this run's
 #                                                        throwaway Android debug key, only
 #                                                        to try it (not for distribution)
-# Once the keystore is added (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
-# secrets), a signed APK/AAB step can replace the debug-signed one.
 name: Release
 
 on:
@@ -50,6 +53,10 @@ jobs:
         id: apk
         env:
           TAG: ${{ github.ref_name }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           version="${TAG#v}"
           unsigned="$(ls app/build/outputs/apk/release/*.apk | head -1)"
@@ -60,11 +67,26 @@ jobs:
           apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
           zipalign="$(dirname "$apksigner")/zipalign"
           "$zipalign" -f -p 4 "$unsigned" out/aligned.apk
+          cp out/aligned.apk "out/hitechcloud-mail-android-$version-unsigned.apk.aligned"
           "$apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android \
             --key-pass pass:android --ks-key-alias androiddebugkey \
             --out "out/hitechcloud-mail-android-$version-debug-signed.apk" out/aligned.apk
           rm -f out/aligned.apk out/*.idsig
           "$apksigner" verify --print-certs "out/hitechcloud-mail-android-$version-debug-signed.apk" | head -3
+          # Signed with HiTechCloud's own key when the repository has it (self-signed by
+          # HiTechCloud, not Google Play's app signing).
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            "$apksigner" sign --ks "$RUNNER_TEMP/release.keystore" --ks-pass env:KEYSTORE_PASSWORD \
+              --key-pass env:KEY_PASSWORD --ks-key-alias "$KEY_ALIAS" \
+              --out "out/hitechcloud-mail-android-$version.apk" "out/hitechcloud-mail-android-$version-unsigned.apk.aligned"
+            rm -f "$RUNNER_TEMP/release.keystore" out/*.idsig
+            "$apksigner" verify "out/hitechcloud-mail-android-$version.apk"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+          rm -f out/*.aligned
           (cd out && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
@@ -73,22 +95,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
           VERSION: ${{ steps.apk.outputs.version }}
+          SIGNED: ${{ steps.apk.outputs.signed }}
         run: |
+          if [ "$SIGNED" = true ]; then
+            signed_row="| hitechcloud-mail-android-$VERSION.apk | Signed with HiTechCloud's own key (self-signed by HiTechCloud, not Google Play's app signing). Install this one. |"
+          else
+            signed_row="| (none) | No HiTechCloud signing key in this repository yet. |"
+          fi
           cat > notes.md <<EOF
-          HiTechCloud Mail for Android $VERSION, a modified version of HiTechCloudMail for Android
-          (https://github.com/hitechcloudvn/hitechcloud-mail-android), rebranded by HiTechCloud. GPL-3.0-or-later:
+          <!-- hitechcloud:keep -->
+          HiTechCloud Mail for Android $VERSION, a modified version of Nimbra for Android
+          (https://github.com/nimbra-mail/android), rebranded by HiTechCloud. GPL-3.0-or-later:
           the source is this tag. See NOTICE and CHANGES-HITECHCLOUD.md.
-
-          **Not signed with a HiTechCloud release key** (none is set up yet):
+          <!-- /hitechcloud:keep -->
 
           | File | What |
           | --- | --- |
+          $signed_row
           | hitechcloud-mail-android-$VERSION-unsigned.apk | The release build, unsigned: Android won't install it until it is signed. |
           | hitechcloud-mail-android-$VERSION-debug-signed.apk | The same build signed with a throwaway Android debug key, for testing only. Not for distribution; a later properly signed build will not update it in place (uninstall first). |
 
-          Google and Microsoft sign-in, push (Firebase) and usage counts are off in this
-          build: they need HiTechCloud's own client ids and servers, which are not set up.
-          IMAP/SMTP and JMAP accounts need none of them.
+          Gmail and Outlook sign-in are off in this build: no Google or Microsoft client is
+          built in; they are to come through HiTechCloud's own sign-in (IAM), not available yet.
+          Push (Firebase) and usage counts are off too. IMAP/SMTP and JMAP accounts need none
+          of them.
           EOF
           gh release create "$TAG" out/*.apk out/SHA256SUMS.txt --title "HiTechCloud Mail for Android $VERSION" \
             --notes-file notes.md --prerelease --verify-tag
