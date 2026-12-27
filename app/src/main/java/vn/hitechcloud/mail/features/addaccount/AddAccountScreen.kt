@@ -71,6 +71,7 @@ import vn.hitechcloud.mail.design.MicrosoftLogo
 import vn.hitechcloud.mail.design.HiTechCloudMailIcon
 import vn.hitechcloud.mail.design.HiTechCloudMailTextStyle
 import vn.hitechcloud.mail.design.HiTechCloudMailTheme
+import vn.hitechcloud.mail.engine.OAuthConfig
 import vn.hitechcloud.mail.engine.OAuthProvider
 
 /**
@@ -120,21 +121,29 @@ fun AddAccountScreen(
                         Modifier.padding(top = 32.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
+                        // Through HiTechCloud ID the sign-in is HiTechCloud's, not under Google's cap.
+                        val googleViaId = OAuthConfig.bundled.viaHitechcloudId(OAuthProvider.Google)
+                        val googleSignIn = OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW || googleViaId
                         ProviderCard(
-                            title = stringResource(R.string.add_account_google),
+                            title = stringResource(if (googleViaId) R.string.add_account_google_hitechcloud_id else R.string.add_account_google),
                             detail = stringResource(
-                                if (OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW) R.string.add_account_google_detail else R.string.add_account_google_app_password,
+                                when {
+                                    googleViaId -> R.string.add_account_google_hitechcloud_id_detail
+                                    googleSignIn -> R.string.add_account_google_detail
+                                    else -> R.string.add_account_google_app_password
+                                },
                             ),
                             isWorking = isSigningIn && signingIn == OAuthProvider.Google,
                             enabled = !isSigningIn,
-                            onClick = { if (OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW) signIn(OAuthProvider.Google) else onGmail() },
+                            onClick = { if (googleSignIn) signIn(OAuthProvider.Google) else onGmail() },
                             modifier = Modifier.arrival(arrived, order = 2),
                         ) {
                             Image(painterResource(R.drawable.ic_google), contentDescription = null, modifier = Modifier.size(22.dp))
                         }
+                        val microsoftViaId = OAuthConfig.bundled.viaHitechcloudId(OAuthProvider.Microsoft)
                         ProviderCard(
-                            title = stringResource(R.string.add_account_microsoft),
-                            detail = stringResource(R.string.add_account_microsoft_detail),
+                            title = stringResource(if (microsoftViaId) R.string.add_account_microsoft_hitechcloud_id else R.string.add_account_microsoft),
+                            detail = stringResource(if (microsoftViaId) R.string.add_account_microsoft_hitechcloud_id_detail else R.string.add_account_microsoft_detail),
                             isWorking = isSigningIn && signingIn == OAuthProvider.Microsoft,
                             enabled = !isSigningIn,
                             onClick = { signIn(OAuthProvider.Microsoft) },

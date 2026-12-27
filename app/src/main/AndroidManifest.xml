@@ -59,6 +59,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="hitechcloud-mail" />
             </intent-filter>
+            <!-- HiTechCloud ID's, for Gmail and Outlook signed in through it (vn.hitechcloud.mail:/oauth). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="vn.hitechcloud.mail" android:path="/oauth" />
+            </intent-filter>
             <!-- Microsoft's, to the redirect the iOS app registers too. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
