@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# HiTechCloud Mail (added by HiTechCloud; not in upstream HiTechCloud Mail).
+# hitechcloud:keep
+# HiTechCloud Mail (added by HiTechCloud; not in upstream Nimbra).
+# /hitechcloud:keep
 #
 # A tag like v0.1.0-hitechcloud.1 builds the release APK and publishes a GitHub Release
 # with it. The release carries:

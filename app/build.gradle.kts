@@ -97,8 +97,8 @@ android {
         // Android 10: android.net.DnsResolver, which discovery's MX lookups go through.
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0-hitechcloud.1"
+        versionCode = 2
+        versionName = "0.1.1-hitechcloud.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // The engine is built for phones and for the emulator on Intel and CI.
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
