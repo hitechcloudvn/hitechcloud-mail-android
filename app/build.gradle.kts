@@ -129,6 +129,11 @@ android {
         }
     }
 
+    lint {
+        // HiTechCloud Mail: MainActivity is a ComponentActivity, not a FragmentActivity.
+        disable += "InvalidFragmentVersionForActivityResult"
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true

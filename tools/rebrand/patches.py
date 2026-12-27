@@ -269,6 +269,15 @@ val AppPasswordProvider.helpUrl: String
     # The link scheme is hitechcloud-mail (the engine's), not the lone identifier.
     edit(root, "app/src/main/java/vn/hitechcloud/mail/model/AppModelLinks.kt",
          '.equals("hitechcloudmail", ignoreCase = true)', '.equals("hitechcloud-mail", ignoreCase = true)')
+    # The release build runs lint's fatal checks. InvalidFragmentVersionForActivityResult
+    # fires on MainActivity, a ComponentActivity (no fragments), because Firebase brings an
+    # old androidx.fragment in: a false positive upstream never met (its CI builds debug only).
+    edit(root, "app/build.gradle.kts", "    buildFeatures {\n",
+         "    lint {\n"
+         "        // HiTechCloud Mail: MainActivity is a ComponentActivity, not a FragmentActivity.\n"
+         '        disable += "InvalidFragmentVersionForActivityResult"\n'
+         "    }\n\n"
+         "    buildFeatures {\n")
     # The launcher icon: the adaptive one icons.py writes, round too.
     edit(root, "app/src/main/AndroidManifest.xml",
          '        android:icon="@mipmap/ic_launcher"\n',
