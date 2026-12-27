@@ -44,8 +44,23 @@ data class OAuthConfig(
             inboxCategories = true,
         )
 
+    /**
+     * Whether [provider] signs in through HiTechCloud ID: this build has no client of its own
+     * for it, so HiTechCloud's identity service holds the provider's sign-in and hands the
+     * engine short-lived tokens (hitechcloud-mail-core's `hitechcloud_id`).
+     */
+    fun viaHitechcloudId(provider: OAuthProvider): Boolean = when (provider) {
+        OAuthProvider.Google -> googleClientId == HITECHCLOUD_ID
+        OAuthProvider.Microsoft -> microsoftClientId == HITECHCLOUD_ID
+    }
+
     /** Where the provider's page sends the browser back, or null when it isn't set up. */
-    fun redirect(provider: OAuthProvider): OAuthRedirect? = when (provider) {
+    fun redirect(provider: OAuthProvider): OAuthRedirect? = when {
+        viaHitechcloudId(provider) -> OAuthRedirect(HITECHCLOUD_ID_SCHEME, "$HITECHCLOUD_ID_SCHEME:/oauth")
+        else -> ownRedirect(provider)
+    }
+
+    private fun ownRedirect(provider: OAuthProvider): OAuthRedirect? = when (provider) {
         OAuthProvider.Google -> googleClientId?.let {
             OAuthRedirect(googleRedirectScheme, "$googleRedirectScheme:/oauth2redirect")
         }
@@ -57,12 +72,17 @@ data class OAuthConfig(
 
     companion object {
         const val MICROSOFT_SCHEME = "msauth.vn.hitechcloud.mail"
+        /** The engine's client id for signing in through HiTechCloud ID (no provider client). */
+        const val HITECHCLOUD_ID = "hitechcloud-mail"
+        /** HiTechCloud ID's redirect for this app, registered at IAM: `vn.hitechcloud.mail:/oauth`. */
+        const val HITECHCLOUD_ID_SCHEME = "vn.hitechcloud.mail"
         private const val GOOGLE_SUFFIX = ".apps.googleusercontent.com"
         private val microsoftId = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 
+        /** This build's, where one not set signs in through HiTechCloud ID ([HITECHCLOUD_ID]). */
         val bundled: OAuthConfig = make(
-            google = BuildConfig.GOOGLE_CLIENT_ID,
-            microsoft = BuildConfig.MICROSOFT_CLIENT_ID,
+            google = BuildConfig.GOOGLE_CLIENT_ID.trim().ifEmpty { HITECHCLOUD_ID },
+            microsoft = BuildConfig.MICROSOFT_CLIENT_ID.trim().ifEmpty { HITECHCLOUD_ID },
             googleScheme = BuildConfig.GOOGLE_REDIRECT_SCHEME,
         )
 
@@ -70,13 +90,24 @@ data class OAuthConfig(
          * Keeps only ids of the right shape, so a typo turns sign-in off instead of stopping the
          * engine: Google's is `<number>-<id>.apps.googleusercontent.com`, its part before the
          * suffix only letters, digits and '-' (it becomes the redirect's scheme), Microsoft's a GUID.
+         * [HITECHCLOUD_ID] for either signs in through HiTechCloud ID.
          */
         fun make(google: String, microsoft: String, googleScheme: String) = OAuthConfig(
-            googleClientId = google.trim().takeIf { id ->
+            googleClientId = google.trim().let { id ->
                 val prefix = id.removeSuffix(GOOGLE_SUFFIX)
-                id.endsWith(GOOGLE_SUFFIX) && prefix.isNotEmpty() && prefix.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '-' }
+                when {
+                    id == HITECHCLOUD_ID -> id
+                    id.endsWith(GOOGLE_SUFFIX) && prefix.isNotEmpty() && prefix.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '-' } -> id
+                    else -> null
+                }
             },
-            microsoftClientId = microsoft.trim().takeIf { microsoftId.matches(it) },
+            microsoftClientId = microsoft.trim().let { id ->
+                when {
+                    id == HITECHCLOUD_ID -> id
+                    microsoftId.matches(id) -> id
+                    else -> null
+                }
+            },
             googleRedirectScheme = googleScheme,
         )
     }

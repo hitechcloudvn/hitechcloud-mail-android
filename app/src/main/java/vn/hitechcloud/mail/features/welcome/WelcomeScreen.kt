@@ -47,6 +47,7 @@ import vn.hitechcloud.mail.design.MicrosoftLogo
 import vn.hitechcloud.mail.design.HiTechCloudMailTextStyle
 import vn.hitechcloud.mail.design.HiTechCloudMailTheme
 import vn.hitechcloud.mail.design.ProviderButton
+import vn.hitechcloud.mail.engine.OAuthConfig
 import vn.hitechcloud.mail.engine.OAuthProvider
 
 /**
@@ -144,7 +145,9 @@ private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onO
     ) {
         // While Google reviews HiTechCloud Mail, a new Gmail account comes in with an app password
         // (`OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW`).
-        val google = { if (OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW) onSignIn(OAuthProvider.Google) else onGmail() }
+        // Through HiTechCloud ID the sign-in is HiTechCloud's, not under Google's cap.
+        val googleSignIn = OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW || OAuthConfig.bundled.viaHitechcloudId(OAuthProvider.Google)
+        val google = { if (googleSignIn) onSignIn(OAuthProvider.Google) else onGmail() }
         ProviderButton(stringResource(R.string.continue_with_google), google, enabled = !isSigningIn) {
             Image(painterResource(R.drawable.ic_google), contentDescription = null, modifier = Modifier.size(20.dp))
         }
