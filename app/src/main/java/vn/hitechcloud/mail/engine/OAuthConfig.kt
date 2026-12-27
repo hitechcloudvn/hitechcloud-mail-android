@@ -79,9 +79,10 @@ data class OAuthConfig(
         private const val GOOGLE_SUFFIX = ".apps.googleusercontent.com"
         private val microsoftId = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 
+        /** This build's, where one not set signs in through HiTechCloud ID ([HITECHCLOUD_ID]). */
         val bundled: OAuthConfig = make(
-            google = BuildConfig.GOOGLE_CLIENT_ID,
-            microsoft = BuildConfig.MICROSOFT_CLIENT_ID,
+            google = BuildConfig.GOOGLE_CLIENT_ID.trim().ifEmpty { HITECHCLOUD_ID },
+            microsoft = BuildConfig.MICROSOFT_CLIENT_ID.trim().ifEmpty { HITECHCLOUD_ID },
             googleScheme = BuildConfig.GOOGLE_REDIRECT_SCHEME,
         )
 
@@ -89,20 +90,20 @@ data class OAuthConfig(
          * Keeps only ids of the right shape, so a typo turns sign-in off instead of stopping the
          * engine: Google's is `<number>-<id>.apps.googleusercontent.com`, its part before the
          * suffix only letters, digits and '-' (it becomes the redirect's scheme), Microsoft's a GUID.
-         * None at all signs in through HiTechCloud ID ([HITECHCLOUD_ID]).
+         * [HITECHCLOUD_ID] for either signs in through HiTechCloud ID.
          */
         fun make(google: String, microsoft: String, googleScheme: String) = OAuthConfig(
             googleClientId = google.trim().let { id ->
                 val prefix = id.removeSuffix(GOOGLE_SUFFIX)
                 when {
-                    id.isEmpty() -> HITECHCLOUD_ID
+                    id == HITECHCLOUD_ID -> id
                     id.endsWith(GOOGLE_SUFFIX) && prefix.isNotEmpty() && prefix.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '-' } -> id
                     else -> null
                 }
             },
             microsoftClientId = microsoft.trim().let { id ->
                 when {
-                    id.isEmpty() -> HITECHCLOUD_ID
+                    id == HITECHCLOUD_ID -> id
                     microsoftId.matches(id) -> id
                     else -> null
                 }

@@ -29,8 +29,13 @@ class OAuthConfigTest {
         assertEquals("123-abcXYZ.apps.googleusercontent.com", OAuthConfig.make(" 123-abcXYZ.apps.googleusercontent.com ", "", scheme).googleClientId)
     }
 
-    @Test fun noneSignsInThroughHitechcloudId() {
-        val config = OAuthConfig.make("", " ", scheme)
+    @Test fun emptyIsNotSetUp() {
+        assertNull(OAuthConfig.make("", "", scheme).redirect(OAuthProvider.Google))
+        assertFalse(OAuthConfig.make("", "", scheme).viaHitechcloudId(OAuthProvider.Microsoft))
+    }
+
+    @Test fun itsClientIdSignsInThroughHitechcloudId() {
+        val config = OAuthConfig.make("hitechcloud-mail", " hitechcloud-mail ", scheme)
         for (provider in OAuthProvider.entries) {
             assertTrue(config.viaHitechcloudId(provider))
             assertEquals("vn.hitechcloud.mail:/oauth", config.redirect(provider)?.uri)
