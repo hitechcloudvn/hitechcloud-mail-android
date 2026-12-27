@@ -155,6 +155,8 @@ NAME_RULES = [
     (r"NIMBRA", UPPER),
     (r"Nimbra(?=[A-Za-z0-9_])", IDENT),
     (r"(?<=[A-Za-z0-9_])(?<!\\[ntr0])Nimbra", IDENT),
+    # A dotted name's last part (Android's Theme.Nimbra): an identifier.
+    (r"(?<=[A-Za-z0-9_]\.)Nimbra\b", IDENT),
     (r"Nimbra", "{D}"),
     (r"\bnimbra://", KEBAB + "://"),
     (r"\bnimbra::", SNAKE + "::"),

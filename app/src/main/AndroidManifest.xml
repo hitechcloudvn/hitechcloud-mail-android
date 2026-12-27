@@ -26,7 +26,7 @@
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
-        android:theme="@style/Theme.HiTechCloud Mail">
+        android:theme="@style/Theme.HiTechCloudMail">
 
         <activity
             android:name=".MainActivity"
