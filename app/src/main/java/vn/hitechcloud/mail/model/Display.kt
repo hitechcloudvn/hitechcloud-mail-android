@@ -2,7 +2,6 @@ package vn.hitechcloud.mail.model
 
 import vn.hitechcloud.mail.core.Account
 import java.time.Instant
-import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -92,7 +91,7 @@ object MailDate {
 
     /** Whether the message came today, for the TODAY and EARLIER sections. */
     fun isToday(timestampMs: Long, now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): Boolean =
-        Instant.ofEpochMilli(timestampMs).atZone(zone).toLocalDate() == LocalDate.ofInstant(now, zone)
+        Instant.ofEpochMilli(timestampMs).atZone(zone).toLocalDate() == now.atZone(zone).toLocalDate()
 
     private fun skeleton(skeleton: String, locale: Locale): String =
         android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton)

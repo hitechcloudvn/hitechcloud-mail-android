@@ -132,6 +132,8 @@ android {
     lint {
         // HiTechCloud Mail: MainActivity is a ComponentActivity, not a FragmentActivity.
         disable += "InvalidFragmentVersionForActivityResult"
+        // A call above minSdk crashes on older Android: fail the build (lintVitalRelease).
+        fatal += "NewApi"
     }
 
     buildFeatures {
