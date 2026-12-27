@@ -16,7 +16,7 @@ work = "2.12.0"
 firebaseMessaging = "26.0.3"
 # Foldables' hinge and posture (book, tabletop) for the two-column layout.
 window = "1.5.1"
-# The engine's Kotlin bindings (UniFFI) call into libnimbra_ffi.so through JNA.
+# The engine's Kotlin bindings (UniFFI) call into libhitechcloud_mail_ffi.so through JNA.
 jna = "5.19.1"
 junit = "4.13.2"
 testRunner = "1.7.0"

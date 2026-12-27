@@ -22,3 +22,6 @@ tasks/
 
 # Local notes, kept outside the repo
 CLAUDE.md
+
+# The rebrand tool's bytecode.
+__pycache__/

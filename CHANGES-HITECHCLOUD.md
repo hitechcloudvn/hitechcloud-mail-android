@@ -1,0 +1,63 @@
+# Changes made by HiTechCloud
+
+HiTechCloud Mail for Android is a modified version of
+[Nimbra for Android](https://github.com/nimbra-mail/android) by Luan Gjokaj and the Nimbra
+contributors (GPL-3.0-or-later, with the app store permission in APP_STORE_EXCEPTION.md).
+The full upstream history is kept in this repository. See [NOTICE](NOTICE).
+
+| | |
+| --- | --- |
+| Upstream | https://github.com/nimbra-mail/android |
+| Based on | `762980a13363b55177c1666f5bfba8e898661b11` (2026-12-27, upstream version 0.1.0) |
+| Modified by | Pho Tue Software Solutions JSC (HiTechCloud), https://hitechcloud.vn |
+| License of the changes | GPL-3.0-or-later, as the original |
+
+## 2026-12-27: v0.1.0-hitechcloud.1
+
+Every change below is made by `tools/rebrand/` (rebrand.py, patches.py, icons.py), so it
+can be made again after an upstream merge.
+
+1. **Name.** "Nimbra" becomes "HiTechCloud Mail" in every string people read (all
+   languages), and `HiTechCloudMail` / `hitechcloudmail` / `hitechcloud_mail` /
+   `hitechcloud-mail` in identifiers, resources, files and folders.
+2. **Package.** `applicationId` and `namespace` are `vn.hitechcloud.mail` (were
+   `com.riangle.nimbra`); the Kotlin packages are `vn.hitechcloud.mail.*`; the mail link
+   scheme is `hitechcloud-mail://`; Microsoft's redirect is `msauth.vn.hitechcloud.mail://auth`.
+3. **Icon.** The launcher icon (legacy mipmaps, adaptive and round icon, Play Store 512 px,
+   the in-app preview) is HiTechCloud's own logo (`tools/rebrand/brand/hitechcloud500.png`,
+   unchanged from hitechcloud.vn), scaled onto white. Upstream's icon and its showcase
+   picture are removed.
+4. **Engine.** The mail engine is HiTechCloud Mail's core,
+   [hitechcloud-mail-desktop-core](https://github.com/hitechcloudvn/hitechcloud-mail-desktop-core),
+   release `v0.1.132-hitechcloud.1` (`HiTechCloudMailCoreAndroid.zip`, pinned by SHA-256 in
+   `gradle.properties`).
+5. **Servers and links.** Nothing points at upstream's servers any more:
+   1. Push: the push server address is `https://push.mail.hitechcloud.vn`, which does not
+      exist yet, so push stays off (it also needs Firebase, which this build has not got).
+   2. Usage counts (PostHog), Firebase, Google and Microsoft sign-in only turn on in a build
+      given HiTechCloud's own keys and client ids; the CI builds have none.
+   3. Help, website, privacy and support links go to https://hitechcloud.vn,
+      https://hitechcloud.vn/chinh-sach-bao-mat/ and https://support.hitechcloud.vn;
+      repository links go to github.com/hitechcloudvn.
+   4. Upstream's sample people's company addresses become `@example.com`.
+6. **CI and releases.** CI also lints and builds the release APK. A tag `v*-hitechcloud.*`
+   runs `.github/workflows/release.yml`, which publishes the release APK unsigned, and the
+   same APK signed with a throwaway debug key for testing. No HiTechCloud release key is
+   set up yet. `CODEOWNERS` names HiTechCloud's maintainer.
+7. **Notices.** NOTICE, this file, and a notice at the top of README.md.
+
+## Keeping up with upstream
+
+```sh
+git remote add upstream https://github.com/nimbra-mail/android.git   # once
+git fetch upstream
+git switch -c sync-upstream origin/main
+git merge upstream/main            # conflicts: take upstream's side, the tool redoes ours
+python3 tools/rebrand/rebrand.py android --icons   # needs Pillow for --icons
+python3 tools/rebrand/rebrand.py android --check   # exits 0 when nothing is left
+grep -rniE 'nimbr|riangle' . --exclude-dir=.git    # only notices and credits remain
+```
+
+Then add a section above for the new version, open a pull request and merge it when CI is
+green. If upstream moved to a newer core, release the matching core first and set
+`ANDROID_CORE_VERSION` / `ANDROID_CORE_SHA256` in `tools/rebrand/patches.py`.

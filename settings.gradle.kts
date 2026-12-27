@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "nimbra-android"
+rootProject.name = "hitechcloud-mail-android"
 include(":app")

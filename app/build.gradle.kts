@@ -10,11 +10,11 @@ plugins {
 }
 
 // Local settings, never committed (local.properties is gitignored):
-//   nimbra.core=local                  the engine from ../core (scripts/local-core.sh on)
-//   nimbra.googleClientId=…            Google sign-in (docs/development.md)
-//   nimbra.microsoftClientId=…         Microsoft sign-in
-//   nimbra.gmailTopic=projects/<id>/topics/gmail-push   Gmail's push topic (not a secret)
-//   nimbra.firebase.projectId=… .appId=… .apiKey=… .senderId=…   push through FCM
+//   hitechcloudmail.core=local                  the engine from ../core (scripts/local-core.sh on)
+//   hitechcloudmail.googleClientId=…            Google sign-in (docs/development.md)
+//   hitechcloudmail.microsoftClientId=…         Microsoft sign-in
+//   hitechcloudmail.gmailTopic=projects/<id>/topics/gmail-push   Gmail's push topic (not a secret)
+//   hitechcloudmail.firebase.projectId=… .appId=… .apiKey=… .senderId=…   push through FCM
 //   (or app/google-services.json, gitignored too; without either, push is off)
 val local = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
@@ -26,21 +26,21 @@ fun clientId(key: String): String =
 
 /**
  * The anonymous usage counts' PostHog key (write-only), for release builds only, as the iOS
- * and Mac releases get it: NIMBRA_POSTHOG_KEY from the environment or a Gradle property, else
- * ~/.config/nimbra/build.env. Empty, nothing is counted (any build you make yourself).
+ * and Mac releases get it: HITECHCLOUD_MAIL_POSTHOG_KEY from the environment or a Gradle property, else
+ * ~/.config/hitechcloud-mail/build.env. Empty, nothing is counted (any build you make yourself).
  */
 fun posthogKey(): String {
-    val given = providers.environmentVariable("NIMBRA_POSTHOG_KEY").orNull
-        ?: providers.gradleProperty("NIMBRA_POSTHOG_KEY").orNull
-        ?: File(System.getProperty("user.home"), ".config/nimbra/build.env").takeIf { it.isFile }
-            ?.readLines()?.lastOrNull { it.startsWith("NIMBRA_POSTHOG_KEY=") }
+    val given = providers.environmentVariable("HITECHCLOUD_MAIL_POSTHOG_KEY").orNull
+        ?: providers.gradleProperty("HITECHCLOUD_MAIL_POSTHOG_KEY").orNull
+        ?: File(System.getProperty("user.home"), ".config/hitechcloud-mail/build.env").takeIf { it.isFile }
+            ?.readLines()?.lastOrNull { it.startsWith("HITECHCLOUD_MAIL_POSTHOG_KEY=") }
             ?.substringAfter('=')
     return given?.trim()?.trim('"', '\'')?.takeIf { Regex("^phc_[A-Za-z0-9]+$").matches(it) } ?: ""
 }
 
 /**
- * The Firebase app push (FCM) runs on: from local.properties' nimbra.firebase.*, else the
- * gitignored app/google-services.json (its first client for com.riangle.nimbra). Not secrets
+ * The Firebase app push (FCM) runs on: from local.properties' hitechcloudmail.firebase.*, else the
+ * gitignored app/google-services.json (its first client for vn.hitechcloud.mail). Not secrets
  * (they ship in the app), but kept out of the repo with the rest of a build's own setup. All
  * four of the right shape, or none: then the build has no push and the app checks in the
  * background, as for IMAP. No Google Services plugin: the app sets Firebase up itself.
@@ -48,7 +48,7 @@ fun posthogKey(): String {
 data class FirebaseSetup(val projectId: String, val appId: String, val apiKey: String, val senderId: String)
 
 fun firebaseSetup(): FirebaseSetup? {
-    fun prop(key: String) = local.getProperty("nimbra.firebase.$key")?.trim().orEmpty()
+    fun prop(key: String) = local.getProperty("hitechcloudmail.firebase.$key")?.trim().orEmpty()
     var setup = FirebaseSetup(prop("projectId"), prop("appId"), prop("apiKey"), prop("senderId"))
     val json = file("google-services.json")
     if (setup.projectId.isEmpty() && json.isFile) {
@@ -56,7 +56,7 @@ fun firebaseSetup(): FirebaseSetup? {
         val root = groovy.json.JsonSlurper().parse(json) as Map<String, Any?>
         val info = root["project_info"] as? Map<String, Any?> ?: emptyMap()
         val client = (root["client"] as? List<Map<String, Any?>>).orEmpty().firstOrNull { client ->
-            ((client["client_info"] as? Map<*, *>)?.get("android_client_info") as? Map<*, *>)?.get("package_name") == "com.riangle.nimbra"
+            ((client["client_info"] as? Map<*, *>)?.get("android_client_info") as? Map<*, *>)?.get("package_name") == "vn.hitechcloud.mail"
         }
         setup = FirebaseSetup(
             projectId = info["project_id"]?.toString().orEmpty(),
@@ -74,31 +74,31 @@ fun firebaseSetup(): FirebaseSetup? {
 
 val firebase = firebaseSetup()
 // Gmail's Pub/Sub topic (the relay's README): without it Gmail accounts stay on the background check.
-val gmailTopic = local.getProperty("nimbra.gmailTopic")?.trim()
+val gmailTopic = local.getProperty("hitechcloudmail.gmailTopic")?.trim()
     ?.takeIf { Regex("^projects/[a-z][a-z0-9-]{4,29}/topics/gmail-push$").matches(it) } ?: ""
 
-val googleClientId = clientId("nimbra.googleClientId")
-val microsoftClientId = clientId("nimbra.microsoftClientId")
+val googleClientId = clientId("hitechcloudmail.googleClientId")
+val microsoftClientId = clientId("hitechcloudmail.microsoftClientId")
 // Google sends the sign-in back to the client id reversed (com.googleusercontent.apps.…).
 val googleRedirectScheme = googleClientId
     .removeSuffix(".apps.googleusercontent.com")
     .takeIf { it.isNotEmpty() }
     ?.let { "com.googleusercontent.apps.$it" }
-    ?: "com.riangle.nimbra.google"
+    ?: "vn.hitechcloud.mail.google"
 
 android {
-    namespace = "com.riangle.nimbra"
+    namespace = "vn.hitechcloud.mail"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "com.riangle.nimbra"
+        applicationId = "vn.hitechcloud.mail"
         // Android 10: android.net.DnsResolver, which discovery's MX lookups go through.
         minSdk = 29
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "0.1.0-hitechcloud.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // The engine is built for phones and for the emulator on Intel and CI.
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
@@ -145,12 +145,12 @@ android {
 }
 
 /**
- * The mail engine for this build: the shared libraries (jniLibs/<abi>/libnimbra_ffi.so) and
- * the Kotlin API UniFFI generates over them (com.riangle.nimbra.core), as nimbra-core's
+ * The mail engine for this build: the shared libraries (jniLibs/<abi>/libhitechcloud_mail_ffi.so) and
+ * the Kotlin API UniFFI generates over them (vn.hitechcloud.mail.core), as hitechcloud-mail-core's
  * scripts/build-android-core.sh lays them out. From the pinned GitHub release, checked
- * against its SHA-256, or from a local checkout's build (`nimbra.core=local`).
+ * against its SHA-256, or from a local checkout's build (`hitechcloudmail.core=local`).
  */
-abstract class NimbraCoreTask : DefaultTask() {
+abstract class HiTechCloudMailCoreTask : DefaultTask() {
     @get:Input abstract val version: Property<String>
     @get:Input abstract val sha256: Property<String>
     @get:Input abstract val useLocal: Property<Boolean>
@@ -192,21 +192,21 @@ abstract class NimbraCoreTask : DefaultTask() {
         val expected = sha256.get().trim().lowercase()
         if (!Regex("^[0-9a-f]{64}$").matches(expected)) {
             throw GradleException(
-                "nimbra.core.sha256 in gradle.properties is not set for nimbra-core $version. " +
-                    "Set it to the release's NimbraCoreAndroid.zip checksum, or build against a " +
+                "hitechcloudmail.core.sha256 in gradle.properties is not set for hitechcloud-mail-core $version. " +
+                    "Set it to the release's HiTechCloudMailCoreAndroid.zip checksum, or build against a " +
                     "local engine: scripts/local-core.sh on (docs/development.md).",
             )
         }
-        val zip = download.get().asFile.resolve("NimbraCoreAndroid-$version.zip")
+        val zip = download.get().asFile.resolve("HiTechCloudMailCoreAndroid-$version.zip")
         if (!zip.isFile || digest(zip) != expected) {
-            val url = "https://github.com/nimbra-mail/core/releases/download/v$version/NimbraCoreAndroid.zip"
+            val url = "https://github.com/hitechcloudvn/hitechcloud-mail-desktop-core/releases/download/v$version/HiTechCloudMailCoreAndroid.zip"
             logger.lifecycle("Downloading the mail engine: $url")
             val part = zip.resolveSibling(zip.name + ".part")
             URI(url).toURL().openStream().use { input -> part.outputStream().use { input.copyTo(it) } }
             val actual = digest(part)
             if (actual != expected) {
                 part.delete()
-                throw GradleException("NimbraCoreAndroid.zip for $version is $actual, not $expected: refusing it.")
+                throw GradleException("HiTechCloudMailCoreAndroid.zip for $version is $actual, not $expected: refusing it.")
             }
             part.renameTo(zip)
         }
@@ -227,21 +227,21 @@ abstract class NimbraCoreTask : DefaultTask() {
     }
 }
 
-val nimbraCore = tasks.register<NimbraCoreTask>("nimbraCore") {
-    version = providers.gradleProperty("nimbra.core.version")
-    sha256 = providers.gradleProperty("nimbra.core.sha256")
-    val isLocal = local.getProperty("nimbra.core")?.trim() == "local"
+val hitechcloudmailCore = tasks.register<HiTechCloudMailCoreTask>("hitechcloudmailCore") {
+    version = providers.gradleProperty("hitechcloudmail.core.version")
+    sha256 = providers.gradleProperty("hitechcloudmail.core.sha256")
+    val isLocal = local.getProperty("hitechcloudmail.core")?.trim() == "local"
     useLocal = isLocal
     if (isLocal) localBuild = rootProject.layout.projectDirectory.dir("../core/android")
-    download = layout.buildDirectory.dir("nimbra-core/download")
-    jniLibs = layout.buildDirectory.dir("nimbra-core/jniLibs")
-    kotlin = layout.buildDirectory.dir("nimbra-core/kotlin")
+    download = layout.buildDirectory.dir("hitechcloud-mail-core/download")
+    jniLibs = layout.buildDirectory.dir("hitechcloud-mail-core/jniLibs")
+    kotlin = layout.buildDirectory.dir("hitechcloud-mail-core/kotlin")
 }
 
 androidComponents {
     onVariants { variant ->
-        variant.sources.jniLibs?.addGeneratedSourceDirectory(nimbraCore, NimbraCoreTask::jniLibs)
-        variant.sources.kotlin?.addGeneratedSourceDirectory(nimbraCore, NimbraCoreTask::kotlin)
+        variant.sources.jniLibs?.addGeneratedSourceDirectory(hitechcloudmailCore, HiTechCloudMailCoreTask::jniLibs)
+        variant.sources.kotlin?.addGeneratedSourceDirectory(hitechcloudmailCore, HiTechCloudMailCoreTask::kotlin)
     }
 }
 

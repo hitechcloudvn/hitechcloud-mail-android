@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# HiTechCloud Mail (added by HiTechCloud; not in upstream Nimbra).
+#
+# A tag like v0.1.0-hitechcloud.1 builds the release APK and publishes a GitHub Release
+# with it. No HiTechCloud release keystore is in CI yet, so the release carries:
+#   hitechcloud-mail-android-<version>-unsigned.apk      the release build, NOT signed
+#   hitechcloud-mail-android-<version>-debug-signed.apk  the same, signed with this run's
+#                                                        throwaway Android debug key, only
+#                                                        to try it (not for distribution)
+# Once the keystore is added (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+# secrets), a signed APK/AAB step can replace the debug-signed one.
+name: Release
+
+on:
+  push:
+    tags: ["v*-hitechcloud.*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: platforms;android-37.2 platform-tools build-tools;36.0.0
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: The engine is pinned to a core release
+        run: |
+          grep -Eq '^hitechcloudmail\.core\.sha256=[0-9a-f]{64}$' gradle.properties \
+            || { echo "::error::gradle.properties has no core checksum: a release uses a core release."; exit 1; }
+
+      - name: Test and build the release APK
+        run: ./gradlew testDebugUnitTest assembleDebug assembleRelease
+
+      - name: Name the APKs
+        id: apk
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          unsigned="$(ls app/build/outputs/apk/release/*.apk | head -1)"
+          mkdir -p out
+          cp "$unsigned" "out/hitechcloud-mail-android-$version-unsigned.apk"
+          # Signed with the debug key the debug build just made (~/.android/debug.keystore):
+          # installable for testing only.
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner"
+          zipalign="$(dirname "$apksigner")/zipalign"
+          "$zipalign" -f -p 4 "$unsigned" out/aligned.apk
+          "$apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android \
+            --key-pass pass:android --ks-key-alias androiddebugkey \
+            --out "out/hitechcloud-mail-android-$version-debug-signed.apk" out/aligned.apk
+          rm -f out/aligned.apk out/*.idsig
+          "$apksigner" verify --print-certs "out/hitechcloud-mail-android-$version-debug-signed.apk" | head -3
+          (cd out && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.apk.outputs.version }}
+        run: |
+          cat > notes.md <<EOF
+          HiTechCloud Mail for Android $VERSION, a modified version of Nimbra for Android
+          (https://github.com/nimbra-mail/android), rebranded by HiTechCloud. GPL-3.0-or-later:
+          the source is this tag. See NOTICE and CHANGES-HITECHCLOUD.md.
+
+          **Not signed with a HiTechCloud release key** (none is set up yet):
+
+          | File | What |
+          | --- | --- |
+          | hitechcloud-mail-android-$VERSION-unsigned.apk | The release build, unsigned: Android won't install it until it is signed. |
+          | hitechcloud-mail-android-$VERSION-debug-signed.apk | The same build signed with a throwaway Android debug key, for testing only. Not for distribution; a later properly signed build will not update it in place (uninstall first). |
+
+          Google and Microsoft sign-in, push (Firebase) and usage counts are off in this
+          build: they need HiTechCloud's own client ids and servers, which are not set up.
+          IMAP/SMTP and JMAP accounts need none of them.
+          EOF
+          gh release create "$TAG" out/*.apk out/SHA256SUMS.txt --title "HiTechCloud Mail for Android $VERSION" \
+            --notes-file notes.md --prerelease --verify-tag

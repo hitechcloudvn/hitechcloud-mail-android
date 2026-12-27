@@ -17,15 +17,16 @@
     </queries>
 
     <application
-        android:name=".NimbraApplication"
+        android:name=".HiTechCloudMailApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
-        android:theme="@style/Theme.Nimbra">
+        android:theme="@style/Theme.HiTechCloud Mail">
 
         <activity
             android:name=".MainActivity"
@@ -51,19 +52,19 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="mailto" />
             </intent-filter>
-            <!-- A link to an email (nimbra://message/…). Any other nimbra: link is a newer version's: Nimbra says it cannot open it. -->
+            <!-- A link to an email (hitechcloud-mail://message/…). Any other hitechcloudmail: link is a newer version's: HiTechCloud Mail says it cannot open it. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="nimbra" />
+                <data android:scheme="hitechcloud-mail" />
             </intent-filter>
             <!-- Microsoft's, to the redirect the iOS app registers too. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="msauth.com.riangle.nimbra" android:host="auth" />
+                <data android:scheme="msauth.vn.hitechcloud.mail" android:host="auth" />
             </intent-filter>
         </activity>
 

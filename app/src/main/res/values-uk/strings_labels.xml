@@ -66,6 +66,6 @@
     <string name="always_show_in">Завжди показувати в…</string>
     <string name="category_automatic">Автоматично</string>
     <string name="sender_sorted">Листи від %1$s тепер потрапляють сюди: %2$s.</string>
-    <string name="sender_sorted_gmail">Nimbra попросить Gmail розміщувати листи від %1$s сюди: %2$s.</string>
-    <string name="sender_sorted_automatic">Nimbra знову сама сортує листи від %1$s.</string>
+    <string name="sender_sorted_gmail">HiTechCloud Mail попросить Gmail розміщувати листи від %1$s сюди: %2$s.</string>
+    <string name="sender_sorted_automatic">HiTechCloud Mail знову сама сортує листи від %1$s.</string>
 </resources>
