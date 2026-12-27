@@ -134,7 +134,7 @@
     <string name="shows_hidden_messages">Visar de dolda meddelandena</string>
     <string name="full_link">Hela länken</string>
     <string name="event_all_day">Heldag</string>
-    <string name="copy_hitechcloud_mail_link">Kopiera HiTechCloudMail-länk</string>
+    <string name="copy_hitechcloud_mail_link">Kopiera HiTechCloud Mail-länk</string>
     <string name="link_copied">Länken har kopierats</string>
     <string name="link_not_found">HiTechCloud Mail hittade inte det mejlet i dina konton.</string>
     <string name="link_not_understood">HiTechCloud Mail kan inte öppna den länken.</string>

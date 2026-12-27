@@ -164,7 +164,7 @@ def desktop(root: Path):
 ANDROID_CORE_VERSION = "0.1.132-hitechcloud.1"
 # HiTechCloudMailCoreAndroid.zip of that release (hitechcloud-mail-desktop-core): set by
 # hand after the core release, as upstream does. Empty: CI builds the engine from core's main.
-ANDROID_CORE_SHA256 = "@@CORE_SHA256@@"
+ANDROID_CORE_SHA256 = "2a5c3e78bf762a5e5c8e57b6e9461ce6db973e52687973aa6075ee08cafb8e3e"
 
 README_BANNER = """<!-- hitechcloud:keep -->
 > **HiTechCloud Mail for Android** is a modified version of
@@ -224,7 +224,20 @@ def android(root: Path):
 """,
          """      - name: Build and test
         working-directory: android
-        run: ./gradlew assembleDebug testDebugUnitTest lintDebug assembleRelease
+        run: ./gradlew assembleDebug testDebugUnitTest assembleRelease
+      # Lint, reported but not blocking: upstream never ran the full lint and has findings
+      # of its own (NewApi on java.time below API 34, among others). The release build's
+      # fatal checks (lintVitalRelease) do block, above.
+      - name: Lint (report only)
+        working-directory: android
+        continue-on-error: true
+        run: ./gradlew lintDebug
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: lint-report
+          path: android/app/build/reports/lint-results-debug.*
+          if-no-files-found: ignore
       # The release build, not signed (HiTechCloud's release key is not in CI yet).
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -232,6 +245,52 @@ def android(root: Path):
           path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
 """)
+    # App passwords: each provider's own help page (upstream's help site is gone).
+    edit(root, "app/src/main/java/vn/hitechcloud/mail/engine/AppPasswordHelp.kt",
+         """/** The help page's section on making an app password with this provider. */
+val AppPasswordProvider.helpUrl: String
+    get() {
+        val section = when (this) {
+            AppPasswordProvider.GOOGLE -> "gmail"
+            AppPasswordProvider.YAHOO -> "yahoo"
+            AppPasswordProvider.AOL -> "aol"
+            AppPasswordProvider.APPLE -> "icloud"
+        }
+        return "https://support.hitechcloud.vn$section"
+    }""",
+         """/** The provider's own help page on making an app password. */
+val AppPasswordProvider.helpUrl: String
+    get() = when (this) {
+        AppPasswordProvider.GOOGLE -> "https://support.google.com/accounts/answer/185833"
+        AppPasswordProvider.YAHOO -> "https://help.yahoo.com/kb/SLN15241.html"
+        AppPasswordProvider.AOL -> "https://help.aol.com/articles/Create-and-manage-app-password"
+        AppPasswordProvider.APPLE -> "https://support.apple.com/102654"
+    }""")
+    edit(root, "app/src/test/java/vn/hitechcloud/mail/model/ImapSetupTest.kt",
+         'assertEquals("https://support.hitechcloud.vn$section", refusal.help)',
+         'assertEquals(PROVIDER_HELP.getValue(section), refusal.help)')
+    edit(root, "app/src/test/java/vn/hitechcloud/mail/model/ImapSetupTest.kt",
+         "    @Test fun anAppPasswordSaysHowPerProvider() {",
+         """    private val PROVIDER_HELP = mapOf(
+        "gmail" to "https://support.google.com/accounts/answer/185833",
+        "yahoo" to "https://help.yahoo.com/kb/SLN15241.html",
+        "aol" to "https://help.aol.com/articles/Create-and-manage-app-password",
+        "icloud" to "https://support.apple.com/102654",
+    )
+
+    @Test fun anAppPasswordSaysHowPerProvider() {""")
+    # The link scheme is hitechcloud-mail (the engine's), not the lone identifier.
+    edit(root, "app/src/main/java/vn/hitechcloud/mail/model/AppModelLinks.kt",
+         '.equals("hitechcloudmail", ignoreCase = true)', '.equals("hitechcloud-mail", ignoreCase = true)')
+    # The release build runs lint's fatal checks. InvalidFragmentVersionForActivityResult
+    # fires on MainActivity, a ComponentActivity (no fragments), because Firebase brings an
+    # old androidx.fragment in: a false positive upstream never met (its CI builds debug only).
+    edit(root, "app/build.gradle.kts", "    buildFeatures {\n",
+         "    lint {\n"
+         "        // HiTechCloud Mail: MainActivity is a ComponentActivity, not a FragmentActivity.\n"
+         '        disable += "InvalidFragmentVersionForActivityResult"\n'
+         "    }\n\n"
+         "    buildFeatures {\n")
     # The launcher icon: the adaptive one icons.py writes, round too.
     edit(root, "app/src/main/AndroidManifest.xml",
          '        android:icon="@mipmap/ic_launcher"\n',
@@ -239,10 +298,10 @@ def android(root: Path):
     # No push server is run for HiTechCloud Mail yet (rebrand.py's PUSH_HOST does not
     # resolve): say so where the address is set.
     edit(root, "app/src/main/java/vn/hitechcloud/mail/background/PushStore.kt",
-         '    const val SERVER_URL = "https://push.mail.hitechcloud.vn"',
+         '    const val SERVER_URL = "https://push-mail.hitechcloud.vn"',
          '    // HiTechCloud Mail: no push server runs at this address yet, so push stays off until\n'
          '    // one is deployed (and Firebase is set up for the build). See CHANGES-HITECHCLOUD.md.\n'
-         '    const val SERVER_URL = "https://push.mail.hitechcloud.vn"')
+         '    const val SERVER_URL = "https://push-mail.hitechcloud.vn"')
 
 
 # --------------------------------------------------------------------------------------

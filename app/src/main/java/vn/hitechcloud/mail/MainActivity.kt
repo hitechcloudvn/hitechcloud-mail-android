@@ -153,7 +153,7 @@ class MainActivity : ComponentActivity() {
 
     /**
      * A link the app was opened with: a `mailto:` link writes a new message once an account is
-     * there to write from; a `hitechcloudmail:` link opens the email it names; anything else is a sign-in page's answer.
+     * there to write from; a `hitechcloud-mail:` link opens the email it names; anything else is a sign-in page's answer.
      */
     private fun take(intent: Intent) {
         val data = intent.data ?: return

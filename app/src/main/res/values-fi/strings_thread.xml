@@ -134,7 +134,7 @@
     <string name="shows_hidden_messages">Näyttää piilotetut viestit</string>
     <string name="full_link">Koko linkki</string>
     <string name="event_all_day">Koko päivä</string>
-    <string name="copy_hitechcloud_mail_link">Kopioi HiTechCloudMail-linkki</string>
+    <string name="copy_hitechcloud_mail_link">Kopioi HiTechCloud Mail-linkki</string>
     <string name="link_copied">Linkki kopioitu</string>
     <string name="link_not_found">HiTechCloud Mail ei löytänyt sitä sähköpostia tileiltäsi.</string>
     <string name="link_not_understood">HiTechCloud Mail ei voi avata sitä linkkiä.</string>

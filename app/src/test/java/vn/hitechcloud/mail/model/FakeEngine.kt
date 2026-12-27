@@ -745,7 +745,7 @@ class FakeFunctions : EngineFunctions {
         messageId.takeIf { '@' in it && ' ' !in it }?.let { "hitechcloud-mail://message/" + it.removeSurrounding("<", ">") }
 
     override fun parseMessageLink(link: String): String? =
-        link.takeIf { it.startsWith("hitechcloud-mail://message/") }?.let { "<${it.removePrefix("hitechcloudmail://message/")}>" }
+        link.takeIf { it.startsWith("hitechcloud-mail://message/") }?.let { "<${it.removePrefix("hitechcloud-mail://message/")}>" }
 
     override fun sendLaterTimes(): List<SendLaterTime> = sendLaterTimes
 

@@ -203,7 +203,7 @@
     <string name="inbox_type_default">Standard</string>
     <string name="inbox_type_starred_first">Markierte zuerst</string>
     <string name="notification_sound">Mitteilungston</string>
-    <string name="sound_hitechcloud_mail_chime">HiTechCloudMail-Klang (Standard)</string>
+    <string name="sound_hitechcloud_mail_chime">HiTechCloud Mail-Klang (Standard)</string>
     <string name="sound_classic_bell">Klassische Glocke</string>
     <string name="sound_gentle_ping">Sanfter Ping</string>
     <string name="sound_subtle_chord">Dezenter Akkord</string>

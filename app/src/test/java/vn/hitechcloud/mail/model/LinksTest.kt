@@ -86,8 +86,8 @@ class LinksTest {
 
     @Test fun onlyHiTechCloudMailsOwnSchemeIsItsLink() {
         assertTrue(isHiTechCloudMailLink("hitechcloud-mail://message/a"))
-        assertTrue(isHiTechCloudMailLink("HITECHCLOUD_MAIL:anything"))
-        for (other in listOf("https://hitechcloud.vn", "hitechcloudmail", "hitechcloud-mail-sig:a", "hitechcloud-mail-image:https://x", "mailto:hitechcloudmail:a")) {
+        assertTrue(isHiTechCloudMailLink("HITECHCLOUD-MAIL:anything"))
+        for (other in listOf("https://hitechcloud.vn", "hitechcloudmail", "hitechcloud-mail-sig:a", "hitechcloud-mail-image:https://x", "mailto:hitechcloud-mail:a")) {
             assertFalse(other, isHiTechCloudMailLink(other))
         }
     }

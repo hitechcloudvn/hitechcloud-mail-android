@@ -203,7 +203,7 @@
     <string name="inbox_type_default">Standaard</string>
     <string name="inbox_type_starred_first">Met ster eerst</string>
     <string name="notification_sound">Meldingsgeluid</string>
-    <string name="sound_hitechcloud_mail_chime">HiTechCloudMail-klokje (standaard)</string>
+    <string name="sound_hitechcloud_mail_chime">HiTechCloud Mail-klokje (standaard)</string>
     <string name="sound_classic_bell">Klassieke bel</string>
     <string name="sound_gentle_ping">Zachte ping</string>
     <string name="sound_subtle_chord">Subtiel akkoord</string>

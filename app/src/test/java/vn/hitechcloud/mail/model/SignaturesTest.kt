@@ -76,7 +76,7 @@ class SignaturesTest {
         val html = """<div>Ana <b>Lima</b></div><div><br></div><div><a href="https://hitechcloud.vn">hitechcloud.vn</a> &amp; <i>more</i> <u>here</u></div>"""
         val parsed = SignatureHTML.text(html)
         assertTrue(parsed.isComplete)
-        assertEquals("Ana Lima\n\nhitechcloudmail.me & more here", parsed.text.text)
+        assertEquals("Ana Lima\n\nhitechcloud.vn & more here", parsed.text.text)
         val link = parsed.text.getLinkAnnotations(0, parsed.text.length).single().item as LinkAnnotation.Url
         assertEquals("https://hitechcloud.vn", link.url)
     }

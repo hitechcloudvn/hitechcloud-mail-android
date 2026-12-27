@@ -134,7 +134,7 @@
     <string name="shows_hidden_messages">Toont de verborgen berichten</string>
     <string name="full_link">Volledige link</string>
     <string name="event_all_day">Hele dag</string>
-    <string name="copy_hitechcloud_mail_link">Kopieer HiTechCloudMail-link</string>
+    <string name="copy_hitechcloud_mail_link">Kopieer HiTechCloud Mail-link</string>
     <string name="link_copied">Link gekopieerd</string>
     <string name="link_not_found">HiTechCloud Mail kon die e-mail niet vinden in je accounts.</string>
     <string name="link_not_understood">HiTechCloud Mail kan die link niet openen.</string>

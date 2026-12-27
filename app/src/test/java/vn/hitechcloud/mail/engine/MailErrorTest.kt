@@ -49,8 +49,8 @@ class MailErrorTest {
     }
 
     @Test fun anAppPasswordHasItsProvidersHelp() {
-        assertEquals("https://support.hitechcloud.vn", MailError.NeedsAppPassword(null, AppPasswordProvider.GOOGLE).appPasswordHelp)
-        assertEquals("https://support.hitechcloud.vn", MailError.NeedsAppPassword("a1", AppPasswordProvider.APPLE).appPasswordHelp)
+        assertEquals("https://support.google.com/accounts/answer/185833", MailError.NeedsAppPassword(null, AppPasswordProvider.GOOGLE).appPasswordHelp)
+        assertEquals("https://support.apple.com/102654", MailError.NeedsAppPassword("a1", AppPasswordProvider.APPLE).appPasswordHelp)
         assertNull(MailError.SignedOut(null).appPasswordHelp)
     }
 

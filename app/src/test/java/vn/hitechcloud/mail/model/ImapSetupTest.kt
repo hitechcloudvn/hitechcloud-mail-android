@@ -118,7 +118,7 @@ class ImapSetupTest {
         assertEquals(ImapSetup.Step.Form, setup.step)
         assertEquals(
             ImapSetup.Notice.Refused(
-                PasswordRefusal(Words.Resource(R.string.imap_app_password_google), "https://support.hitechcloud.vn"),
+                PasswordRefusal(Words.Resource(R.string.imap_app_password_google), "https://support.google.com/accounts/answer/185833"),
             ),
             setup.notice,
         )
@@ -191,7 +191,7 @@ class ImapSetupTest {
         assertEquals("imap.mail.me.com", setup.incoming.host)
         assertEquals(
             ImapSetup.Notice.Refused(
-                PasswordRefusal(Words.Resource(R.string.imap_icloud_custom_domain), "https://support.hitechcloud.vn"),
+                PasswordRefusal(Words.Resource(R.string.imap_icloud_custom_domain), "https://support.apple.com/102654"),
             ),
             setup.notice,
         )
@@ -215,6 +215,13 @@ class ImapSetupTest {
         assertEquals(1143, server.port)
     }
 
+    private val PROVIDER_HELP = mapOf(
+        "gmail" to "https://support.google.com/accounts/answer/185833",
+        "yahoo" to "https://help.yahoo.com/kb/SLN15241.html",
+        "aol" to "https://help.aol.com/articles/Create-and-manage-app-password",
+        "icloud" to "https://support.apple.com/102654",
+    )
+
     @Test fun anAppPasswordSaysHowPerProvider() {
         val cases = listOf(
             Triple(AppPasswordProvider.GOOGLE, R.string.imap_app_password_google, "gmail"),
@@ -225,7 +232,7 @@ class ImapSetupTest {
         for ((provider, message, section) in cases) {
             val refusal = PasswordRefusal.of(MailError.NeedsAppPassword(null, provider))
             assertEquals(Words.Resource(message), refusal.message)
-            assertEquals("https://support.hitechcloud.vn$section", refusal.help)
+            assertEquals(PROVIDER_HELP.getValue(section), refusal.help)
         }
     }
 
@@ -250,7 +257,7 @@ class ImapSetupTest {
         assertFalse(setup.isDone)
         assertEquals(
             ImapSetup.Notice.Refused(
-                PasswordRefusal(Words.Resource(R.string.imap_app_password_yahoo), "https://support.hitechcloud.vn"),
+                PasswordRefusal(Words.Resource(R.string.imap_app_password_yahoo), "https://help.yahoo.com/kb/SLN15241.html"),
             ),
             setup.notice,
         )
@@ -264,7 +271,7 @@ class ImapSetupTest {
 
         engine.fail("updateImapPassword", HiTechCloudMailException.NeedsAppPassword("i1", AppPasswordProvider.AOL))
         val refused = app.updateImapPassword("i1", "old")
-        assertEquals(PasswordRefusal(Words.Resource(R.string.imap_app_password_aol), "https://support.hitechcloud.vn"), refused)
+        assertEquals(PasswordRefusal(Words.Resource(R.string.imap_app_password_aol), "https://help.aol.com/articles/Create-and-manage-app-password"), refused)
         assertTrue("i1" in app.state.value.signedOut)
 
         engine.fail("updateImapPassword", HiTechCloudMailException.Offline())

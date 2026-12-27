@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 // (`parseMessageLink`), and all it ever does is show the person their own mail.
 
 /** Whether an address is one of HiTechCloud Mail's own links, read by this version or not. */
-fun isHiTechCloudMailLink(url: String): Boolean = url.trim().substringBefore(':', "").equals("hitechcloudmail", ignoreCase = true)
+fun isHiTechCloudMailLink(url: String): Boolean = url.trim().substringBefore(':', "").equals("hitechcloud-mail", ignoreCase = true)
 
 /**
  * Opens the conversation of the email [link] names, from another app or a message: looked for
