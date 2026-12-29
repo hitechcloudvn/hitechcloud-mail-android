@@ -19,6 +19,7 @@ enum class HiTechCloudMailIcon(@DrawableRes val drawable: Int) {
     Alert(R.drawable.ic_alert),
     Archive(R.drawable.ic_archive),
     Back(R.drawable.ic_back),
+    BadgeCheckFill(R.drawable.ic_badge_check_fill),
     Ban(R.drawable.ic_ban),
     Bell(R.drawable.ic_bell),
     BellOff(R.drawable.ic_bell_off),

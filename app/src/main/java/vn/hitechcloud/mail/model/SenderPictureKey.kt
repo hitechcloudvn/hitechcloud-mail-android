@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import vn.hitechcloud.mail.core.Authenticity
 import vn.hitechcloud.mail.core.MailHeld
 import vn.hitechcloud.mail.core.SenderPictureRequest
+import vn.hitechcloud.mail.core.VerifiedMark
 import kotlin.math.ceil
 import kotlin.math.max
 
@@ -54,4 +55,11 @@ data class SenderPictureKey(
 class SenderPictureSlot {
     /** The picture, decoded at its size; null while there is none (the initials show). */
     var image: ImageBitmap? by mutableStateOf(null)
+    /** Whose the brand logo in [image] was verified to be; null for any other picture. */
+    var mark: VerifiedMark? by mutableStateOf(null)
+
+    fun clear() {
+        image = null
+        mark = null
+    }
 }

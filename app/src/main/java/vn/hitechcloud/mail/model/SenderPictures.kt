@@ -5,6 +5,7 @@ import vn.hitechcloud.mail.core.Authenticity
 import vn.hitechcloud.mail.core.AvatarSource
 import vn.hitechcloud.mail.core.AvatarSourceId
 import vn.hitechcloud.mail.core.SenderPicture
+import vn.hitechcloud.mail.core.VerifiedMark
 import vn.hitechcloud.mail.engine.EngineHost
 import vn.hitechcloud.mail.engine.MailEngine
 import vn.hitechcloud.mail.engine.MailError
@@ -31,8 +32,11 @@ class SenderPictures(
     /** Decodes a picture for an avatar ([Images.avatar]). */
     private val decode: (ByteArray, Int) -> ImageBitmap?,
 ) {
-    /** A picture ready to draw, and the source it came from: null for the user's own account picture (`ownPicture`). */
-    private class Found(val image: ImageBitmap, val source: AvatarSourceId?)
+    /**
+     * A picture ready to draw, the source it came from (null for the user's own account picture,
+     * `ownPicture`), and whose it was verified to be, for a brand's logo.
+     */
+    private class Found(val image: ImageBitmap, val source: AvatarSourceId?, val mark: VerifiedMark? = null)
 
     private var host: EngineHost? = null
     /** The slots of the avatars that show each picture now. */
@@ -66,7 +70,7 @@ class SenderPictures(
     fun show(key: SenderPictureKey, slot: SenderPictureSlot) {
         val slots = shown.getOrPut(key) { mutableListOf() }
         if (slots.none { it === slot }) slots += slot
-        draw(found[key]?.image, slot)
+        draw(found[key], slot)
         if (!needsLooking(key)) return
         toRead += key
         scheduleRead()
@@ -170,7 +174,7 @@ class SenderPictures(
                     for (chunk in others.chunked(READ_LIMIT)) {
                         val pictures = engine.cachedSenderPictures(chunk.map { keys[it].request })
                         chunk.forEachIndexed { offset, index ->
-                            if (offset < pictures.size) answers[index] = decoded(pictures[offset], keys[index].pixels)
+                            if (offset < pictures.size) answers[index] = decoded(pictures[offset], keys[index])
                         }
                     }
                     answers
@@ -236,7 +240,7 @@ class SenderPictures(
             val result: Result<Found?> = try {
                 Result.success(
                     host.call { engine ->
-                        own(engine, key) ?: decoded(engine.senderPicture(key.address, key.authenticity, key.pixels), key.pixels)
+                        own(engine, key) ?: decoded(engine.senderPicture(key.address, key.authenticity, key.pixels), key)
                     },
                 )
             } catch (error: MailError) {
@@ -268,7 +272,7 @@ class SenderPictures(
     private fun keep(answer: Found, key: SenderPictureKey) {
         found[key] = answer
         stale -= key
-        shown[key]?.forEach { draw(answer.image, it) }
+        shown[key]?.forEach { draw(answer, it) }
     }
 
     private fun forget(key: SenderPictureKey) {
@@ -278,8 +282,9 @@ class SenderPictures(
     }
 
     /** Sets the slot's picture only when it is another one, so its avatar redraws only then. */
-    private fun draw(image: ImageBitmap?, slot: SenderPictureSlot) {
-        if (slot.image !== image) slot.image = image
+    private fun draw(found: Found?, slot: SenderPictureSlot) {
+        if (slot.image !== found?.image) slot.image = found?.image
+        if (slot.mark != found?.mark) slot.mark = found?.mark
     }
 
     private fun trim() {
@@ -297,10 +302,14 @@ class SenderPictures(
         return decode(own.bytes, key.pixels.toInt())?.let { Found(it, null) }
     }
 
-    /** The picture decoded to fill [pixels] square. Null for bytes that are not an image. */
-    private fun decoded(picture: SenderPicture?, pixels: UInt): Found? {
+    /**
+     * The picture decoded to fill [key]'s size. Null for bytes that are not an image. A brand is
+     * only ever said to be verified on received mail that passed its check.
+     */
+    private fun decoded(picture: SenderPicture?, key: SenderPictureKey): Found? {
         picture ?: return null
-        return decode(picture.bytes, pixels.toInt())?.let { Found(it, picture.source) }
+        val mark = picture.mark.takeIf { key.authenticity == Authenticity.PASS && !key.ownCopy }
+        return decode(picture.bytes, key.pixels.toInt())?.let { Found(it, picture.source, mark) }
     }
 
     companion object {

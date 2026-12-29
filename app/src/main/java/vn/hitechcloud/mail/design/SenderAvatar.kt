@@ -29,7 +29,8 @@ val LocalAccountPhotos = staticCompositionLocalOf<Map<String, ImageBitmap>> { em
  * A person's avatar with their picture from the sources in Settings once it is found
  * ([SenderPictures]): asked for while it is on screen, at the size it is drawn. [authenticity]
  * is what the mail it stands for says, passed on as it is; [ownCopy], the account's own copy of
- * what the user wrote (Sent, Drafts), shows the user's picture with no check.
+ * what the user wrote (Sent, Drafts), shows the user's picture with no check. Whoever shows
+ * more of what was found (whose brand it is) passes the [slot] it draws from.
  */
 @Composable
 fun SenderAvatar(
@@ -39,16 +40,16 @@ fun SenderAvatar(
     authenticity: Authenticity = Authenticity.UNKNOWN,
     ownCopy: Boolean = false,
     size: Dp = 40.dp,
+    // Its own, so another sender's picture arriving does not redraw it.
+    slot: SenderPictureSlot = remember { SenderPictureSlot() },
 ) {
     val pictures = LocalSenderPictures.current
-    // Its own slot, so another sender's picture arriving does not redraw it.
-    val slot = remember { SenderPictureSlot() }
     val scale = LocalDensity.current.density
     val key = remember(address, authenticity, ownCopy, size, scale) {
         SenderPictureKey.of(address, authenticity, ownCopy, size.value, scale)
     }
     DisposableEffect(pictures, key) {
-        if (pictures != null && key != null) pictures.show(key, slot) else slot.image = null
+        if (pictures != null && key != null) pictures.show(key, slot) else slot.clear()
         onDispose { if (pictures != null && key != null) pictures.hide(key, slot) }
     }
     Avatar(

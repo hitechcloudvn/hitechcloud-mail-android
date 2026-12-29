@@ -155,4 +155,6 @@
     <string name="keys_found">Anahtarlar bulundu. Artık şifreli gönderebilirsiniz.</string>
     <string name="key_not_in_book">Bu anahtar artık HiTechCloud Mail’da değil.</string>
     <string name="key_backup_file">gizli</string>
+    <string name="verified_sender">Doğrulanmış gönderen</string>
+    <string name="verified_sender_detail">%1$s, %2$s alan adının ve bu logonun %3$s kuruluşuna ait olduğunu doğruladı.</string>
 </resources>

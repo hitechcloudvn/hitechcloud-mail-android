@@ -169,4 +169,6 @@
     <string name="keys_found">Ключі знайдено. Тепер лист можна надіслати зашифрованим.</string>
     <string name="key_not_in_book">Цього ключа більше немає в HiTechCloud Mail.</string>
     <string name="key_backup_file">secret</string>
+    <string name="verified_sender">Перевірений відправник</string>
+    <string name="verified_sender_detail">Центр %1$s підтвердив, що %2$s і цей логотип належать організації %3$s.</string>
 </resources>

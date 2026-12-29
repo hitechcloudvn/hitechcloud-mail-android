@@ -155,4 +155,6 @@
     <string name="keys_found">Sleutels gevonden. Je kunt het nu versleuteld versturen.</string>
     <string name="key_not_in_book">Deze sleutel staat niet meer in HiTechCloud Mail.</string>
     <string name="key_backup_file">geheim</string>
+    <string name="verified_sender">Geverifieerde afzender</string>
+    <string name="verified_sender_detail">%1$s heeft gecontroleerd dat %2$s en dit logo van %3$s zijn.</string>
 </resources>

@@ -155,4 +155,6 @@
     <string name="keys_found">Clés trouvées. Vous pouvez maintenant envoyer le message chiffré.</string>
     <string name="key_not_in_book">Cette clé n’est plus dans HiTechCloud Mail.</string>
     <string name="key_backup_file">secret</string>
+    <string name="verified_sender">Expéditeur vérifié</string>
+    <string name="verified_sender_detail">%1$s a vérifié que %2$s et ce logo appartiennent à %3$s.</string>
 </resources>

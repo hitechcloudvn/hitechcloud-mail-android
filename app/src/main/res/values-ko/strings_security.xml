@@ -148,4 +148,6 @@
     <string name="keys_found">키를 찾았습니다. 이제 암호화해서 보낼 수 있습니다.</string>
     <string name="key_not_in_book">이 키는 더 이상 HiTechCloud Mail에 없습니다.</string>
     <string name="key_backup_file">secret</string>
+    <string name="verified_sender">확인된 발신자</string>
+    <string name="verified_sender_detail">%2$s 도메인과 이 로고의 소유자가 %3$s임을 %1$s에서 확인했습니다.</string>
 </resources>

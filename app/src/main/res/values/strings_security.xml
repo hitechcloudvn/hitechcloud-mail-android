@@ -166,4 +166,8 @@
     <!-- A key taken out since; and what a backup’s file name ends with -->
     <string name="key_not_in_book">This key is no longer in HiTechCloud Mail.</string>
     <string name="key_backup_file">secret</string>
+    <!-- Beside a sender whose logo a certificate proves to be theirs, and in the message's details:
+         the authority that checked it, the domain, the organisation. -->
+    <string name="verified_sender">Verified sender</string>
+    <string name="verified_sender_detail">%1$s checked that %2$s and this logo belong to %3$s.</string>
 </resources>

@@ -155,4 +155,6 @@
     <string name="keys_found">Chaves encontradas. Agora você pode enviar a mensagem criptografada.</string>
     <string name="key_not_in_book">Esta chave não está mais no HiTechCloud Mail.</string>
     <string name="key_backup_file">secreta</string>
+    <string name="verified_sender">Remetente verificado</string>
+    <string name="verified_sender_detail">%1$s verificou que %2$s e este logotipo pertencem a %3$s.</string>
 </resources>

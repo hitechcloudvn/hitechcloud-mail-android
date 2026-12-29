@@ -155,4 +155,6 @@
     <string name="keys_found">Çelësat u gjetën. Tani mund ta dërgoni të enkriptuar.</string>
     <string name="key_not_in_book">Ky çelës nuk është më në HiTechCloud Mail.</string>
     <string name="key_backup_file">sekret</string>
+    <string name="verified_sender">Dërgues i verifikuar</string>
+    <string name="verified_sender_detail">%1$s ka verifikuar që %2$s dhe kjo logo i përkasin %3$s.</string>
 </resources>
