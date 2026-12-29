@@ -155,4 +155,6 @@
     <string name="keys_found">A kulcsok megvannak. Most már titkosítva küldheti el az üzenetet.</string>
     <string name="key_not_in_book">Ez a kulcs már nincs a HiTechCloud Mail.</string>
     <string name="key_backup_file">titkos</string>
+    <string name="verified_sender">Ellenőrzött feladó</string>
+    <string name="verified_sender_detail">A(z) %1$s ellenőrizte, hogy a(z) %2$s és ez a logó a következőé: %3$s.</string>
 </resources>

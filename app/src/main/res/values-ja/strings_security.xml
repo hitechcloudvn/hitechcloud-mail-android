@@ -148,4 +148,6 @@
     <string name="keys_found">鍵が見つかりました。暗号化して送信できます。</string>
     <string name="key_not_in_book">この鍵はもうHiTechCloud Mailにありません。</string>
     <string name="key_backup_file">secret</string>
+    <string name="verified_sender">確認済みの送信者</string>
+    <string name="verified_sender_detail">%2$s とこのロゴが %3$s のものであることを %1$s が確認しました。</string>
 </resources>

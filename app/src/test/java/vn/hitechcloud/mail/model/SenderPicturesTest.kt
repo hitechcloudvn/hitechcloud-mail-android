@@ -5,6 +5,7 @@ import vn.hitechcloud.mail.core.AvatarSourceId
 import vn.hitechcloud.mail.core.Authenticity
 import vn.hitechcloud.mail.core.HiTechCloudMailException
 import vn.hitechcloud.mail.core.SenderPictureRequest
+import vn.hitechcloud.mail.core.VerifiedMark
 import vn.hitechcloud.mail.engine.MailError
 import java.util.concurrent.Semaphore
 import kotlinx.coroutines.Dispatchers
@@ -278,6 +279,36 @@ class SenderPicturesTest {
         assertTrue("clearAvatarCache" in engine.base.calls)
         assertTrue("clearKeptMail" in engine.base.calls)
         assertNull(ana.image)
+    }
+
+    // Verified brands
+
+    @Test fun aBrandIsVerifiedOnlyOnMailThatPassedAndOnlyWhileItsLogoShows() = runTest {
+        val engine = SettingsEngine(FakeEngine(listOf(FakeEngine.gmail)))
+        val mark = VerifiedMark(organisation = "Shop Inc.", domain = "shop.com", issuer = "DigiCert", expiresMs = 4_000_000_000_000)
+        engine.keptPictures["kept@shop.com"] = SettingsEngine.picture(AvatarSourceId.BUSINESS).copy(mark = mark)
+        engine.pictures["new@shop.com"] = SettingsEngine.picture(AvatarSourceId.BUSINESS).copy(mark = mark)
+        engine.pictures["plain@shop.com"] = SettingsEngine.picture(AvatarSourceId.BUSINESS)
+        val app = app(engine, this)
+        val kept = app.show(key("kept@shop.com", Authenticity.PASS))
+        val new = app.show(key("new@shop.com", Authenticity.PASS))
+        val plain = app.show(key("plain@shop.com", Authenticity.PASS))
+        val unchecked = app.show(key("new@shop.com"))
+        val written = app.show(SenderPictureKey("new@shop.com", Authenticity.PASS, 64u, ownCopy = true))
+        app.pictures.settled()
+
+        assertEquals(mark, kept.mark)
+        assertEquals(mark, new.mark)
+        for (slot in listOf(plain, unchecked, written)) {
+            assertNotNull(slot.image)
+            assertNull(slot.mark)
+        }
+        // Logos turned off: its picture goes, and the mark with it.
+        engine.pictures.clear()
+        engine.keptPictures.clear()
+        app.pictures.sourcesChanged(listOf(AvatarSource(AvatarSourceId.BUSINESS, false)))
+        assertNull(kept.image)
+        assertNull(kept.mark)
     }
 
     // Sample

@@ -155,4 +155,6 @@
     <string name="keys_found">Fant nøklene. Nå kan du sende meldingen kryptert.</string>
     <string name="key_not_in_book">Denne nøkkelen er ikke lenger i HiTechCloud Mail.</string>
     <string name="key_backup_file">hemmelig</string>
+    <string name="verified_sender">Bekreftet avsender</string>
+    <string name="verified_sender_detail">%1$s har kontrollert at %2$s og denne logoen tilhører %3$s.</string>
 </resources>

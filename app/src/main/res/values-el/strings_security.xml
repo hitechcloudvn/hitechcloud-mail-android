@@ -155,4 +155,6 @@
     <string name="keys_found">Τα κλειδιά βρέθηκαν. Μπορείτε τώρα να στείλετε το μήνυμα κρυπτογραφημένο.</string>
     <string name="key_not_in_book">Αυτό το κλειδί δεν υπάρχει πλέον στο HiTechCloud Mail.</string>
     <string name="key_backup_file">secret</string>
+    <string name="verified_sender">Επαληθευμένος αποστολέας</string>
+    <string name="verified_sender_detail">Ο εκδότης %1$s έλεγξε ότι το %2$s και αυτό το λογότυπο ανήκουν στον οργανισμό %3$s.</string>
 </resources>

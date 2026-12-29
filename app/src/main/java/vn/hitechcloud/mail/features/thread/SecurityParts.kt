@@ -33,6 +33,7 @@ import vn.hitechcloud.mail.core.EncryptionState
 import vn.hitechcloud.mail.core.KnownOpenPgpKey
 import vn.hitechcloud.mail.core.MessageSecurity
 import vn.hitechcloud.mail.core.SecurityScheme
+import vn.hitechcloud.mail.core.VerifiedMark
 import vn.hitechcloud.mail.design.GroupCard
 import vn.hitechcloud.mail.design.Icon
 import vn.hitechcloud.mail.design.ListRow
@@ -73,6 +74,27 @@ fun MessageSeals(security: MessageSecurity, open: () -> Unit, modifier: Modifier
     val hint = stringResource(R.string.security)
     FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         for (seal in seals) SealChip(stringResource(seal.title), seal.tone, hint = hint, onClick = open)
+    }
+}
+
+/** After the name of a sender whose logo a certificate proves to be theirs: a filled badge, unlike a signature's seal. */
+@Composable
+fun VerifiedBadge(modifier: Modifier = Modifier) =
+    Icon(HiTechCloudMailIcon.BadgeCheckFill, modifier, size = 16.dp, tint = HiTechCloudMailTheme.colors.accentSky, contentDescription = stringResource(R.string.verified_sender))
+
+/** What the badge says, in the message's details: whose the logo is, and who checked it. */
+@Composable
+fun VerifiedDetail(mark: VerifiedMark) {
+    val colors = HiTechCloudMailTheme.colors
+    Row(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Icon(HiTechCloudMailIcon.BadgeCheckFill, Modifier.padding(top = 2.dp), size = 16.dp, tint = colors.accentSky)
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(stringResource(R.string.verified_sender), style = HiTechCloudMailTextStyle.SubheadMedium.style, color = colors.textPrimary)
+            Text(
+                stringResource(R.string.verified_sender_detail, mark.issuer, mark.domain, mark.organisation),
+                style = HiTechCloudMailTextStyle.Footnote.style, color = colors.textTertiary,
+            )
+        }
     }
 }
 

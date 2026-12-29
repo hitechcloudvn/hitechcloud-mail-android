@@ -29,7 +29,7 @@ can be made again after an upstream merge.
    picture are removed.
 4. **Engine.** The mail engine is HiTechCloud Mail's core,
    [hitechcloud-mail-desktop-core](https://github.com/hitechcloudvn/hitechcloud-mail-desktop-core),
-   release `v0.1.132-hitechcloud.2` (`HiTechCloudMailCoreAndroid.zip`, pinned by SHA-256 in
+   release `v0.1.140-hitechcloud.1` (`HiTechCloudMailCoreAndroid.zip`, pinned by SHA-256 in
    `gradle.properties`).
 5. **Servers and links.** Nothing points at upstream's servers any more:
    1. Push: the push server address is `https://push-mail.hitechcloud.vn`, where no server
@@ -52,6 +52,12 @@ can be made again after an upstream merge.
    `ANDROID_KEY_ALIAS` secrets, one signed with HiTechCloud's own key (self-signed by
    HiTechCloud, not Google Play's app signing). `CODEOWNERS` names HiTechCloud's maintainer.
 7. **Notices.** NOTICE, this file, and a notice at the top of README.md.
+
+## Unreleased
+
+1. **Verified brands.** A blue check beside a sender whose logo a Verified Mark Certificate
+   proves to be theirs, and whose it is in the message's details. It needs HiTechCloud's core
+   `0.1.140-hitechcloud.1`.
 
 ## Keeping up with upstream
 

@@ -155,4 +155,6 @@
     <string name="keys_found">Avaimet löytyivät. Voit nyt lähettää viestin salattuna.</string>
     <string name="key_not_in_book">Tämä avain ei ole enää HiTechCloudMailssa.</string>
     <string name="key_backup_file">salainen</string>
+    <string name="verified_sender">Vahvistettu lähettäjä</string>
+    <string name="verified_sender_detail">%1$s on tarkistanut, että %2$s ja tämä logo kuuluvat organisaatiolle %3$s.</string>
 </resources>

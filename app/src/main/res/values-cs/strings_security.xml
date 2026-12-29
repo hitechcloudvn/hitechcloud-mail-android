@@ -169,4 +169,6 @@
     <string name="keys_found">Klíče jsou nalezené. Teď můžeš zprávu poslat zašifrovanou.</string>
     <string name="key_not_in_book">Tento klíč už v Nimbře není.</string>
     <string name="key_backup_file">tajný</string>
+    <string name="verified_sender">Ověřený odesílatel</string>
+    <string name="verified_sender_detail">%1$s ověřila, že %2$s i toto logo patří organizaci %3$s.</string>
 </resources>

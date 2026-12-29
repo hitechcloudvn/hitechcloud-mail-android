@@ -148,4 +148,6 @@
     <string name="keys_found">已找到密钥。现在可以加密发送了。</string>
     <string name="key_not_in_book">此密钥已不在 HiTechCloud Mail 中。</string>
     <string name="key_backup_file">secret</string>
+    <string name="verified_sender">已验证的发件人</string>
+    <string name="verified_sender_detail">%1$s 已核实 %2$s 和此徽标属于 %3$s。</string>
 </resources>

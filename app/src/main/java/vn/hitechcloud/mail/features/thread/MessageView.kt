@@ -71,6 +71,7 @@ import vn.hitechcloud.mail.features.thread.web.MailWebView
 import vn.hitechcloud.mail.model.ImagesSource
 import vn.hitechcloud.mail.model.MailDate
 import vn.hitechcloud.mail.model.RelatedMail
+import vn.hitechcloud.mail.model.SenderPictureSlot
 import vn.hitechcloud.mail.model.firstName
 import vn.hitechcloud.mail.model.hasNoContent
 import vn.hitechcloud.mail.model.preview
@@ -154,6 +155,7 @@ fun MessageView(
     var showsDetails by remember { mutableStateOf(false) }
     var wasOpen by remember { mutableStateOf(isOpen) }
     var htmlIsReady by remember { mutableStateOf(false) }
+    val picture = remember { SenderPictureSlot() }
     val showsHtml = reading.showsOriginal && message.html != null && message.security?.encryption != EncryptionState.LOCKED
     val bodyIsReady = !showsHtml || htmlIsReady
     LaunchedEffect(isOpen) { if (isOpen) wasOpen = true }
@@ -167,7 +169,7 @@ fun MessageView(
     val unrolled by animateFloatAsState(if (shown) 1f else 0f, tween(350), label = "unroll")
 
     Column(Modifier.padding(vertical = if (isOpen) 0.dp else 12.dp)) {
-        Header(message, sender, isOpen, toggle, showsDetails) { showsDetails = !showsDetails }
+        Header(message, sender, picture, isOpen, toggle, showsDetails) { showsDetails = !showsDetails }
         AnimatedVisibility(isOpen && !bodyIsReady, enter = fadeIn(), exit = fadeOut()) {
             LoadingLines(stringResource(R.string.loading_message), Modifier.padding(top = 14.dp))
         }
@@ -185,7 +187,7 @@ fun MessageView(
                     .then(if (shown) Modifier else Modifier.clearAndSetSemantics {}),
             ) {
                 AnimatedVisibility(showsDetails, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-                    Column(Modifier.padding(top = 14.dp)) { MessageDetails(message, actions.isOwn, actions.findRelated, actions.avatarColor, actions.copyLink) }
+                    Column(Modifier.padding(top = 14.dp)) { MessageDetails(message, actions.isOwn, actions.findRelated, actions.avatarColor, actions.copyLink, picture.mark) }
                 }
                 Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     message.security?.let { security ->
@@ -306,6 +308,7 @@ private fun ColumnScope.MessageFiles(files: List<AttachmentInfo>, actions: Messa
 private fun Header(
     message: MailMessage,
     sender: String,
+    picture: SenderPictureSlot,
     isOpen: Boolean,
     toggle: (() -> Unit)?,
     showsDetails: Boolean,
@@ -337,7 +340,7 @@ private fun Header(
     ) {
         SenderAvatar(
             name = message.from.name, address = message.from.address,
-            authenticity = message.authenticity, ownCopy = message.ownCopy, size = 36.dp,
+            authenticity = message.authenticity, ownCopy = message.ownCopy, size = 36.dp, slot = picture,
         )
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -349,13 +352,14 @@ private fun Header(
                     color = if (isOpen) colors.textPrimary else colors.textSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    // A long name leaves the Draft chip its room.
-                    modifier = Modifier.then(if (message.draft) Modifier.weight(1f, fill = false) else Modifier).graphicsLayer {
+                    // A long name leaves the badge and the Draft chip their room.
+                    modifier = Modifier.then(if (message.draft || picture.mark != null) Modifier.weight(1f, fill = false) else Modifier).graphicsLayer {
                         scaleX = lineScale
                         scaleY = lineScale
                         transformOrigin = TransformOrigin(0f, 0.5f)
                     },
                 )
+                if (picture.mark != null) VerifiedBadge()
                 if (message.draft) DraftChip()
                 if (!isOpen) {
                     Text(

@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import vn.hitechcloud.mail.R
 import vn.hitechcloud.mail.core.MailMessage
 import vn.hitechcloud.mail.core.Person
+import vn.hitechcloud.mail.core.VerifiedMark
 import vn.hitechcloud.mail.design.Icon
 import vn.hitechcloud.mail.design.HiTechCloudMailIcon
 import vn.hitechcloud.mail.design.HiTechCloudMailTextStyle
@@ -54,7 +55,7 @@ import vn.hitechcloud.mail.model.show
  * beside its value, and each person is a name over an address, so long addresses never run
  * into each other. Holding an address offers to copy it, and for someone else, to find their
  * mail (Find related, as on the Mac: [findRelated]). The sender's menu also has Avatar color
- * ([avatarColor]). [isOwn] says which addresses are the
+ * ([avatarColor]), and under them is whose brand they were verified to be ([mark]). [isOwn] says which addresses are the
  * user's. (iOS: MessageDetails.)
  */
 @Composable
@@ -64,6 +65,7 @@ fun MessageDetails(
     findRelated: (RelatedMail, String) -> Unit,
     avatarColor: (MailMessage) -> (() -> Unit)? = { null },
     copyLink: (MailMessage) -> (() -> Unit)? = { null },
+    mark: VerifiedMark? = null,
 ) {
     val colors = HiTechCloudMailTheme.colors
     val shape = RoundedCornerShape(18.dp)
@@ -75,7 +77,10 @@ fun MessageDetails(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Field(stringResource(R.string.detail_from)) { Someone(message.from, isOwn, findRelated, { copyLink(message) }) { avatarColor(message) } }
+        Field(stringResource(R.string.detail_from)) {
+            Someone(message.from, isOwn, findRelated, { copyLink(message) }) { avatarColor(message) }
+            mark?.let { VerifiedDetail(it) }
+        }
         if (message.to.isNotEmpty()) Field(stringResource(R.string.detail_to)) { message.to.forEach { Someone(it, isOwn, findRelated) } }
         if (message.cc.isNotEmpty()) Field(stringResource(R.string.detail_cc)) { message.cc.forEach { Someone(it, isOwn, findRelated) } }
         if (message.bcc.isNotEmpty()) Field(stringResource(R.string.detail_bcc)) { message.bcc.forEach { Someone(it, isOwn, findRelated) } }

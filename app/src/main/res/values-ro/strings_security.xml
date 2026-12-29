@@ -162,4 +162,6 @@
     <string name="keys_found">Cheile au fost găsite. Acum puteți trimite mesajul criptat.</string>
     <string name="key_not_in_book">Această cheie nu mai este în HiTechCloud Mail.</string>
     <string name="key_backup_file">secret</string>
+    <string name="verified_sender">Expeditor verificat</string>
+    <string name="verified_sender_detail">%1$s a verificat că %2$s și acest logo aparțin organizației %3$s.</string>
 </resources>
