@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Agrupar correio por remetente</string>
+    <string name="group_mail_by_sender_footnote">As conversas com uma só pessoa ou serviço partilham uma linha.</string>
+    <string name="group_or_more">%d ou mais</string>
+    <string name="group_named_or_more">%1$s, %2$d ou mais</string>
+    <string name="group_opens_list">Abre uma lista</string>
+    <plurals name="group_done_title">
+        <item quantity="one">Marcar %d conversa como concluída?</item>
+        <item quantity="other">Marcar %d conversas como concluídas?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">Mover %d conversa para o lixo?</item>
+        <item quantity="other">Mover %d conversas para o lixo?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Eliminar %d conversa definitivamente? Não é possível anular.</item>
+        <item quantity="other">Eliminar %d conversas definitivamente? Não é possível anular.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="one">%d delas tem estrela.</item>
+        <item quantity="other">%d delas têm estrela.</item>
+    </plurals>
+    <string name="group_older_stay">As conversas mais antigas com este remetente ficam.</string>
+</resources>

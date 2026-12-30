@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">To folder na serwerze tego konta: zostanie usunięty razem z pocztą, która w nim jest.</string>
+    <string name="delete_folder_and_mail">Usuń folder i pocztę</string>
+    <string name="folder_deleted_with_mail">Usunięto folder.</string>
+    <string name="delete_tag_server">Znacznik zostanie usunięty z poczty na twoim serwerze poczty. Poczta zostanie tam, gdzie jest.</string>
+    <string name="delete_tag">Usuń znacznik</string>
+    <string name="tag_deleted">Usunięto znacznik.</string>
+    <string name="delete_label_proton">Etykieta zostanie usunięta z Proton Maila. Poczta, na której była, zostanie tam, gdzie jest.</string>
+    <string name="delete_folder_proton">Folder zostanie usunięty z Proton Maila. Poczta, która w nim jest, zostanie w „Wszystkich wiadomościach”.</string>
+</resources>

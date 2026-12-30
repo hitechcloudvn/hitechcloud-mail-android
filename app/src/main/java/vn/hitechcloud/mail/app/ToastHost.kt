@@ -18,6 +18,7 @@ import vn.hitechcloud.mail.features.selection.bulkRunning
 import vn.hitechcloud.mail.features.selection.bulkSummary
 import vn.hitechcloud.mail.features.selection.deletedManyForever
 import vn.hitechcloud.mail.features.selection.icon
+import vn.hitechcloud.mail.model.LabelDeletion
 import vn.hitechcloud.mail.model.SnoozeTimeText
 import vn.hitechcloud.mail.model.Toast
 import vn.hitechcloud.mail.model.Words
@@ -36,7 +37,14 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
         is Toast.What.LabelCreated -> HiTechCloudMailIcon.Tag to stringResource(R.string.label_created, what.name)
         is Toast.What.MovedToLabel -> HiTechCloudMailIcon.Folder to stringResource(R.string.moved_to_label, what.name)
         is Toast.What.AccountTurnedOff -> HiTechCloudMailIcon.Power to stringResource(R.string.account_turned_off, what.email)
-        is Toast.What.LabelDeleted -> HiTechCloudMailIcon.Tag to stringResource(if (what.folder) R.string.folder_deleted else R.string.label_deleted)
+        is Toast.What.LabelDeleted -> HiTechCloudMailIcon.Tag to stringResource(
+            when (what.deletion) {
+                LabelDeletion.GmailLabel, LabelDeletion.ServerLabel, LabelDeletion.ProtonLabel -> R.string.label_deleted
+                LabelDeletion.Tag -> R.string.tag_deleted
+                LabelDeletion.ProtonFolder -> R.string.folder_deleted
+                LabelDeletion.FolderWithMail -> R.string.folder_deleted_with_mail
+            },
+        )
         is Toast.What.Blocked -> HiTechCloudMailIcon.Ban to stringResource(R.string.sender_blocked, what.name)
         is Toast.What.SenderAccepted -> HiTechCloudMailIcon.Check to stringResource(R.string.gatekeeper_accepted, what.name)
         is Toast.What.SenderRefused -> HiTechCloudMailIcon.Ban to stringResource(R.string.gatekeeper_blocked, what.name)

@@ -30,15 +30,44 @@ fun AppState.threads(choice: ListChoice): List<ThreadRow> = when (choice) {
     is ListChoice.Scheduled, ListChoice.Templates -> emptyList()
 }
 
-/** The key of each thread a list column shows, in its order. */
-fun AppState.threadKeys(choice: ListChoice): List<ThreadKey> {
-    val listing = when (choice) {
-        ListChoice.Inbox -> inboxKey
-        is ListChoice.Listing -> choice.key
-        is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> null
-    }
-    return threads(choice).map { ThreadKey(it.accountId ?: listing?.accountId.orEmpty(), it.id) }
+/** The mailbox a list column lists; null for one that lists none. */
+fun AppState.listingKey(choice: ListChoice): ListingKey? = when (choice) {
+    ListChoice.Inbox -> inboxKey
+    is ListChoice.Listing -> choice.key
+    is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> null
 }
+
+/**
+ * The key of each thread a list column shows, in its order, as the column beside it goes
+ * through them from [beside]: an open group's when it is one of them, else those with a row of
+ * their own, [beside] standing where its group does.
+ */
+fun AppState.threadKeys(choice: ListChoice, beside: ThreadKey? = null): List<ThreadKey> {
+    val listing = listingKey(choice)
+    fun key(row: ThreadRow) = ThreadKey(row.accountId ?: listing?.accountId.orEmpty(), row.id)
+    if (listing == null || !groupsBySender) return threads(choice).map(::key)
+    openGroup?.takeIf { it.key == listing }?.let { open ->
+        val members = members(open.sender, listing, openGroupRows).map(::key)
+        // From the one left, on in the list.
+        if (beside == null || (members.size > 1 && beside in members)) return members
+    }
+    return entries(listing, threads(choice)).mapNotNull { entry ->
+        when (entry) {
+            is ListEntry.Conversation -> key(entry.thread)
+            is ListEntry.Group -> beside?.takeIf { it in entry.threads.map(::key) }
+        }
+    }
+}
+
+/** Whether the list, or a group in it, shows the thread. */
+private fun AppState.isShown(key: ThreadKey, choice: ListChoice): Boolean {
+    val listing = listingKey(choice)
+    return threads(choice).any { it.isThread(key, listing) } || foundCopies(key).keys.any { it.key == listing }
+}
+
+/** Whether only a group's search has the thread, not the list. */
+fun AppState.isOlder(key: ThreadKey, choice: ListChoice): Boolean =
+    isShown(key, choice) && threads(choice).none { it.isThread(key, listingKey(choice)) }
 
 /** Whether the list has nothing to show yet: no threads, and its first page still coming. */
 fun AppState.isLoading(choice: ListChoice): Boolean = when (choice) {
@@ -75,6 +104,29 @@ fun nextSelection(before: List<ThreadKey>, after: List<ThreadKey>, selected: Thr
         ?: after.firstOrNull()
 }
 
+/** Whether [key] was taken out of the list here (Done, snoozed, moved). */
+internal fun AppModel.hasLeft(key: ThreadKey, choice: ListChoice): Boolean {
+    val listing = _state.value.listingKey(choice)
+    return left.any { it.thread == key && it.listing == listing }
+}
+
+/**
+ * [nextSelection] for [choice], where a thread stays while a group shows it. One that was
+ * [older] than the list (`isOlder`) stays until it is taken out here: a mail check forgets what
+ * a closed group found.
+ */
+fun AppModel.selectionBeside(choice: ListChoice, before: List<ThreadKey>, selected: ThreadKey?, older: Boolean): ThreadKey? {
+    val state = _state.value
+    val left = selected != null && older && hasLeft(selected, choice)
+    if (selected != null && !left && (older || state.isShown(selected, choice))) return selected
+    // Of those around it, a group's too, the ones still shown.
+    val around = if (selected in before) before.filter { state.isShown(it, choice) } else emptyList()
+    val after = around.ifEmpty { state.threadKeys(choice) }
+    // Nothing else was listed.
+    if (left && before.isEmpty()) return after.firstOrNull()
+    return nextSelection(before, after, selected)
+}
+
 /** The thread above and below [key] in [keys]; null at their ends, or where it is not listed. */
 fun neighbours(keys: List<ThreadKey>, key: ThreadKey): Pair<ThreadKey?, ThreadKey?> {
     val index = keys.indexOf(key)
@@ -94,7 +146,9 @@ fun AppState.mailIsInFront(isSearching: Boolean): Boolean =
 /** Every unread thread a list column shows marked read (the list bar's More, Mark all as read). */
 fun AppModel.markAllRead(choice: ListChoice) {
     val state = _state.value
-    val unread = state.threadKeys(choice).filter { state.thread(it)?.unread == true }
+    // The list's threads, those a group's row stands for too.
+    val account = if (choice == ListChoice.Inbox) state.inboxKey?.accountId else (choice as? ListChoice.Listing)?.key?.accountId
+    val unread = state.threads(choice).filter { it.unread }.map { ThreadKey(it.accountId ?: account.orEmpty(), it.id) }
     work.launch { for (key in unread) markRead(key) }
 }
 

@@ -62,6 +62,14 @@ can be made again after an upstream merge.
    of the tab bar and the folding Spaces bar; tablets and foldables keep theirs. The rows, the
    conversation's bars, selecting and the composer's bar changed with it.
 
+## 0.1.8-hitechcloud.1
+
+1. Merged nimbra-mail/android up to commit `d7559ff` (2026-12-30): mail grouped by sender and a Space
+   that can stand alone. On the phone a group follows this app's own layout: its row is drawn as
+   the others, and selecting in it has the actions at the top.
+2. Deleting a folder says when its mail goes too (`LabelDeletion.kt`), as upstream's iOS app does;
+   upstream's Android app does not yet.
+
 ## Keeping up with upstream
 
 ```sh

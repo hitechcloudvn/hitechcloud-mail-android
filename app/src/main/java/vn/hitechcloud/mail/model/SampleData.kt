@@ -177,6 +177,18 @@ object SampleData {
         )
     }
 
+    /** The demo with mail grouped by sender: two more from Stripe, so one sender has several to share a row. */
+    fun groupedMail(now: Long = System.currentTimeMillis()): List<Item> = listOf(
+        item(
+            work, "stripe0", "Your invoice is ready", SplitCategory.PRIMARY, unread = true,
+            messages = listOf(message(stripe, listOf(me), now - 3_600_000, "Your invoice is ready", unread = true)),
+        ),
+        item(
+            work, "stripe1", "Payout schedule updated", SplitCategory.PRIMARY,
+            messages = listOf(message(stripe, listOf(me), now - 90_000_000, "Payout schedule updated")),
+        ),
+    )
+
     // Reading
 
     /**

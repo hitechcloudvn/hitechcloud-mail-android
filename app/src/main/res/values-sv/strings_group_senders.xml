@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Gruppera e-post efter avsändare</string>
+    <string name="group_mail_by_sender_footnote">Konversationer med en person eller tjänst delar en rad.</string>
+    <string name="group_or_more">%d eller fler</string>
+    <string name="group_named_or_more">%1$s, %2$d eller fler</string>
+    <string name="group_opens_list">Öppnar en lista</string>
+    <plurals name="group_done_title">
+        <item quantity="one">Markera %d konversation som klar?</item>
+        <item quantity="other">Markera %d konversationer som klara?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">Flytta %d konversation till papperskorgen?</item>
+        <item quantity="other">Flytta %d konversationer till papperskorgen?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Radera %d konversation permanent? Det går inte att ångra.</item>
+        <item quantity="other">Radera %d konversationer permanent? Det går inte att ångra.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="one">%d av dem är stjärnmärkt.</item>
+        <item quantity="other">%d av dem är stjärnmärkta.</item>
+    </plurals>
+    <string name="group_older_stay">Äldre konversationer med den här avsändaren blir kvar.</string>
+</resources>

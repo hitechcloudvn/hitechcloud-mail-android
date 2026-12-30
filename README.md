@@ -39,6 +39,7 @@ Kotlin and Jetpack Compose app for Gmail, Microsoft, JMAP, IMAP and SMTP account
 - **Threads that read well.** Earlier messages folded into one line each, the latest in full with its attachments, and HTML mail in a locked-down view with remote images only when you allow them.
 - **Verified senders.** A company's own logo (BIMI) with a check when its certificate says the logo is theirs, and S/MIME and OpenPGP signatures checked. Sign and encrypt with your own certificate or key.
 - **Gatekeeper.** The first mail from someone you don't know waits out of your inbox, without a notification, until you accept or block them, with Undo; turn it on for each account in Settings.
+- **Group mail by sender.** Turned on in Settings › Appearance, the conversations with one person or service share one row, to read, move or put away together.
 - **One tap for the usual.** Done, Trash and Mark as unread are at the top of a conversation, with Snooze in More, and Reply, Reply all and Forward at the bottom. In a list, tap the star, swipe a row, or tap a sender's picture to select several.
 - **Snooze and reminders.** Later today, tomorrow, this weekend or next week, or any date and time; **Only if nobody replies** makes it a reminder, and it comes back on time.
 - **Writing.** From any account or address, recipients as chips with suggestions, the signature under what you write, a formatting bar, attachments, Undo after Send, and Send later, with a Scheduled list of what is waiting.

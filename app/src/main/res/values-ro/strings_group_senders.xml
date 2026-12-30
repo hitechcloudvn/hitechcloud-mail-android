@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Grupează e-mailurile după expeditor</string>
+    <string name="group_mail_by_sender_footnote">Conversațiile cu o singură persoană sau un singur serviciu ocupă un singur rând.</string>
+    <string name="group_or_more">%d sau mai multe</string>
+    <string name="group_named_or_more">%1$s, %2$d sau mai multe</string>
+    <string name="group_opens_list">Deschide o listă</string>
+    <plurals name="group_done_title">
+        <item quantity="one">Marcați %d conversație ca finalizată?</item>
+        <item quantity="few">Marcați %d conversații ca finalizate?</item>
+        <item quantity="other">Marcați %d de conversații ca finalizate?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">Mutați %d conversație la coș?</item>
+        <item quantity="few">Mutați %d conversații la coș?</item>
+        <item quantity="other">Mutați %d de conversații la coș?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Ștergeți definitiv %d conversație? Acțiunea nu poate fi anulată.</item>
+        <item quantity="few">Ștergeți definitiv %d conversații? Acțiunea nu poate fi anulată.</item>
+        <item quantity="other">Ștergeți definitiv %d de conversații? Acțiunea nu poate fi anulată.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">Cu stea: %d.</item>
+    </plurals>
+    <string name="group_older_stay">Conversațiile mai vechi cu acest expeditor rămân.</string>
+</resources>

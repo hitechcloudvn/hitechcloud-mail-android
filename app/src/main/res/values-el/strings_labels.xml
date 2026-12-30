@@ -40,7 +40,6 @@
     <string name="delete_folder">Διαγραφή φακέλου</string>
     <string name="delete_label_gmail">Η ετικέτα αφαιρείται από το Gmail. Τα μηνύματα που την είχαν μένουν εκεί που είναι.</string>
     <string name="delete_label_jmap">Η ετικέτα αφαιρείται από τον διακομιστή αλληλογραφίας σας. Τα μηνύματα που την είχαν μένουν εκεί που είναι.</string>
-    <string name="delete_folder_server">Ο φάκελος αφαιρείται από τον διακομιστή αλληλογραφίας σας. Τα μηνύματα που ήταν μέσα του μένουν εκεί που είναι.</string>
     <string name="label_edit_ellipsis">Επεξεργασία…</string>
     <string name="new_label_inside">Νέα ετικέτα μέσα…</string>
     <string name="new_folder_inside">Νέος φάκελος μέσα…</string>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Группировать письма по отправителю</string>
+    <string name="group_mail_by_sender_footnote">Цепочки с одним человеком или сервисом занимают одну строку.</string>
+    <string name="group_or_more">%d или больше</string>
+    <string name="group_named_or_more">%1$s, %2$d или больше</string>
+    <string name="group_opens_list">Открывает список</string>
+    <plurals name="group_done_title">
+        <item quantity="one">Отметить %d цепочку готовой?</item>
+        <item quantity="few">Отметить %d цепочки готовыми?</item>
+        <item quantity="many">Отметить %d цепочек готовыми?</item>
+        <item quantity="other">Отметить %d цепочки готовыми?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">Переместить %d цепочку в корзину?</item>
+        <item quantity="few">Переместить %d цепочки в корзину?</item>
+        <item quantity="many">Переместить %d цепочек в корзину?</item>
+        <item quantity="other">Переместить %d цепочки в корзину?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Удалить %d цепочку навсегда? Это действие нельзя отменить.</item>
+        <item quantity="few">Удалить %d цепочки навсегда? Это действие нельзя отменить.</item>
+        <item quantity="many">Удалить %d цепочек навсегда? Это действие нельзя отменить.</item>
+        <item quantity="other">Удалить %d цепочки навсегда? Это действие нельзя отменить.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">Из них с пометкой: %d.</item>
+    </plurals>
+    <string name="group_older_stay">Более старые цепочки с этим отправителем останутся.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">Ez egy mappa a fiók szerverén: a benne lévő levelekkel együtt törlődik.</string>
+    <string name="delete_folder_and_mail">Mappa és levelek törlése</string>
+    <string name="folder_deleted_with_mail">Mappa törölve.</string>
+    <string name="delete_tag_server">A kulcsszó lekerül a levelekről a levelezőszerveren. A levelek a helyükön maradnak.</string>
+    <string name="delete_tag">Kulcsszó törlése</string>
+    <string name="tag_deleted">Kulcsszó törölve.</string>
+    <string name="delete_label_proton">A címke törlődik a Proton Mailből. A levelek, amelyeken rajta volt, a helyükön maradnak.</string>
+    <string name="delete_folder_proton">A mappa törlődik a Proton Mailből. A benne lévő levelek az „Összes levél” mappában maradnak.</string>
+</resources>

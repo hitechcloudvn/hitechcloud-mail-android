@@ -229,8 +229,8 @@ fun ThreadScreen(
 
     LaunchedEffect(key) { model.open(key) }
     // Opens on what is new, once: reading it does not fold it again.
-    LaunchedEffect(key, opened != null) {
-        val messages = opened?.messages ?: return@LaunchedEffect
+    LaunchedEffect(key, opened?.messages.isNullOrEmpty()) {
+        val messages = opened?.messages?.ifEmpty { null } ?: return@LaunchedEffect
         if (openedOn == key) return@LaunchedEffect
         openedOn = key
         expanded = expanded + Folding.opening(messages)

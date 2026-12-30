@@ -44,7 +44,6 @@
     <string name="delete_folder">Smazat složku</string>
     <string name="delete_label_gmail">Štítek se z Gmailu odstraní. Pošta, která ho měla, zůstane, kde je.</string>
     <string name="delete_label_jmap">Štítek se odstraní z tvého poštovního serveru. Pošta, která ho měla, zůstane, kde je.</string>
-    <string name="delete_folder_server">Složka se odstraní z tvého poštovního serveru. Pošta, která v ní byla, zůstane, kde je.</string>
     <string name="label_edit_ellipsis">Upravit…</string>
     <string name="new_label_inside">Nový vnořený štítek…</string>
     <string name="new_folder_inside">Nová podsložka…</string>

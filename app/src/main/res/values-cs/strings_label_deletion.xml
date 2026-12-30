@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">Je to složka na serveru tohoto účtu: smaže se i s poštou, která v ní je.</string>
+    <string name="delete_folder_and_mail">Smazat složku i poštu</string>
+    <string name="folder_deleted_with_mail">Složka smazána.</string>
+    <string name="delete_tag_server">Značka se odstraní z pošty na tvém poštovním serveru. Pošta zůstane, kde je.</string>
+    <string name="delete_tag">Smazat značku</string>
+    <string name="tag_deleted">Značka smazána.</string>
+    <string name="delete_label_proton">Štítek se z Proton Mailu odstraní. Pošta, která ho měla, zůstane, kde je.</string>
+    <string name="delete_folder_proton">Složka se z Proton Mailu odstraní. Pošta, která v ní je, zůstane ve složce „Všechny zprávy“.</string>
+</resources>

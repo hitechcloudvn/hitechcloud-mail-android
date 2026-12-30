@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">依寄件者將郵件分組</string>
+    <string name="group_mail_by_sender_footnote">與同一個人或服務的對話合併為一列。</string>
+    <string name="group_or_more">%d 個或更多</string>
+    <string name="group_named_or_more">%1$s, %2$d 個或更多</string>
+    <string name="group_opens_list">開啟列表</string>
+    <plurals name="group_done_title">
+        <item quantity="other">要將 %d 個對話標示為完成嗎？</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="other">要將 %d 個對話移到垃圾桶嗎？</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="other">要永久刪除 %d 個對話嗎？此動作無法復原。</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">其中 %d 個已加星號。</item>
+    </plurals>
+    <string name="group_older_stay">與此寄件人的較早對話會保留。</string>
+</resources>

@@ -316,7 +316,8 @@ internal fun AppModel.bulkItems(keys: List<ThreadKey>): List<BulkItem> {
     }
     return keys.distinct().mapNotNull { key ->
         val row = shown[key] ?: state.thread(key) ?: return@mapNotNull null
-        BulkItem(key, row, places[key].orEmpty())
+        val found = state.groupSearches.filter { (ref, search) -> search.found.any { it.isThread(key, ref.key) } }.keys.toList()
+        BulkItem(key, row, places[key].orEmpty(), found)
     }
 }
 
@@ -378,7 +379,14 @@ internal fun AppModel.putBack(items: List<BulkItem>) {
             }
             listings[listing] = value.copy(threads = threads)
         }
-        state.copy(listings = listings)
+        val searches = state.groupSearches.toMutableMap()
+        for (item in items) {
+            for (ref in item.found) {
+                val search = searches[ref] ?: continue
+                if (search.found.none { it.isThread(item.key, ref.key) }) searches[ref] = search.copy(found = search.found + item.row)
+            }
+        }
+        state.copy(listings = listings, groupSearches = searches)
     }
     val before = items.associate { it.key to it.row }
     updateMany(ids) { key, row ->
@@ -396,6 +404,11 @@ private fun AppModel.updateMany(ids: Set<ThreadKey>, change: (ThreadKey, ThreadR
             else value.copy(threads = value.threads.map { if (key(it) in ids) change(key(it), it) else it })
         },
         opened = state.opened.mapValues { (key, opened) -> if (key in ids) opened.copy(row = change(key, opened.row)) else opened },
+        groupSearches = state.groupSearches.mapValues { (ref, found) ->
+            fun key(row: ThreadRow) = ThreadKey(row.accountId ?: ref.key.accountId, row.id)
+            if (found.found.none { key(it) in ids }) found
+            else found.copy(found = found.found.map { if (key(it) in ids) change(key(it), it) else it })
+        },
         search = state.search.copy(results = state.search.results.map { row ->
             val key = ThreadKey(row.accountId.orEmpty(), row.id)
             if (key in ids) change(key, row) else row
@@ -431,6 +444,8 @@ private fun AppModel.takeOut(ids: Set<ThreadKey>, picks: (ListingKey) -> Boolean
             value.copy(threads = value.threads.filterNot { key(it) in ids })
         })
     }
+    // What open groups found leaves with them.
+    for ((key, listings) in leaveFound(ids, picks)) from.getOrPut(key) { mutableListOf() }.addAll(listings)
     for ((key, listings) in from) noteLeft(key, listings)
 }
 

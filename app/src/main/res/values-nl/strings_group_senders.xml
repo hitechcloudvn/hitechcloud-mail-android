@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">E-mail groeperen op afzender</string>
+    <string name="group_mail_by_sender_footnote">Gesprekken met één persoon of dienst delen één rij.</string>
+    <string name="group_or_more">%d of meer</string>
+    <string name="group_named_or_more">%1$s, %2$d of meer</string>
+    <string name="group_opens_list">Opent een lijst</string>
+    <plurals name="group_done_title">
+        <item quantity="one">%d gesprek als klaar markeren?</item>
+        <item quantity="other">%d gesprekken als klaar markeren?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">%d gesprek naar de prullenmand verplaatsen?</item>
+        <item quantity="other">%d gesprekken naar de prullenmand verplaatsen?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">%d gesprek definitief verwijderen? Dit kan niet ongedaan worden gemaakt.</item>
+        <item quantity="other">%d gesprekken definitief verwijderen? Dit kan niet ongedaan worden gemaakt.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="one">%d daarvan heeft een ster.</item>
+        <item quantity="other">%d daarvan hebben een ster.</item>
+    </plurals>
+    <string name="group_older_stay">Oudere gesprekken met deze afzender blijven staan.</string>
+</resources>

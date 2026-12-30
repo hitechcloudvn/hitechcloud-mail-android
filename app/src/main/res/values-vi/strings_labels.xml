@@ -38,7 +38,6 @@
     <string name="delete_folder">Xoá thư mục</string>
     <string name="delete_label_gmail">Nhãn bị gỡ khỏi Gmail. Các thư từng gắn nhãn này vẫn ở nguyên chỗ cũ.</string>
     <string name="delete_label_jmap">Nhãn bị gỡ khỏi máy chủ thư. Các thư từng gắn nhãn này vẫn ở nguyên chỗ cũ.</string>
-    <string name="delete_folder_server">Thư mục bị gỡ khỏi máy chủ thư. Các thư từng nằm trong đó vẫn được giữ lại.</string>
     <string name="label_edit_ellipsis">Sửa…</string>
     <string name="new_label_inside">Nhãn con mới…</string>
     <string name="new_folder_inside">Thư mục con mới…</string>

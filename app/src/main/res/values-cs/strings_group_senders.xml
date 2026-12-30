@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Seskupovat poštu podle odesílatele</string>
+    <string name="group_mail_by_sender_footnote">Konverzace s jedním člověkem nebo službou sdílejí jeden řádek.</string>
+    <string name="group_or_more">%d nebo více</string>
+    <string name="group_named_or_more">%1$s, %2$d nebo více</string>
+    <string name="group_opens_list">Otevře seznam</string>
+    <plurals name="group_done_title">
+        <item quantity="one">Označit %d konverzaci jako hotovou?</item>
+        <item quantity="few">Označit %d konverzace jako hotové?</item>
+        <item quantity="many">Označit %d konverzace jako hotové?</item>
+        <item quantity="other">Označit %d konverzací jako hotové?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">Přesunout %d konverzaci do koše?</item>
+        <item quantity="few">Přesunout %d konverzace do koše?</item>
+        <item quantity="many">Přesunout %d konverzace do koše?</item>
+        <item quantity="other">Přesunout %d konverzací do koše?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Navždy smazat %d konverzaci? Tuto akci nelze vrátit zpět.</item>
+        <item quantity="few">Navždy smazat %d konverzace? Tuto akci nelze vrátit zpět.</item>
+        <item quantity="many">Navždy smazat %d konverzace? Tuto akci nelze vrátit zpět.</item>
+        <item quantity="other">Navždy smazat %d konverzací? Tuto akci nelze vrátit zpět.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">S hvězdičkou: %d.</item>
+    </plurals>
+    <string name="group_older_stay">Starší konverzace s tímto odesílatelem zůstanou.</string>
+</resources>

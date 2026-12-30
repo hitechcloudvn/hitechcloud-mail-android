@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">Se on kansio tämän tilin palvelimella: se poistetaan sisältämineen viesteineen.</string>
+    <string name="delete_folder_and_mail">Poista kansio ja viestit</string>
+    <string name="folder_deleted_with_mail">Kansio poistettiin.</string>
+    <string name="delete_tag_server">Avainsana poistetaan viesteistä sähköpostipalvelimellasi. Viestit pysyvät paikallaan.</string>
+    <string name="delete_tag">Poista avainsana</string>
+    <string name="tag_deleted">Avainsana poistettiin.</string>
+    <string name="delete_label_proton">Tunniste poistetaan Proton Mailista. Viestit, joissa se oli, pysyvät paikallaan.</string>
+    <string name="delete_folder_proton">Kansio poistetaan Proton Mailista. Sen viestit jäävät kansioon ”Kaikki viestit”.</string>
+</resources>

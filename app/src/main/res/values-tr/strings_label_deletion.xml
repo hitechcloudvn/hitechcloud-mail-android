@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">Bu, hesabın sunucusundaki bir klasör: içindeki postalarla birlikte silinir.</string>
+    <string name="delete_folder_and_mail">Klasörü ve postaları sil</string>
+    <string name="folder_deleted_with_mail">Klasör silindi.</string>
+    <string name="delete_tag_server">İşaret, posta sunucunuzdaki postalardan kaldırılır. Postalar yerinde kalır.</string>
+    <string name="delete_tag">İşareti sil</string>
+    <string name="tag_deleted">İşaret silindi.</string>
+    <string name="delete_label_proton">Etiket Proton Mail’den kaldırılır. Etiketin olduğu postalar yerinde kalır.</string>
+    <string name="delete_folder_proton">Klasör Proton Mail’den kaldırılır. İçindeki postalar “Tüm Postalar”da kalır.</string>
+</resources>

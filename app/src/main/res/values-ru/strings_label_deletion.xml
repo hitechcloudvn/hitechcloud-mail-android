@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">Это папка на сервере этого аккаунта: она будет удалена вместе с почтой в ней.</string>
+    <string name="delete_folder_and_mail">Удалить папку и письма</string>
+    <string name="folder_deleted_with_mail">Папка удалена.</string>
+    <string name="delete_tag_server">Тег будет снят с писем на вашем почтовом сервере. Письма останутся на своих местах.</string>
+    <string name="delete_tag">Удалить тег</string>
+    <string name="tag_deleted">Тег удалён.</string>
+    <string name="delete_label_proton">Ярлык будет удалён из Proton Mail. Письма с ним останутся на своих местах.</string>
+    <string name="delete_folder_proton">Папка будет удалена из Proton Mail. Письма в ней останутся во «Всей почте».</string>
+</resources>

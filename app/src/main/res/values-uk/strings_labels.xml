@@ -44,7 +44,6 @@
     <string name="delete_folder">Видалити папку</string>
     <string name="delete_label_gmail">Мітку буде вилучено з Gmail. Листи з нею залишаться там, де є.</string>
     <string name="delete_label_jmap">Мітку буде вилучено з вашого поштового сервера. Листи, на яких вона була, залишаться на місці.</string>
-    <string name="delete_folder_server">Папку буде вилучено з вашого поштового сервера. Листи, що були в ній, залишаться на місці.</string>
     <string name="label_edit_ellipsis">Змінити…</string>
     <string name="new_label_inside">Нова вкладена мітка…</string>
     <string name="new_folder_inside">Нова вкладена папка…</string>

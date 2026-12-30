@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">Het is een map op de server van dit account: hij wordt verwijderd met de e‑mail erin.</string>
+    <string name="delete_folder_and_mail">Verwijder map en e‑mail</string>
+    <string name="folder_deleted_with_mail">Map verwijderd.</string>
+    <string name="delete_tag_server">De tag wordt van de e‑mail op je mailserver gehaald. De e‑mail blijft waar die is.</string>
+    <string name="delete_tag">Verwijder tag</string>
+    <string name="tag_deleted">Tag verwijderd.</string>
+    <string name="delete_label_proton">Het label wordt uit Proton Mail verwijderd. De e‑mail met dit label blijft waar die is.</string>
+    <string name="delete_folder_proton">De map wordt uit Proton Mail verwijderd. De e‑mail erin blijft in “Alle e‑mail”.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">보낸 사람별로 메일 묶기</string>
+    <string name="group_mail_by_sender_footnote">한 사람 또는 한 서비스와 주고받은 대화를 한 줄로 표시합니다.</string>
+    <string name="group_or_more">%d개 이상</string>
+    <string name="group_named_or_more">%1$s, %2$d개 이상</string>
+    <string name="group_opens_list">목록을 엽니다</string>
+    <plurals name="group_done_title">
+        <item quantity="other">대화 %d개를 완료로 표시하겠습니까?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="other">대화 %d개를 휴지통으로 이동하겠습니까?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="other">대화 %d개를 영구적으로 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">그중 %d개에 별표가 있습니다.</item>
+    </plurals>
+    <string name="group_older_stay">이 보낸 사람과의 더 오래된 대화는 그대로 남습니다.</string>
+</resources>

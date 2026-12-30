@@ -292,7 +292,7 @@ fun ThreadRowView(
 }
 
 /** A row's words: heavier while the thread is unread. */
-private fun TextStyle.weighted(unread: Boolean): TextStyle = copy(fontWeight = if (unread) FontWeight.SemiBold else FontWeight.Normal)
+internal fun TextStyle.weighted(unread: Boolean): TextStyle = copy(fontWeight = if (unread) FontWeight.SemiBold else FontWeight.Normal)
 
 /**
  * The row's avatar: the first person it names in front of the second, in one avatar's room,
@@ -338,7 +338,7 @@ internal val AvatarSize = 40.dp
 private val StarTarget = 48.dp
 
 /** The account colour's bar at the row's left edge: narrower than the Mac's 4, beside the phone's edge. */
-private val AccountStripeWidth = 3.dp
+internal val AccountStripeWidth = 3.dp
 
 /** Follows the presses on a row, keeping whether Shift was held at the last one. */
 private class ShiftHeld {

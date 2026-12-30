@@ -69,7 +69,7 @@ suspend fun AppModel.blockSender(key: ThreadKey) {
     val before = _state.value
     removeEverywhere(key)
     if (engine(key.accountId, report = true) { it.blockSender(key.accountId, person.address, key.threadId, from) } == null) {
-        putBack(before)
+        putBack(before, key)
         forgetLeft(key)
         // Its row in Gatekeeper too.
         loadWaiting()

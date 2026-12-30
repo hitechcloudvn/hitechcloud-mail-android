@@ -40,7 +40,6 @@
     <string name="delete_folder">Klasörü sil</string>
     <string name="delete_label_gmail">Etiket Gmail’den kaldırılır. Etiketin olduğu postalar yerinde kalır.</string>
     <string name="delete_label_jmap">Etiket posta sunucunuzdan kaldırılır. Etiketin olduğu postalar yerinde kalır.</string>
-    <string name="delete_folder_server">Klasör posta sunucunuzdan kaldırılır. İçindeki postalar yerinde kalır.</string>
     <string name="label_edit_ellipsis">Düzenle…</string>
     <string name="new_label_inside">İçinde yeni etiket…</string>
     <string name="new_folder_inside">İçinde yeni klasör…</string>

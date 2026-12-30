@@ -92,7 +92,7 @@ data class AppState(
     val allAccounts: List<Account> = emptyList(),
     /** The account the Inbox shows: always one of [spaceAccounts], null in an empty Space. */
     val accountId: String? = null,
-    /** The Spaces, in the switcher's order; none with fewer than two (AppModelSpaces). */
+    /** The Spaces, in the switcher's order; one alone holds every account (AppModelSpaces). */
     val spaces: List<Space> = emptyList(),
     /** The id of the Space shown; empty without Spaces. */
     val activeSpace: String = "",
@@ -111,6 +111,8 @@ data class AppState(
     val mailboxes: Map<String, List<MailboxEntry>> = emptyMap(),
     /** The folders of the shared mailboxes each account opens, once listed by its server (SharedMailboxes). */
     val sharedFolders: Map<String, List<SharedFolder>> = emptyMap(),
+    /** The labels each account with folders keeps the mail of when they are deleted, once listed (LabelDeletion). */
+    val labelsKeepingMail: Map<String, Map<String, LabelDeletion>> = emptyMap(),
     /** Unread threads per account, by label id ("INBOX", "CATEGORY_PERSONAL"). */
     val unread: Map<String, Map<String, Int>> = emptyMap(),
     /** Total threads per account, by label id ("DRAFT" for Drafts' count). */
@@ -245,6 +247,20 @@ data class AppState(
      * never listed here (AppModelFirstSync). The card over the tab bar says so ([firstSync]).
      */
     val firstSyncing: Set<String> = emptySet(),
+    /** Group mail by sender (AppModelSenderGroups): the engine's grouping, once it is open. */
+    val grouper: SenderGrouper? = null,
+    /** The group on screen. */
+    val openGroup: SenderGroupRef? = null,
+    /** The rows the open group last listed: one left stays among them, for the screen and selecting. */
+    val openGroupRows: List<ThreadRow> = emptyList(),
+    /** What open groups found beyond their lists, and those whose sender has nothing older. */
+    val groupSearches: Map<SenderGroupRef, SenderGroupSearch> = emptyMap(),
+    val wholeGroups: Set<SenderGroupRef> = emptySet(),
+    /** What a group's menu asks, and the Delete forever that waits for Google's full access. */
+    val groupAsk: GroupAsk? = null,
+    val groupNeedsAccess: GroupAsk? = null,
+    /** The group whose Move to sheet is up. */
+    val groupMove: GroupMove? = null,
 ) {
     /**
      * The accounts that are on, in order. One turned off (Settings, its page) is nowhere but in
@@ -319,6 +335,8 @@ data class AppState(
     fun row(key: ThreadKey): ThreadRow? =
         listings.entries.firstNotNullOfOrNull { (listing, value) ->
             value.threads.firstOrNull { it.id == key.threadId && (it.accountId ?: listing.accountId) == key.accountId }
+        } ?: groupSearches.values.firstNotNullOfOrNull { search ->
+            search.found.firstOrNull { it.id == key.threadId && it.accountId == key.accountId }
         } ?: search.results.firstOrNull { it.id == key.threadId && it.accountId == key.accountId } ?: waitingRow(key)
 }
 
@@ -516,6 +534,10 @@ class AppModel(
      * a load started before keeps nothing it brings. Read and written on the main thread.
      */
     internal var rowsGeneration = 0
+    /** The searches for a sender's older mail started so far (AppModelSenderGroups). Main thread. */
+    internal var groupTokens = 0L
+    /** How long the pause after a rate limit sleeps; a test's own. */
+    internal var groupSleep: suspend (Long) -> Unit = { delay(it) }
     /** Where each account's next page starts in an every-account list of messages (AppModelMessages). Main thread. */
     internal val everyMessagesNext = mutableMapOf<Mailbox, Map<String, String>>()
 
@@ -545,6 +567,7 @@ class AppModel(
                 return@launch
             }
             host = opened
+            _state.update { it.copy(grouper = SenderGrouper(opened.engine::senderGroups)) }
             pictures.attach(opened)
             avatarColors.attach(opened)
             systemContacts.attach(opened)

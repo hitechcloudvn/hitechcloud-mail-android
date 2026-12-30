@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">这是此账户服务器上的文件夹：它将连同其中的邮件一起删除。</string>
+    <string name="delete_folder_and_mail">删除文件夹和邮件</string>
+    <string name="folder_deleted_with_mail">文件夹已删除。</string>
+    <string name="delete_tag_server">该标记将从你邮件服务器上的邮件中移除。邮件会保留在原处。</string>
+    <string name="delete_tag">删除标记</string>
+    <string name="tag_deleted">标记已删除。</string>
+    <string name="delete_label_proton">该标签将从 Proton Mail 中移除。带有该标签的邮件会保留在原处。</string>
+    <string name="delete_folder_proton">该文件夹将从 Proton Mail 中移除。其中的邮件会保留在“所有邮件”中。</string>
+</resources>

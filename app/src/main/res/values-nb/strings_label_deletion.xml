@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">Det er en mappe på tjeneren til denne kontoen: den slettes sammen med e‑posten i den.</string>
+    <string name="delete_folder_and_mail">Slett mappe og e‑post</string>
+    <string name="folder_deleted_with_mail">Mappen er slettet.</string>
+    <string name="delete_tag_server">Stikkordet fjernes fra e‑posten på e‑posttjeneren din. E‑posten blir der den er.</string>
+    <string name="delete_tag">Slett stikkord</string>
+    <string name="tag_deleted">Stikkordet er slettet.</string>
+    <string name="delete_label_proton">Etiketten fjernes fra Proton Mail. E‑posten den var på, blir der den er.</string>
+    <string name="delete_folder_proton">Mappen fjernes fra Proton Mail. E‑posten i den blir liggende i «All e‑post».</string>
+</resources>

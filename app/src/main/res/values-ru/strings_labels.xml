@@ -44,7 +44,6 @@
     <string name="delete_folder">Удалить папку</string>
     <string name="delete_label_gmail">Ярлык будет удалён из Gmail. Письма с ним останутся на своих местах.</string>
     <string name="delete_label_jmap">Ярлык будет удалён с вашего почтового сервера. Письма, на которых он был, останутся на месте.</string>
-    <string name="delete_folder_server">Папка будет удалена с вашего почтового сервера. Письма, которые в ней были, останутся на месте.</string>
     <string name="label_edit_ellipsis">Изменить…</string>
     <string name="new_label_inside">Новый вложенный ярлык…</string>
     <string name="new_folder_inside">Новая вложенная папка…</string>

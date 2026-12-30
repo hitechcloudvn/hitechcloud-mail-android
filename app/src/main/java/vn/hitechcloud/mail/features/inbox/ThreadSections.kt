@@ -68,8 +68,14 @@ fun LazyListScope.threadSections(
     listsEveryAccount: Boolean = false,
     onPick: ((ThreadKey) -> Unit)? = null,
     showsDates: Boolean = true,
+    /** The group standing at a conversation, in its place (`senderGroupRows`). */
+    groupRow: ((ThreadRow) -> (@Composable () -> Unit)?)? = null,
 ) {
     fun rows(threads: List<ThreadRow>) = items(threads, key = { "${it.accountId}/${it.id}" }, contentType = { "row" }) { row ->
+        groupRow?.invoke(row)?.let {
+            it()
+            return@items
+        }
         // Beside the thread (tablet, foldable): the thread shown there is highlighted.
         val selection = LocalThreadSelection.current
         val inset = LocalListInset.current

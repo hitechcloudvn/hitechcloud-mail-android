@@ -40,7 +40,6 @@
     <string name="delete_folder">Verwijder map</string>
     <string name="delete_label_gmail">Het label wordt uit Gmail verwijderd. De e-mail met dit label blijft waar die is.</string>
     <string name="delete_label_jmap">Het label wordt van je mailserver verwijderd. De e-mail met dit label blijft waar die is.</string>
-    <string name="delete_folder_server">De map wordt van je mailserver verwijderd. De e-mail die erin stond, blijft waar die is.</string>
     <string name="label_edit_ellipsis">Wijzig…</string>
     <string name="new_label_inside">Nieuw label hierin…</string>
     <string name="new_folder_inside">Nieuwe map hierin…</string>

@@ -40,7 +40,6 @@
     <string name="delete_folder">Mappa törlése</string>
     <string name="delete_label_gmail">A címke törlődik a Gmailből. A levelek, amelyeken rajta volt, a helyükön maradnak.</string>
     <string name="delete_label_jmap">A címke törlődik a levelezőszerverről. A levelek, amelyeken rajta volt, a helyükön maradnak.</string>
-    <string name="delete_folder_server">A mappa törlődik a levelezőszerverről. A levelek, amelyek benne voltak, a helyükön maradnak.</string>
     <string name="label_edit_ellipsis">Szerkesztés…</string>
     <string name="new_label_inside">Új címke ezen belül…</string>
     <string name="new_folder_inside">Új mappa ezen belül…</string>
