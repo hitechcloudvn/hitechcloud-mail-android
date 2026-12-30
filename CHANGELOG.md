@@ -4,6 +4,8 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.1.7-hitechcloud.1] - 2026-12-31
+
 ### New
 - **A new layout for the phone.** A search bar is at the top of every list, with your account's picture at its end. Its menu, or a swipe from the left, opens everything that was in the Mailboxes tab: accounts, mailboxes, labels, Spaces and Settings. Compose floats at the bottom right, and shrinks to its icon as you scroll down.
 - **Lists say more at a glance.** Unread conversations are in heavier type, with their time in color. Each row has a star at its end, and a tap on a sender's picture selects the conversation.
