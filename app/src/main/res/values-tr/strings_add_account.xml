@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Gmail, Google Hesabınızdan alınan bir uygulama parolasıyla.</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com, Hotmail ve Microsoft 365. Microsoft’un sayfasında oturum açarsınız.</string>
+    <string name="add_account_google_hitechcloud_id_detail">Gmail ve Google Workspace. HiTechCloud ID ile oturum açın, ardından Google sayfasında erişime izin verin.</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com, Hotmail ve Microsoft 365. HiTechCloud ID ile oturum açın, ardından Microsoft sayfasında erişime izin verin.</string>
     <string name="another_address">Başka bir adres</string>
     <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo veya kendi alan adınız. HiTechCloud Mail sunucuları bulur.</string>
     <string name="imap_email">E-posta</string>

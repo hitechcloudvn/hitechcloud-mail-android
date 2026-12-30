@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Gmail, a Google-fiókjában létrehozott alkalmazásjelszóval.</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com, Hotmail és Microsoft 365. A Microsoft oldalán jelentkezik be.</string>
+    <string name="add_account_google_hitechcloud_id_detail">Gmail és Google Workspace. Jelentkezz be a HiTechCloud ID-vel, majd engedélyezd a hozzáférést a Google oldalán.</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com, Hotmail és Microsoft 365. Jelentkezz be a HiTechCloud ID-vel, majd engedélyezd a hozzáférést a Microsoft oldalán.</string>
     <string name="another_address">Másik cím</string>
     <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo vagy saját domain. A HiTechCloud Mail megkeresi a szervereket.</string>
     <string name="imap_email">E-mail</string>

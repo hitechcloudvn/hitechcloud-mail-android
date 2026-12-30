@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Gmail с паролем приложения из аккаунта Google.</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com, Hotmail и Microsoft 365. Вход выполняется на странице Microsoft.</string>
+    <string name="add_account_google_hitechcloud_id_detail">Gmail и Google Workspace. Войдите с помощью HiTechCloud ID, затем разрешите доступ на странице Google.</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com, Hotmail и Microsoft 365. Войдите с помощью HiTechCloud ID, затем разрешите доступ на странице Microsoft.</string>
     <string name="another_address">Другой адрес</string>
     <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo или ваш собственный домен. HiTechCloud Mail найдёт серверы.</string>
     <string name="imap_email">Эл. почта</string>

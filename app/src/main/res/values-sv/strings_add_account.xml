@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Gmail, med ett applösenord från ditt Google-konto.</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com, Hotmail och Microsoft 365. Du loggar in på Microsofts sida.</string>
+    <string name="add_account_google_hitechcloud_id_detail">Gmail och Google Workspace. Logga in med ditt HiTechCloud ID och tillåt sedan åtkomst på sidan från Google.</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com, Hotmail och Microsoft 365. Logga in med ditt HiTechCloud ID och tillåt sedan åtkomst på sidan från Microsoft.</string>
     <string name="another_address">En annan adress</string>
     <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo eller din egen domän. HiTechCloud Mail hittar servrarna.</string>
     <string name="imap_email">E-post</string>
