@@ -121,6 +121,7 @@ All of them run the same [mail engine](https://github.com/hitechcloudvn/hitechcl
 - [Developing HiTechCloud Mail for Android](docs/development.md): building, sign-in, the engine, tests and where things live
 - [Architecture](docs/architecture.md): the layers, and where a feature plugs in
 - [CONTRIBUTING.md](CONTRIBUTING.md): what a good change looks like, and the commit style
+- [Vietnamese guides](docs/vi/README.md): introduction, user guide and technical guide, with a [catalog](docs/presentation/hitechcloud-mail-android-catalog-vi.pdf), a [handbook](docs/presentation/hitechcloud-mail-android-so-tay-ky-thuat-vi.pdf) and a [full deck](docs/presentation/hitechcloud-mail-android-day-du-vi.pptx)
 
 ## Contributing
 

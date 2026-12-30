@@ -6,7 +6,7 @@
 
 Ứng dụng thư cho Android 10 trở lên, giữ thư ngay trên điện thoại.
 
-Tải về: [PowerPoint](hitechcloud-mail-android-vi.pptx) · [PDF](hitechcloud-mail-android-vi.pdf)
+Tải về: [PowerPoint](hitechcloud-mail-android-vi.pptx) · [PDF](hitechcloud-mail-android-vi.pdf) · Slide đầy đủ: [PowerPoint](hitechcloud-mail-android-day-du-vi.pptx), [PDF](hitechcloud-mail-android-day-du-vi.pdf) · [Catalog](hitechcloud-mail-android-catalog-vi.pdf) · [Sổ tay](hitechcloud-mail-android-so-tay-ky-thuat-vi.pdf) · [Hướng dẫn](../vi/README.md)
 
 ## Đọc thư không qua trung gian
 

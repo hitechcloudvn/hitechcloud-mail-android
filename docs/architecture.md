@@ -33,7 +33,7 @@ vn.hitechcloud.mail.core.Engine       (Rust, UniFFI + JNA) + KeystoreSecretStore
 - **`MailEngine`** is `EngineInterface`, the engine's whole generated interface, which `Engine` implements. The app never names `Engine` elsewhere, so previews, the demo and tests run on `SampleEngine`, which delegates to `unsupportedEngine()` (every call throws `Unsupported`) and overrides only what it serves.
 - **`KeystoreSecretStore`**: each secret sealed with AES-256-GCM under a non-exportable Keystore key, its service and account bound in as associated data, in a file named by their SHA-256 under `noBackupFiles/secrets`. `NotFound` and real errors stay apart; errors name only the step, and nothing is logged.
 - **`SystemDnsResolver`**: MX and TXT lookups through `android.net.DnsResolver.rawQuery`, five seconds at most, answers read by `DnsMessage`.
-- **`EngineFolders`**: `noBackupFiles/hitechcloud-mail` for the store and settings, `cache/hitechcloud-mail` for what can be fetched again. Backups and device transfers exclude everything (`data_extraction_rules.xml`).
+- **`EngineFolders`**: `noBackupFiles/hitechcloudmail` for the store and settings, `cache/hitechcloudmail` for what can be fetched again. Backups and device transfers exclude everything (`data_extraction_rules.xml`).
 - **`OAuthConfig`**: the client ids from `local.properties` (through `BuildConfig`), checked for shape, and each provider's redirect.
 
 ## The engine on Android
