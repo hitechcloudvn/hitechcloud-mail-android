@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HiTechCloud Mail</string>
+    <string name="connect_your_inbox">Kết nối hộp thư của bạn</string>
+    <string name="connect_your_inbox_word">hộp thư</string>
+    <string name="welcome_subtitle">HiTechCloud Mail đăng nhập qua nhà cung cấp của bạn. Thư được mã hoá và lưu trên chính điện thoại này.</string>
+    <string name="continue_with_google">Tiếp tục với Google</string>
+    <string name="continue_with_microsoft">Tiếp tục với Microsoft</string>
+    <string name="use_another_address">Dùng địa chỉ khác</string>
+    <string name="private_by_default">Riêng tư theo mặc định. Không quảng cáo, không theo dõi.</string>
+    <string name="inbox">Hộp thư đến</string>
+    <string name="yesterday">Hôm qua</string>
+    <string name="unread">Chưa đọc</string>
+    <string name="unknown_sender">Người gửi không xác định</string>
+    <string name="no_subject">(không có tiêu đề)</string>
+    <string name="back">Quay lại</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Đã đăng xuất</string>
+    <string name="error_title_not_configured">Chưa thiết lập đăng nhập</string>
+    <string name="error_title_offline">Bạn đang ngoại tuyến</string>
+    <string name="error_title_failed">Không thực hiện được</string>
+    <string name="error_signed_out">Tài khoản này đã bị đăng xuất. Đăng nhập lại để tiếp tục nhận thư.</string>
+    <string name="error_offline">Bạn đang ngoại tuyến. HiTechCloud Mail hiển thị những gì có trên điện thoại này và sẽ cập nhật khi có mạng trở lại.</string>
+    <string name="error_not_found">Mục này không còn nữa.</string>
+    <string name="error_history_expired">Đang tải lại danh sách thư của hộp thư.</string>
+    <string name="error_needs_full_access">Để xoá vĩnh viễn, cần thêm một quyền từ Google.</string>
+    <string name="error_busy">Dịch vụ thư của bạn đang bận. Hãy thử lại sau một phút.</string>
+    <string name="error_secret_store">HiTechCloud Mail không đọc được bộ nhớ bảo mật. Hãy mở khoá điện thoại rồi thử lại.</string>
+    <string name="error_needs_consent">Đăng nhập lại tài khoản này để nhận thư mới ngay khi thư đến.</string>
+    <string name="error_unsupported">Tài khoản này không hỗ trợ thao tác đó.</string>
+    <string name="error_failed">Đã xảy ra lỗi. Hãy thử lại.</string>
+    <string name="sign_in_google_not_set_up">Bản HiTechCloud Mail này chưa thiết lập đăng nhập bằng Google.</string>
+    <string name="sign_in_microsoft_not_set_up">Bản HiTechCloud Mail này chưa thiết lập đăng nhập bằng Microsoft.</string>
+    <string name="sign_in_page_failed">Không mở được trang đăng nhập. Hãy thử lại.</string>
+    <string name="still_opening">HiTechCloud Mail vẫn đang mở. Hãy thử lại.</string>
+    <!-- The quiet notification Android shows while a push wakes HiTechCloud Mail to check (Android 10 and 11). -->
+    <string name="push_checking">Đang kiểm tra thư…</string>
+</resources>

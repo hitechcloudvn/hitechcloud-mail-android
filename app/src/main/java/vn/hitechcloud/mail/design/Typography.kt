@@ -9,6 +9,7 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import vn.hitechcloud.mail.R
+import java.util.Locale
 
 private val Geist = FontFamily(
     Font(R.font.geist_regular, FontWeight.Normal),
@@ -64,7 +65,16 @@ enum class HiTechCloudMailTextStyle(
     /** iOS/Overline: Geist Mono labels ("TODAY", the date). */
     Overline(GeistMono, FontWeight.Medium, false, 11, 14, 8f);
 
-    val style: TextStyle by lazy {
+    private val own: TextStyle by lazy { styled(family) }
+
+    /** With the system's serif in place of Instrument Serif, which lacks the language's letters. */
+    private val plainSerif: TextStyle by lazy { styled(FontFamily.Serif) }
+
+    /** Read as it is drawn: the app's language can change while it runs. */
+    val style: TextStyle
+        get() = if (family === InstrumentSerif && !titleSerifWrites(Locale.getDefault().language)) plainSerif else own
+
+    private fun styled(family: FontFamily): TextStyle =
         TextStyle(
             fontFamily = family,
             fontWeight = weight,
@@ -74,5 +84,10 @@ enum class HiTechCloudMailTextStyle(
             letterSpacing = (trackingPercent / 100f).em,
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
         )
-    }
 }
+
+/**
+ * Whether Instrument Serif has every letter of [language]. It lacks Vietnamese's stacked marks
+ * (ế, ộ, ữ), which would come from another font in the middle of a word.
+ */
+internal fun titleSerifWrites(language: String): Boolean = language != "vi"

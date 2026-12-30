@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Hộp thư</string>
+    <string name="compose">Soạn thư</string>
+    <string name="search">Tìm kiếm</string>
+</resources>

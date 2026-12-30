@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">SAO LƯU</string>
+    <string name="backup_export">Xuất…</string>
+    <string name="backup_import">Nhập…</string>
+    <string name="backup_footnote">Cài đặt, tài khoản, chữ ký, địa chỉ và màu nhãn trong một tệp. Không gồm mật khẩu, thông tin đăng nhập và thư. Tệp không được mã hoá.</string>
+    <string name="backup_saved_as">Đã lưu thành “%1$s”. Hãy cất giữ ở nơi an toàn.</string>
+    <string name="backup_could_not_save">Không lưu được “%1$s”: %2$s</string>
+    <string name="backup_could_not_open">Không mở được tệp: %1$s</string>
+    <string name="backup_too_large">Tệp này quá lớn, không phải bản sao lưu cài đặt của HiTechCloud Mail.</string>
+    <string name="backup_imported">Đã nhập từ “%1$s”.</string>
+    <string name="backup_imported_add_one">Đã nhập từ “%1$s”. Hãy thêm %2$s rồi nhập lại để khôi phục chữ ký của tài khoản đó.</string>
+    <string name="backup_imported_add_many">Đã nhập từ “%1$s”. Hãy thêm %2$s rồi nhập lại để khôi phục chữ ký của các tài khoản đó.</string>
+    <string name="backup_sign_in_to">Đăng nhập %1$s trong Cài đặt › Tài khoản.</string>
+    <string name="backup_review_title">Thay thế cài đặt của bạn?</string>
+    <string name="backup_review_summary">Cài đặt của bạn sẽ được thay bằng cài đặt trong “%1$s”.</string>
+    <string name="backup_review_summary_accounts">Cài đặt của bạn sẽ được thay bằng cài đặt trong “%1$s”, cùng với chữ ký, địa chỉ và màu nhãn của %2$s.</string>
+    <string name="backup_accounts_here_header">TÀI KHOẢN TRÊN ĐIỆN THOẠI NÀY</string>
+    <string name="backup_added_header">ĐƯỢC THÊM, CHƯA ĐĂNG NHẬP</string>
+    <string name="backup_not_here_header">KHÔNG CÓ TRÊN ĐIỆN THOẠI NÀY</string>
+    <string name="backup_added_footnote">%1$s cũng được thêm nhưng chưa đăng nhập: hãy đăng nhập sau khi nhập xong.</string>
+    <string name="backup_missing_one_footnote">%1$s không có trên điện thoại này: hãy thêm tài khoản rồi nhập lại để khôi phục chữ ký.</string>
+    <string name="backup_missing_many_footnote">%1$s không có trên điện thoại này: hãy thêm các tài khoản rồi nhập lại để khôi phục chữ ký.</string>
+    <string name="backup_replace">Thay thế</string>
+    <plurals name="backup_replace_templates">
+        <item quantity="other">%1$d mẫu thư sẽ được thêm vào các mẫu của bạn.</item>
+    </plurals>
+    <plurals name="backup_templates_skipped">
+        <item quantity="other">Không thêm được %1$d mẫu thư.</item>
+    </plurals>
+    <plurals name="backup_replace_spaces">
+        <item quantity="other">%1$d Không gian trong tệp sẽ thay thế Không gian của bạn.</item>
+    </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="other">%1$d bộ lọc sẽ được thêm vào các bộ lọc của bạn.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="other">%1$d bộ lọc trong số đó chuyển thư vào Thùng rác.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="other">Không thêm được %1$d bộ lọc.</item>
+    </plurals>
+</resources>

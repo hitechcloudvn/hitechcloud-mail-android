@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Người gửi bị chặn</string>
+    <string name="blocked_footnote">Thư của họ vào thẳng nhãn Đã chặn, được đánh dấu đã đọc và không bao giờ tạo thông báo.</string>
+    <string name="blocked_how">Để chặn ai đó, hãy mở thư của họ rồi chọn Chặn người gửi trong menu ⋯.</string>
+    <string name="unblock">Bỏ chặn</string>
+    <string name="unblock_address">Bỏ chặn %1$s</string>
+    <string name="unblock_title">Bỏ chặn người gửi này?</string>
+    <string name="unblock_message">Thư từ %1$s sẽ lại vào hộp thư đến và có thông báo. Thư đã chặn vẫn nằm trong nhãn Đã chặn.</string>
+    <string name="no_address_to_block">Người gửi đó không có địa chỉ để chặn.</string>
+    <string name="sender_blocked">Đã chặn %1$s.</string>
+    <string name="sender_unblocked">Đã bỏ chặn %1$s.</string>
+</resources>

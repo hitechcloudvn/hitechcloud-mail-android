@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="other">%d người gửi mới chờ bạn duyệt</item>
+    </plurals>
+    <string name="gatekeeper">Người gác cổng</string>
+    <string name="gatekeeper_what">Thư đầu tiên từ người bạn chưa quen sẽ chờ ở Người gác cổng cho đến khi bạn chấp nhận hoặc chặn họ. Thư không hiện trong hộp thư đến và không có thông báo. Các ứng dụng thư khác vẫn hiển thị thư này.</string>
+    <string name="gatekeeper_each_device">Mỗi thiết bị có Người gác cổng riêng: bạn cần chấp nhận người gửi trên cả điện thoại và máy tính. Người gửi bị chặn thì bị chặn trên mọi thiết bị.</string>
+    <string name="gatekeeper_intro">Những người này viết cho bạn lần đầu. Chấp nhận họ để thư vào hộp thư đến.</string>
+    <string name="gatekeeper_empty_title">Không có ai đang chờ</string>
+    <string name="gatekeeper_empty_line">Thư từ người bạn chưa quen sẽ chờ ở đây để bạn quyết định.</string>
+    <string name="gatekeeper_ask">%1$s viết cho bạn lần đầu. Chấp nhận thư của họ?</string>
+    <string name="gatekeeper_accept">Chấp nhận</string>
+    <string name="gatekeeper_block">Chặn</string>
+    <string name="gatekeeper_accepted">Thư từ %1$s sẽ vào hộp thư đến</string>
+    <string name="gatekeeper_blocked">Đã chặn %1$s</string>
+    <string name="gatekeeper_offline">Bạn đang ngoại tuyến. Cần có mạng để chặn người gửi.</string>
+    <string name="gatekeeper_not_saved">Không thay đổi được cài đặt này.</string>
+</resources>

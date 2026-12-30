@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Tạm ẩn đến</string>
+    <string name="snooze_later_today">Lát nữa hôm nay</string>
+    <string name="snooze_in_three_hours">Sau ba giờ</string>
+    <string name="snooze_tomorrow">Ngày mai</string>
+    <string name="snooze_tomorrow_evening">Tối mai</string>
+    <string name="snooze_this_weekend">Cuối tuần này</string>
+    <string name="snooze_next_week">Tuần sau</string>
+    <string name="snooze_in_three_days">Sau ba ngày</string>
+    <string name="snooze_in_a_week">Sau một tuần</string>
+    <string name="pick_date_and_time">Chọn ngày và giờ</string>
+    <string name="shown">Đang hiện</string>
+    <string name="hidden">Đang ẩn</string>
+    <string name="only_if_nobody_replies">Chỉ khi không ai trả lời</string>
+    <string name="snooze_day">Ngày</string>
+    <string name="snooze_time">Giờ</string>
+    <string name="snooze_time_hint">Giờ dạng 4:30 PM, 16:30 hoặc 12:00</string>
+    <string name="not_a_time">Đó không phải là giờ hợp lệ.</string>
+    <string name="time_has_passed">Giờ đó đã qua. Hãy chọn giờ muộn hơn.</string>
+    <string name="snooze_type_label">Nhập thời gian</string>
+    <string name="snooze_type_placeholder">Nhập thời gian, ví dụ %1$s</string>
+    <string name="snooze_type_hint">Thử %1$s</string>
+    <string name="snooze_type_not_a_time">Không phải thời gian hợp lệ</string>
+    <string name="snooze_guess_today_at">Hôm nay, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Ngày mai, %1$s</string>
+    <string name="snooze_guess_next_day">%1$s tuần sau</string>
+    <string name="snooze_guess_next_weekend">Cuối tuần sau</string>
+    <string name="snooze_guess_next_month">Tháng sau</string>
+    <string name="snooze_guess_next_year">Năm sau</string>
+    <string name="snooze_guess_tonight">Đêm nay</string>
+    <string name="snooze_guess_this_evening">Tối nay</string>
+    <string name="snooze_guess_this_afternoon">Chiều nay</string>
+    <string name="snooze_guess_end_of_day">Cuối ngày</string>
+    <string name="snooze_guess_end_of_week">Cuối tuần làm việc</string>
+    <string name="snooze_guess_end_of_month">Cuối tháng</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="other">Sau %1$d phút</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="other">Sau %1$d giờ</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">Sau %1$d giờ %2$d phút</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="other">Sau %1$d ngày</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="other">Sau %1$d tuần</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="other">Sau %1$d tháng</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="other">Sau %1$d năm</item>
+    </plurals>
+</resources>

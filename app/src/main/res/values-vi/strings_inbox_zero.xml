@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_zero_title">Hộp thư trống.</string>
+    <string name="inbox_zero_title_word">trống.</string>
+    <string-array name="daily_lines">
+        <item>Ý tưởng hay nhất hiếm khi đến qua email.</item>
+        <item>Ra ngắm bầu trời đi. Trời đang vẽ gì đó đấy.</item>
+        <item>Gọi cho người mà bình thường bạn chỉ gửi email.</item>
+        <item>Đi mua cà phê bằng đường vòng.</item>
+        <item>Nghĩ tiếp điều bạn chưa có thời gian để nghĩ.</item>
+        <item>Cứ bắt đầu, dở cũng được. Sửa sau.</item>
+        <item>Đọc mười trang của thứ gì đó không ai gửi cho bạn.</item>
+        <item>Đi bộ đến khi thôi soạn thư trả lời trong đầu.</item>
+        <item>Vẽ ra trước khi giải thích.</item>
+        <item>Tưới cây đi. Cây không viết thư, nhưng cây biết đấy.</item>
+        <item>Mở cửa sổ và không làm gì trong một phút.</item>
+        <item>Tìm hiểu tên một loài cây trên phố nhà bạn.</item>
+        <item>Hãy khó liên lạc một lúc.</item>
+        <item>Đâu đó gần đây, có một chú chó rất muốn gặp bạn.</item>
+        <item>Viết câu đầu tiên. Chỉ câu đầu tiên thôi.</item>
+        <item>Học pha thật ngon một ly cocktail hoặc mocktail.</item>
+        <item>Đi bơi, hoặc ít nhất ra ngồi gần nước.</item>
+        <item>Trò chuyện với cây. Cây biết lắng nghe lắm.</item>
+        <item>Đi mua loại bánh mì ngon ấy đi.</item>
+        <item>Huỷ đăng ký một thứ chẳng bao giờ có ích.</item>
+        <item>Chụp thật đẹp một thứ bình thường.</item>
+        <item>Hỏi tên người hàng xóm của bạn.</item>
+        <item>Kể một câu chuyện cười thật dở. Vẫn vui mà.</item>
+        <item>Để ý mùi không khí sau cơn mưa.</item>
+        <item>Đến bảo tàng và chỉ đứng trước một hiện vật.</item>
+        <item>Ngắm mưa, nếu trời đang mưa.</item>
+        <item>Tìm hiểu tên một loài hoa đang nở gần bạn.</item>
+        <item>Đọc bài thơ bạn từng bỏ qua hồi đi học.</item>
+        <item>Soạn một danh sách nhạc để nghe trên đường đi làm.</item>
+        <item>Bạn sẽ làm gì nếu không cần phải hoàn hảo?</item>
+        <item>Nhờ một người lạ gợi ý điều gì đó.</item>
+        <item>Ngồi xuống sàn để đổi góc nhìn.</item>
+        <item>“Không gì cuốn hút bằng một trái tim dịu dàng.” Jane Austen</item>
+        <item>Để túi ở nhà và đi lang thang một chút.</item>
+        <item>Uống một ly nước. Rồi thêm ly nữa.</item>
+        <item>Hôm nay để người khác chọn nhạc nhé.</item>
+        <item>Hỏi ai đó tuần này của họ thực sự ra sao.</item>
+        <item>Hãy để giờ yên tĩnh được yên tĩnh.</item>
+        <item>Nhìn lên trời đêm và tìm một hành tinh.</item>
+        <item>Tìm hiểu câu chuyện đằng sau tên bạn.</item>
+        <item>Dành chút thời gian cho chẳng việc gì cả.</item>
+        <item>Làm sẵn một ổ bánh mì cho bạn của lát nữa.</item>
+        <item>Pha cà phê theo cách chậm rãi.</item>
+        <item>Đọc về một nơi bạn chưa từng nghe tên.</item>
+        <item>Thức dậy và đừng xem gì trong một giờ.</item>
+        <item>Viết một bài haiku về buổi sáng của bạn.</item>
+        <item>“Trong tôi có muôn người.” Walt Whitman</item>
+        <item>Ra chợ và trò chuyện với một người bán hàng.</item>
+        <item>Đọc thứ gì đó được viết từ trăm năm trước.</item>
+        <item>Có vấn đề cứ để mai hẵng giải quyết.</item>
+        <item>Viết thư cho chính bạn của một năm sau.</item>
+        <item>Dọn giường gọn gàng rồi nằm lên, đầy tự hào.</item>
+        <item>Để ý mùi đầu tiên bạn ngửi thấy khi ra ngoài.</item>
+        <item>Hỏi bạn của tương lai xem điều gì mới quan trọng.</item>
+        <item>Nhìn lại xem năm nay bạn đã đi được bao xa.</item>
+        <item>Thử một loại bánh mì mới.</item>
+        <item>Tối nay đừng lên kế hoạch gì cả.</item>
+        <item>Nằm xuống và ngắm trần nhà một lúc.</item>
+        <item>Hỏi một người bạn xem nên nghe bài hát nào.</item>
+        <item>Đi ngủ trước khi thấy mệt.</item>
+        <item>Ghé hiệu sách và mua cuốn có bìa bạn thích nhất.</item>
+        <item>Tìm hiểu các chòm sao trên đầu bạn tối nay.</item>
+        <item>Tháng này, hãy ngắm bình minh một lần.</item>
+        <item>Ra cửa sổ và vẫy tay chào không ai cả.</item>
+        <item>Thử viết bằng tay còn lại.</item>
+        <item>Đi ra rìa thành phố rồi ngoảnh lại nhìn.</item>
+        <item>Đi chân trần trong nhà một buổi tối.</item>
+        <item>Hôm nay hãy tự tay làm một thứ gì đó.</item>
+        <item>Hít sâu năm hơi trước cuộc họp tiếp theo.</item>
+        <item>Ngắm ngọn nến trong một phút.</item>
+        <item>Mang bữa trưa ra công viên.</item>
+        <item>Ngồi ngoài trời đến khi cà phê nguội.</item>
+        <item>Liệt kê những điều suôn sẻ hôm nay.</item>
+        <item>Để lại một bông hoa ở nơi không ai ngờ.</item>
+        <item>Cảm ơn một người chuyên sửa chữa đồ đạc.</item>
+        <item>Nấu một bữa trưa mà bạn tự hào mời người khác.</item>
+        <item>Nói với ai đó rằng nhờ họ mà việc của bạn nhẹ hơn.</item>
+        <item>Bật một chiếc đĩa than và nghe hết mặt A.</item>
+        <item>Về nhà bằng một con phố khác.</item>
+        <item>Ra rạp xem một bộ phim.</item>
+        <item>Viết lời cảm ơn trên giấy thật.</item>
+        <item>Vươn cổ một chút. Cổ đã đỡ đầu bạn cả ngày rồi.</item>
+        <item>Ôm một người đang cần được ôm.</item>
+        <item>Học nấu một món của ông bà.</item>
+        <item>Khen một chú mèo là giỏi lắm. Mèo biết rồi.</item>
+        <item>Tìm mặt trăng giữa ban ngày.</item>
+        <item>Làm một việc thật chậm và thật kỹ.</item>
+        <item>Nướng bánh rồi đem tặng một nửa.</item>
+        <item>Đi ngắm nước, sông hồ hay biển đều được.</item>
+        <item>Đọc lại chú thích trong mã cũ của bạn. Nhẹ lời thôi.</item>
+        <item>Viết lá thư bạn vẫn né tránh, rồi gửi đi.</item>
+        <item>Dành buổi tối cho những người dễ mến.</item>
+        <item>Tìm một đài phun nước và lắng nghe.</item>
+        <item>Vẽ nguệch ngoạc bên lề giấy. Thế cũng là suy nghĩ.</item>
+        <item>Tối nay, ghi ra giấy việc đầu tiên của ngày mai.</item>
+        <item>Đọc chương đầu của một cuốn sách mới.</item>
+        <item>Nói với ai đó điều họ đã dạy bạn.</item>
+        <item>Lau ô cửa sổ bạn hay nhìn ra nhất.</item>
+        <item>Thử đổi chỗ ngồi ở bàn ăn.</item>
+        <item>Ngắm mây hết một bài hát.</item>
+        <item>Bàn phím cần chợp mắt. Có khi bạn cũng vậy.</item>
+        <item>Đọc to cho ai đó nghe, hoặc cho chính mình.</item>
+        <item>Ra ngắm tàu hoả, tàu thuyền hay máy bay.</item>
+        <item>“Làm tốt hơn nói hay.” Benjamin Franklin</item>
+        <item>“Làm cho chạy, làm cho đúng, rồi làm cho nhanh.” Kent Beck</item>
+        <item>Giải ô chữ, hoặc ít nhất thử xem.</item>
+        <item>Tối nay ra ngắm trăng nhé.</item>
+        <item>Lắng nghe âm thanh của con phố nhà bạn.</item>
+        <item>Làm một máng ăn cho chim, hoặc tìm một cái để ngắm.</item>
+        <item>Ghé thăm một người bạn mà không cần lý do.</item>
+        <item>“Ít hơn là nhiều hơn.” Ludwig Mies van der Rohe</item>
+        <item>Chụp ánh sáng trong căn phòng của bạn.</item>
+        <item>Dành một phút ngắm một thứ được làm khéo.</item>
+        <item>Nhảy một chút đi. Cuộc họp này không có ai đâu.</item>
+        <item>Viết một tấm bưu thiếp và gửi đi.</item>
+        <item>Mua một cuốn sổ mà bạn không ngại viết bừa.</item>
+        <item>Ngồi ở một chỗ mới và xem bạn nhận ra điều gì.</item>
+        <item>Vừa làm vừa ngân nga. Chẳng ai phiền đâu.</item>
+        <item>Hôm nay nghỉ sớm một chút.</item>
+        <item>Ra ngoài trước khi mặt trời lặn.</item>
+        <item>Ngắm thật kỹ một chiếc lá.</item>
+        <item>Viết một câu khiến bạn tự hào.</item>
+        <item>Ra chợ thật sớm và xem chợ thức giấc.</item>
+        <item>Viết ba câu về ngày hôm nay.</item>
+        <item>Gật đầu với một điều nhỏ và mới.</item>
+        <item>Vẽ bàn tay bạn. Người mẫu luôn có mặt.</item>
+        <item>Tìm một bài hát bằng thứ tiếng bạn không biết.</item>
+        <item>Thử huýt sáo trọn một bài hát.</item>
+        <item>Dành mười phút dưới nắng.</item>
+        <item>Vẽ theo trí nhớ bản đồ một nơi bạn yêu thích.</item>
+        <item>Gấp một chiếc máy bay giấy và phóng thử một lần.</item>
+        <item>Tìm căn phòng yên tĩnh nhất và ngồi đó.</item>
+        <item>Gửi bạn bè ảnh một thứ kỳ lạ bạn vừa thấy.</item>
+        <item>Dành thời gian với một người lớn tuổi hơn bạn.</item>
+        <item>Tối nay, để công việc lại chỗ làm.</item>
+        <item>Ra ngoài lúc chập tối và ngắm đèn dần sáng.</item>
+        <item>Gọi cho ông bà, hoặc cho người còn nhớ về họ.</item>
+        <item>Lắng nghe ai đó kể một câu chuyện dài.</item>
+        <item>Tìm cái cây già nhất có thể và chào một tiếng.</item>
+        <item>Coi như đèn tủ lạnh sáng lên để tán thưởng bạn.</item>
+        <item>Ngắm hoàng hôn từ một nơi mới.</item>
+        <item>Nấu một món mất cả buổi chiều.</item>
+        <item>“Nghỉ ngơi không phải là lười biếng.” John Lubbock</item>
+        <item>Thử phác hoạ khung cảnh ngoài cửa sổ.</item>
+        <item>Sáng mai ăn sáng thật thong thả.</item>
+        <item>Viết thư cho một tác giả mà bạn yêu thích.</item>
+        <item>Làm xong một việc nhỏ còn dang dở.</item>
+        <item>Viết một bài thơ ngắn. Không cần ai đọc cả.</item>
+        <item>Tối nay đi ngủ sớm mười phút.</item>
+        <item>Tự hỏi mình có thể thôi làm việc gì.</item>
+        <item>Đứng dậy và vươn tay lên trần nhà.</item>
+        <item>Nhìn ra ngoài cửa sổ năm phút.</item>
+        <item>Đọc một mạch hết một tập thơ ngắn.</item>
+        <item>Đọc sách đến khi trà nguội.</item>
+        <item>Ngồi cạnh cửa sổ trên xe buýt.</item>
+        <item>Nghĩ ra câu chuyện về một ngày của một người lạ.</item>
+        <item>Ghé vào nơi bạn đã đi ngang cả trăm lần.</item>
+        <item>Tắt màn hình sớm hơn mười phút.</item>
+        <item>“Biết thôi chưa đủ, ta còn phải áp dụng.” Goethe</item>
+        <item>Hít vào bốn nhịp, thở ra sáu nhịp. Hai lần.</item>
+        <item>Dành một phút để tự khen việc mình làm.</item>
+        <item>Đâu đó, có một chiếc dập ghim tự hào về bạn.</item>
+        <item>Hỏi một em nhỏ xem em muốn phát minh ra gì.</item>
+        <item>Lên giường với một cuốn sách, không phải màn hình.</item>
+        <item>Chiếc ghế của bạn muốn nghỉ vài phút.</item>
+        <item>Đi ngủ và nghĩ về bữa sáng ngày mai.</item>
+        <item>Gọi một số đã lâu bạn không gọi.</item>
+        <item>Ra ngoài và tìm ba sắc xanh lá khác nhau.</item>
+        <item>Sửa một điều phiền toái nhỏ bạn vẫn chịu đựng.</item>
+        <item>Nói ra một lời khen mà bạn thường giữ trong lòng.</item>
+        <item>Để điện thoại ở phòng khác một giờ.</item>
+        <item>Để bài toán khó ngấm dần trong lúc đi dạo.</item>
+        <item>Đi mua một quả táo từ chính người trồng.</item>
+        <item>Đọc nốt cuốn sách trên tủ đầu giường.</item>
+        <item>Chọn ảnh trong điện thoại thành một album bạn yêu thích.</item>
+        <item>Dọn một ngăn kệ toàn đồ bạn không dùng.</item>
+        <item>Hỏi ai đó nếu mai được đi thì họ sẽ đi đâu.</item>
+        <item>Pha một cốc gì đó ấm nóng và ôm trong tay.</item>
+        <item>Dạy ai đó một điều bạn biết rõ.</item>
+        <item>Hỏi ai đó về cuốn sách họ thích nhất.</item>
+        <item>Lật sang trang. Ngày mai là một trang mới.</item>
+        <item>“Điều cốt yếu thì mắt thường không nhìn thấy.” Saint-Exupéry</item>
+        <item>Ngồi với ly cà phê đến khi uống cạn.</item>
+        <item>Đọc lại cuốn sách bạn thích nhất thời thơ ấu.</item>
+        <item>Chơi thử một trò từ thời thơ ấu.</item>
+        <item>Soạn danh sách nhạc tặng một người bạn.</item>
+        <item>Đi bộ quanh khu nhà giữa hai việc.</item>
+        <item>Chọn một loại quả bạn chưa từng ăn.</item>
+        <item>Làm một khu vườn tí hon trong chậu.</item>
+        <item>Lên một nơi thật cao và ngắm cảnh.</item>
+        <item>Tập trung vào một bữa ăn từ đầu đến cuối.</item>
+        <item>Viết đánh giá tốt cho một quán nhỏ bạn yêu thích.</item>
+        <item>Cho mắt nghỉ một phút. Thật đấy.</item>
+        <item>Xem người ta chơi một trò bạn không biết.</item>
+        <item>Gọt một cây bút chì và dùng nó.</item>
+        <item>Tìm nơi có khung cảnh đẹp nhất gần nhà.</item>
+        <item>Tìm xem tiệm bánh gần bạn nhất ở đâu.</item>
+        <item>Tự thưởng cho mình cây bút xịn ấy.</item>
+        <item>Cho một món đồ cũ cuộc đời thứ hai.</item>
+        <item>Viết lại cảm giác của ngày hôm nay.</item>
+        <item>Tối nay thắp chút ánh sáng ấm trong phòng.</item>
+        <item>Đi dạo và đếm xem gặp bao nhiêu chú chó.</item>
+        <item>Học một trò ảo thuật với bài.</item>
+        <item>“Không phải ai lang thang cũng lạc lối.” J.R.R. Tolkien</item>
+        <item>Hộp thư trống. Khán giả vỗ tay lịch sự.</item>
+        <item>Đun ấm nước pha trà cho người khác.</item>
+        <item>Tìm một góc yên tĩnh và nhận làm của mình.</item>
+        <item>Thăm lại nơi bạn từng đến hồi nhỏ.</item>
+        <item>Để buổi chiều trôi chậm thôi.</item>
+        <item>Dành một giờ tự tay sửa một thứ gì đó.</item>
+        <item>Tự đập tay chúc mừng mình, nhỏ thôi, trang trọng thôi.</item>
+        <item>Học một từ trong thứ tiếng bạn không biết.</item>
+        <item>Đi thật chậm qua một nơi thật đẹp.</item>
+        <item>Đến thư viện và mượn cuốn thứ ba bạn chạm vào.</item>
+        <item>Tìm hiểu tên chú chim ngoài cửa sổ.</item>
+        <item>Đâu đó, một email vẫn đang tìm bạn. Trốn đi.</item>
+        <item>Viết ra điều bạn sẽ làm nếu có một ngày rảnh.</item>
+        <item>Dọn bàn làm việc và xem nó gợi ý điều gì.</item>
+        <item>Bắt đầu một danh sách những từ bạn yêu thích.</item>
+        <item>Hỏi thăm một đồng nghiệp cũ.</item>
+        <item>Trồng rau thơm bên bệ cửa sổ.</item>
+        <item>Vươn vai như thể chẳng có ai trong cuộc họp.</item>
+        <item>Hỏi một câu mà bạn nghĩ là quá đơn giản.</item>
+        <item>Ăn trưa cách xa mọi màn hình.</item>
+        <item>“Hãy theo nhịp của thiên nhiên: bí quyết của nàng là kiên nhẫn.” Emerson</item>
+        <item>Ghi lại một ý tưởng trước khi nó bay mất.</item>
+        <item>Pha trà và uống khi trà còn ấm.</item>
+        <item>Viết ra một điều bạn đã đổi ý.</item>
+        <item>Học cách gấp thật khéo một thứ.</item>
+        <item>Nói thành lời điều bạn thấy biết ơn.</item>
+        <item>Viết ra một câu hỏi bạn chưa trả lời được.</item>
+        <item>Mỉm cười với ai đó khi đi dạo.</item>
+        <item>Chợp mắt một lát mà không cần xin lỗi.</item>
+        <item>Chọn một nỗi lo và viết ra. Rồi gập sổ lại.</item>
+        <item>“Ngày thì dài, mà năm thì ngắn.” Gretchen Rubin</item>
+        <item>“Hy vọng là sinh vật có lông vũ.” Emily Dickinson</item>
+        <item>Lên danh sách bài hát cho một chuyến xe dài.</item>
+        <item>Gọi cho ai đó chỉ để nghe giọng họ.</item>
+        <item>Hôm nay hãy dành chỗ cho ý tưởng của một người bạn.</item>
+        <item>Ngồi bên mặt nước và để nước kể chuyện.</item>
+        <item>Hỏi xem ai đó đang háo hức về điều gì.</item>
+        <item>Hẹn một người bạn và giữ đúng hẹn.</item>
+        <item>Tắt đèn và lắng nghe ngôi nhà.</item>
+        <item>Đọc trang cuối trước, chỉ lần này thôi.</item>
+        <item>Kẹp một lời nhắn vào sách cho người đọc sau.</item>
+        <item>Chào người ở quầy bằng tên của họ.</item>
+        <item>Đọc một truyện ngắn vào giờ trưa.</item>
+        <item>Để lại một lời nhắn dễ thương cho bạn của thứ Hai.</item>
+        <item>Đi biển, hoặc mơ về biển cho ra mơ.</item>
+        <item>“Đừng hoảng hốt.” Douglas Adams</item>
+        <item>Hôm nay hãy để ý sự tử tế. Nó ở khắp nơi.</item>
+        <item>Để lại lời nhắn cho người đến sau bạn.</item>
+        <item>Xem ảnh cũ và nhớ lại một ngày đẹp.</item>
+        <item>Đi bộ đến nơi bạn thường đi xe.</item>
+        <item>Bật bài hát bạn mê hồi mười sáu tuổi.</item>
+        <item>Cố ý để đầu óc lang thang.</item>
+        <item>Hôm nay đọc tin tức ít thôi.</item>
+        <item>Hứa với mình một điều bạn giữ được.</item>
+        <item>Ra ngoài và cảm nhận tiết trời.</item>
+        <item>Chừa chỗ trong lịch cho một bữa trưa dài.</item>
+        <item>Từ chối một việc, thật nhẹ nhàng.</item>
+        <item>Cho mắt nghỉ. Nhìn một thứ ở thật xa.</item>
+        <item>Nghĩ về một người thầy đã thay đổi bạn.</item>
+        <item>Lên kế hoạch cho một chuyến phiêu lưu nhỏ cuối tuần.</item>
+        <item>Học một câu động viên bằng tiếng nói của ai đó.</item>
+        <item>Làm cho bàn làm việc giống bạn hơn một chút.</item>
+        <item>Dọn sạch hộp thư, rồi đóng lại. À, bạn làm rồi.</item>
+        <item>Tìm hiểu một điều về thành phố bạn đang sống.</item>
+        <item>Thử loại trà bạn chưa từng gọi.</item>
+        <item>Viết lời cảm ơn gửi bạn của ngày trước.</item>
+        <item>Ghé tiệm kim khí và ngắm các món dụng cụ.</item>
+        <item>Nhờ ai đó dạy bạn công thức nấu ăn của họ.</item>
+        <item>Đạp xe một vòng, ngắn cũng được.</item>
+        <item>Đi đâu đó một giờ mà không cần kế hoạch.</item>
+        <item>Nấu một món bạn chưa từng nấu.</item>
+        <item>Nghe một album từ đầu đến cuối.</item>
+        <item>Thử một cung đường đi dạo mới.</item>
+        <item>Vẽ thật xấu một kỷ niệm thật đẹp.</item>
+        <item>Tìm hiểu xem đang vào mùa của những gì.</item>
+        <item>Dừng một nhịp trước khi trả lời thư tiếp theo.</item>
+        <item>Viết ra ba điều đã làm bạn cười.</item>
+        <item>Liệt kê những điều bạn muốn học trong năm nay.</item>
+        <item>Liệt kê những người đã làm nên con người bạn.</item>
+        <item>Thay ga giường mới giặt.</item>
+        <item>Tìm hình thù trong những đám mây.</item>
+        <item>Dự báo hôm nay: không có thư mới, đồ ăn vặt rải rác.</item>
+        <item>Viết thư cho một người ở xa.</item>
+        <item>Chụp ảnh chiếc cốc bạn thích nhất.</item>
+        <item>Nhặt một mẩu rác trên đường đi.</item>
+        <item>Đếm các màu bạn thấy từ chỗ đang ngồi.</item>
+        <item>Ghi lại câu hay nhất ai đó đã nói trong tuần.</item>
+        <item>Hãy tò mò. Câu này chưa nổi tiếng đâu. Cứ chờ xem.</item>
+        <item>Vừa đi bộ vừa gọi cho một người bạn.</item>
+        <item>Mời ai đó đến ăn tối.</item>
+        <item>“Cả thế gian là một sân khấu.” Shakespeare</item>
+        <item>Cởi giày ra và nán lại một lúc.</item>
+        <item>Mua hoa mà chẳng cần lý do gì.</item>
+        <item>Gieo một hạt giống và chờ xem.</item>
+        <item>“Đơn giản thôi, đơn giản thôi.” Henry David Thoreau</item>
+        <item>Cho mình nghỉ buổi chiều, nếu được.</item>
+        <item>Tìm xem toà nhà cổ nhất gần bạn là toà nào.</item>
+        <item>Bạn xứng đáng một chiếc bánh quy. Có khi là hai.</item>
+        <item>Tặng ai đó một cuốn sách bạn từng yêu thích.</item>
+        <item>“Hành trình nghìn dặm bắt đầu từ dưới chân mình.” Lão Tử</item>
+        <item>Hỏi xem một thứ vận hành thế nào và thật sự lắng nghe.</item>
+        <item>Ngắm một bức tranh và chọn góc bạn thích nhất.</item>
+        <item>Đặt tên cho một đám mây. Đừng nói với ai là đám nào.</item>
+        <item>Vẫy tay chào một chú bồ câu. Bồ câu thích lắm.</item>
+        <item>Ra về sớm một chút để được đi chậm.</item>
+        <item>Đọc bản đồ chỉ để cho vui.</item>
+        <item>Tìm một băng ghế và mượn mười phút.</item>
+        <item>Học nói cảm ơn bằng năm thứ tiếng.</item>
+        <item>Nấu một nồi canh đủ lớn để chia sẻ.</item>
+        <item>Viết danh sách việc cần làm bằng bút chì.</item>
+        <item>Lau bàn phím đi. Nó đã trải qua nhiều chuyện rồi.</item>
+        <item>Lên giường và ngủ thật.</item>
+        <item>Xem hôm nay gió thổi hướng nào.</item>
+        <item>Để phần cuối ngày không có kế hoạch gì.</item>
+        <item>Tìm một ngọn đồi và leo lên.</item>
+        <item>Sửa cái thứ cứ kêu cọt kẹt ấy.</item>
+        <item>Học thắt một kiểu nút mới.</item>
+        <item>Ra ngắm cây cối thay lá.</item>
+        <item>Hát khi tắm. Thật to vào.</item>
+        <item>Đi xem một buổi hoà nhạc, nhỏ cũng được.</item>
+        <item>Đi hai chiếc tất cọc cạch. Sống vui một chút.</item>
+        <item>Tìm hiểu xem nơi bạn sống ngày xưa là gì.</item>
+        <item>Chơi một bài bằng nhạc cụ bất kỳ, dở cũng được.</item>
+        <item>Tự hỏi điều gì sẽ làm hôm nay thành một ngày đẹp.</item>
+        <item>Nhờ giúp đỡ với việc bạn đang mắc kẹt.</item>
+        <item>Viết đoạn khó trước.</item>
+        <item>Đi thang bộ và đếm số bậc.</item>
+        <item>“Hãy chú tâm. Hãy kinh ngạc. Hãy kể lại.” Mary Oliver</item>
+        <item>Thắp một ngọn nến trong bữa tối.</item>
+        <item>Nhìn về phía chân trời một phút.</item>
+        <item>Đi ngắm một thứ thật cổ.</item>
+        <item>Liệt kê những nơi bạn muốn đến.</item>
+        <item>Ra ngoài không đeo tai nghe và lắng nghe.</item>
+        <item>Tìm hiểu lịch sử con phố của bạn.</item>
+        <item>Đi đường có cảnh đẹp, dù xa hơn.</item>
+        <item>“Hãy cứ khát khao. Hãy cứ dại khờ.” The Whole Earth Catalog</item>
+        <item>Dọn một ngăn kéo. Chỉ một thôi.</item>
+        <item>Đọc thứ gì đó làm bạn cười.</item>
+        <item>Đặt chân trần lên cỏ.</item>
+        <item>Bát đĩa cứ để đó. Ra ngoài đi.</item>
+        <item>Đọc lại một tin nhắn từng làm bạn mỉm cười.</item>
+        <item>Đặt một chậu cây ở nơi bạn nhìn thấy từ bàn làm việc.</item>
+        <item>Hãy là con người mà chậu cây nhà bạn vẫn nghĩ về bạn.</item>
+        <item>Dọn giường đi. Chiến thắng nhỏ cũng là chiến thắng.</item>
+        <item>Dùng bữa với một người mới quen.</item>
+        <item>Viết sớm một tấm thiệp sinh nhật cho ai đó.</item>
+        <item>Tìm hiểu tên các loại mây.</item>
+        <item>Ra ngoài buổi đêm và lắng nghe.</item>
+        <item>Lau một ô cửa sổ và tận hưởng khung cảnh.</item>
+        <item>Dành chỗ cho một ý tưởng không gấp gáp.</item>
+        <item>Liệt kê những niềm vui nhỏ.</item>
+        <item>Đi dạo mà không cần điểm đến.</item>
+        <item>Đâu đó có một chú vịt đang có một ngày tuyệt vời. Nhập hội đi.</item>
+        <item>Tối nay nấu món bạn thích nhất.</item>
+        <item>Tìm trong nhà một món đồ bạn quên là mình có.</item>
+        <item>Tìm hiểu cách làm ra một thứ bạn dùng hằng ngày.</item>
+        <item>“Lối ra tốt nhất luôn là đi xuyên qua.” Robert Frost</item>
+        <item>Viết một câu chuyện bằng sáu từ.</item>
+        <item>Tắm thật lâu và chẳng nghĩ gì cả.</item>
+        <item>Tự học một phím tắt mới. Rồi nghỉ.</item>
+        <item>Đọc một công thức nấu ăn và hình dung căn bếp.</item>
+    </string-array>
+</resources>

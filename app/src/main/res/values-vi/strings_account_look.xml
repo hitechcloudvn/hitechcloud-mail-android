@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">TÊN</string>
+    <string name="account_name">Tên</string>
+    <string name="account_name_footnote">Hiển thị trong Hộp thư và Cài đặt thay cho tên miền. Không bao giờ được gửi đi.</string>
+    <string name="color_header">MÀU</string>
+    <string name="account_color_footnote">Màu này dùng cho mục đang chọn trong Hộp thư khi bạn xem tài khoản này.</string>
+    <string name="label_color_gmail_footnote">Màu được lưu trong Gmail nên cũng hiển thị ở đó.</string>
+    <string name="label_color_here_footnote">Màu này được lưu trên điện thoại này.</string>
+    <string name="color_none">Không có</string>
+    <string name="color_red">Đỏ</string>
+    <string name="color_orange">Cam</string>
+    <string name="color_yellow">Vàng</string>
+    <string name="color_green">Xanh lá</string>
+    <string name="color_mint">Bạc hà</string>
+    <string name="color_teal">Xanh mòng két</string>
+    <string name="color_blue">Xanh dương</string>
+    <string name="color_purple">Tím</string>
+    <string name="color_pink">Hồng</string>
+    <string name="color_gray">Xám</string>
+    <string name="storage_header">DUNG LƯỢNG</string>
+    <string name="storage_on_this_phone">Trên điện thoại này</string>
+    <string name="clear_account_mail">Xoá thư đã lưu của tài khoản này</string>
+    <string name="clear_account_mail_title">Xoá thư đã lưu của tài khoản này?</string>
+    <string name="clear_account_mail_message">Giải phóng khoảng %1$s. Thư vẫn còn trên máy chủ và được tải lại khi cần. Tài khoản vẫn đăng nhập.</string>
+    <string name="clear_account_mail_footnote">Thư vẫn còn trên máy chủ và được tải lại khi cần. Tài khoản vẫn đăng nhập.</string>
+    <string name="avatar_color">Màu ảnh đại diện</string>
+    <string name="avatar_color_footnote">Màu nền sau chữ cái đầu tên bạn ở những nơi không có ảnh, kể cả trên thư của bạn.</string>
+</resources>

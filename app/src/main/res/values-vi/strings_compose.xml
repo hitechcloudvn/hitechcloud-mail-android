@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Thư mới</string>
+    <string name="compose_title_reply">Trả lời</string>
+    <string name="compose_title_forward">Chuyển tiếp</string>
+    <string name="compose_title_draft">Thư nháp</string>
+    <string name="send">Gửi</string>
+    <string name="compose_from">Từ</string>
+    <string name="compose_from_hint">Chọn địa chỉ dùng để gửi</string>
+    <string name="compose_to">Đến</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Bcc</string>
+    <string name="compose_subject">Tiêu đề</string>
+    <string name="compose_cc_bcc">Cc Bcc</string>
+    <string name="show_cc_and_bcc">Hiện Cc và Bcc</string>
+    <string name="hide_cc_and_bcc">Ẩn Cc và Bcc</string>
+    <string name="remove_named">Gỡ %1$s</string>
+    <string name="remove">Gỡ</string>
+    <string name="suggestions">Gợi ý</string>
+    <string name="add_signature">Thêm chữ ký</string>
+    <string name="show_the_quoted_message">Hiện thư được trích dẫn</string>
+    <string name="signature">Chữ ký</string>
+    <string name="save_this_draft">Lưu thư nháp này?</string>
+    <string name="save_draft">Lưu thư nháp</string>
+    <string name="delete_draft">Xoá thư nháp</string>
+    <string name="keep_writing">Viết tiếp</string>
+    <string name="attach">Đính kèm</string>
+    <string name="photos">Ảnh</string>
+    <string name="files">Tệp</string>
+    <string name="bold">Đậm</string>
+    <string name="italic">Nghiêng</string>
+    <string name="underline">Gạch chân</string>
+    <string name="bulleted_list">Danh sách dấu đầu dòng</string>
+    <string name="link">Liên kết</string>
+    <string name="send_later">Gửi sau</string>
+    <string name="link_hint">Dán hoặc nhập liên kết. Địa chỉ email sẽ thành liên kết gửi thư.</string>
+    <string name="remove_link">Gỡ liên kết</string>
+    <string name="add">Thêm</string>
+    <string name="photo">Ảnh</string>
+    <plurals name="attachment_count">
+        <item quantity="other">%d tệp</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="other">%1$d tệp · %2$s / 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Tổng dung lượng tệp đính kèm tối đa là 25 MB.</string>
+    <string name="no_signature">Không có chữ ký</string>
+    <string name="send_later_in_an_hour">Sau một giờ</string>
+    <string name="send_later_this_evening">Tối nay</string>
+    <string name="send_later_tomorrow_morning">Sáng mai</string>
+    <string name="send_later_monday_morning">Sáng thứ Hai</string>
+    <string name="send_at">Gửi lúc</string>
+    <string name="send_later_note">HiTechCloud Mail gửi thư từ điện thoại này đúng giờ đó, hoặc ngay khi ứng dụng chạy lại được. Trong lúc chờ, thư ở mục Thư nháp.</string>
+    <string name="not_sent_because">Chưa gửi: %1$s</string>
+    <string name="sending">Đang gửi…</string>
+    <string name="message_sent">Đã gửi thư.</string>
+    <string name="offline_sent_when_back">Bạn đang ngoại tuyến. Thư sẽ được gửi khi có mạng trở lại.</string>
+    <string name="offline_keep_open">Bạn đang ngoại tuyến. Hãy để HiTechCloud Mail mở cho đến khi gửi xong: thư này không lưu lại được trên điện thoại.</string>
+    <string name="may_already_be_sent">%1$s có thể đã được gửi: hãy kiểm tra mục Đã gửi trước khi gửi lại.</string>
+    <string name="was_not_sent">%1$s chưa được gửi.</string>
+    <string name="not_sent_signed_out">%1$s chưa được gửi vì tài khoản đã bị đăng xuất. Hãy đăng nhập lại để gửi.</string>
+    <string name="sent_which_was_waiting">%1$s đang chờ đã được gửi.</string>
+    <string name="still_being_written">%1$s vẫn đang soạn dở khi HiTechCloud Mail đóng.</string>
+    <string name="quit_before_keeping">%1$s được hẹn gửi sau, nhưng HiTechCloud Mail đã đóng trước khi kịp lưu.</string>
+    <string name="it_is_in_drafts">Thư đang ở mục Thư nháp.</string>
+    <string name="it_is_kept_here">Thư được lưu trên điện thoại này.</string>
+    <string name="draft_held_offline">Bạn đang ngoại tuyến. Bản nháp được giữ trên điện thoại này và sẽ lưu vào mục Thư nháp khi có mạng trở lại.</string>
+    <string name="back_online_may_be_sent">Đã có mạng trở lại. %1$s có thể đã được gửi: hãy kiểm tra mục Đã gửi.</string>
+    <string name="back_online_not_sent">Đã có mạng trở lại. %1$s chưa gửi được.</string>
+    <plurals name="back_online_sent">
+        <item quantity="other">Đã có mạng trở lại. Đã gửi %d thư đang chờ.</item>
+    </plurals>
+    <string name="back_online">Đã có mạng trở lại.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="other">Đã gửi %d thư hẹn giờ.</item>
+    </plurals>
+    <string name="sent_copy_later">HiTechCloud Mail giữ một bản sao và sẽ đưa vào mục Đã gửi khi máy chủ cho phép.</string>
+    <string name="sent_copy_unconfirmed">HiTechCloud Mail không kiểm tra được mục Đã gửi có bản sao hay chưa.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="other">%d thư hẹn giờ có thể đã được gửi: hãy kiểm tra mục Đã gửi trước khi gửi lại. Các thư này đang ở mục Thư nháp.</item>
+    </plurals>
+    <string name="scheduled_for">Đã hẹn gửi vào %1$s.</string>
+    <string name="scheduled_draft_opened">Thư này đã hẹn gửi vào %1$s. Khi bạn chỉnh sửa, giờ hẹn vẫn giữ nguyên. Chọn Gửi để gửi ngay.</string>
+    <string name="rescheduled_for">Đã hẹn lại vào %1$s.</string>
+    <string name="schedule_cancelled">Đã huỷ hẹn gửi. Thư đang ở mục Thư nháp.</string>
+    <string name="no_longer_scheduled">Thư không còn hẹn gửi nữa.</string>
+    <string name="being_sent_now">Thư đang được gửi.</string>
+    <string name="scheduled_gone">%1$s không còn trong Thư nháp: hãy kiểm tra mục Đã gửi xem thư đã đi chưa.</string>
+    <string name="not_sent_stays_scheduled">%1$s chưa được gửi. Thư vẫn được hẹn gửi và sẽ thử lại vào giờ đã hẹn.</string>
+    <string name="not_scheduled_as_it_is">Bản hiện tại của thư chưa được hẹn gửi.</string>
+    <string name="schedule_not_cancelled">Không huỷ được hẹn gửi.</string>
+    <string name="schedule_not_saved">Không lưu được hẹn gửi.</string>
+    <string name="not_scheduled">%1$s chưa được hẹn gửi. Thư đang ở mục Thư nháp.</string>
+    <string name="scheduled_to">Đến: %1$s</string>
+    <string name="scheduled_to_nobody">Đến: (không có người nhận)</string>
+    <string name="scheduled_to_unknown">Đến: …</string>
+    <string name="send_now">Gửi ngay</string>
+    <string name="change_time">Đổi giờ</string>
+    <string name="cancel_schedule">Huỷ hẹn gửi</string>
+    <string name="draft_gone">Thư nháp đó không còn trong Gmail.</string>
+    <string name="finish_writing_first">Hãy viết xong hoặc đóng thư đang soạn, rồi chạm Huỷ đăng ký lần nữa.</string>
+    <string name="a_message">Một thư</string>
+    <string name="quoted_subject">“%1$s”</string>
+    <plurals name="waiting_overline">
+        <item quantity="other">%d THƯ ĐANG CHỜ</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="other">NGOẠI TUYẾN · %d THƯ ĐANG CHỜ</item>
+    </plurals>
+    <string name="time_to_undo">Thời gian để hoàn tác</string>
+    <plurals name="seconds_left">
+        <item quantity="other">%d giây</item>
+    </plurals>
+    <string name="signature_edited">Đã sửa</string>
+    <string name="reset_to_saved_signature">Khôi phục chữ ký đã lưu</string>
+    <string name="draft_deleted_elsewhere">Thư nháp này đã bị xoá từ thiết bị khác. Viết tiếp để lưu thành thư nháp mới.</string>
+    <string name="draft_sent_elsewhere">Thư này đã được gửi từ thiết bị khác. Viết tiếp để lưu các thay đổi thành thư nháp mới.</string>
+    <string name="protection_not_for_address">Khoá hoặc chứng chỉ trên điện thoại này không dành cho %1$s nên thư chưa được gửi.</string>
+    <string name="held_send_title">Có thư hẹn giờ chưa được gửi</string>
+    <string name="held_send_body">Mở HiTechCloud Mail để xem lý do.</string>
+    <string name="held_send_unreadable">HiTechCloud Mail không đọc được bản nháp của thư trên điện thoại này.</string>
+</resources>

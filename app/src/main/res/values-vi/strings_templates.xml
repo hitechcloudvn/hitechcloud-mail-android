@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Mẫu thư</string>
+    <string name="template_search">Tìm mẫu thư</string>
+    <string name="template_none">Chưa lưu mẫu thư nào</string>
+    <string name="template_how">Để tạo mẫu thư, hãy soạn một thư rồi chọn Lưu thành mẫu thư. Để cập nhật, lưu bản mới với cùng tên.</string>
+    <string name="template_tap_to_add">Chạm vào một mẫu để thêm vào thư.</string>
+    <string name="template_tap_to_start">Chạm vào một mẫu để bắt đầu soạn thư.</string>
+    <string name="template_each_device">Mọi tài khoản đều dùng được các mẫu này. Mỗi thiết bị có mẫu thư riêng, và bản sao lưu cài đặt có kèm theo mẫu thư.</string>
+    <string name="template_not_found">Không có mẫu thư nào chứa nội dung này trong tên hoặc tiêu đề.</string>
+    <string name="template_save_as">Lưu thành mẫu thư…</string>
+    <string name="template_save_title">Lưu thành mẫu thư</string>
+    <string name="template_save_detail">Lưu tiêu đề và nội dung thư. Không gồm người nhận, tệp đính kèm, chữ ký và phần trích dẫn.</string>
+    <string name="template_name">Tên mẫu thư</string>
+    <string name="template_untitled">Chưa đặt tên</string>
+    <string name="template_replace">Thay thế</string>
+    <string name="template_save">Lưu</string>
+    <string name="template_replaces">Đã có mẫu thư trùng tên này. Thay thế mẫu đó?</string>
+    <string name="template_replace_how">Để thay thế một mẫu thư có sẵn, hãy nhập tên của mẫu đó.</string>
+    <string name="template_saved">Đã lưu thành mẫu thư “%1$s”</string>
+    <string name="template_empty">Hãy viết nội dung thư trước khi lưu thành mẫu.</string>
+    <string name="template_too_large">Quá lớn để làm mẫu thư. Hãy bớt ảnh rồi thử lại.</string>
+    <string name="template_full">Bạn có thể có tối đa %1$s mẫu thư. Hãy xoá bớt trong Hộp thư › Mẫu thư.</string>
+    <string name="template_no_room">Không còn chỗ cho mẫu thư mới. Hãy xoá bớt trong Hộp thư › Mẫu thư.</string>
+    <string name="template_taken">Đã có mẫu thư khác dùng tên này.</string>
+    <string name="template_rename">Đổi tên</string>
+    <string name="template_delete">Xoá mẫu thư</string>
+    <string name="template_deleted">Đã xoá “%1$s”</string>
+</resources>

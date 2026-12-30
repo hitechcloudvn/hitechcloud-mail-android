@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Biết ngay khi có thư đến</string>
+    <string name="notifications_ask_title_words">có thư đến</string>
+    <string name="notifications_ask_body">Một thông báo nhẹ nhàng cho mỗi cuộc trò chuyện mới, kèm người gửi và tiêu đề. Bạn có thể đánh dấu xong hoặc đã đọc ngay tại đó. Người gửi bị chặn không bao giờ tạo thông báo.</string>
+    <string name="turn_on_notifications">Bật thông báo</string>
+    <string name="not_now">Để sau</string>
+    <plurals name="more_new_messages">
+        <item quantity="other">%d thư mới khác</item>
+    </plurals>
+    <string name="back_from_snooze">Hết tạm ẩn</string>
+    <string name="no_reply_yet">Chưa có trả lời</string>
+    <string name="notification_done">Xong</string>
+    <string name="notification_mark_read">Đánh dấu đã đọc</string>
+    <string name="notification_delete">Xoá</string>
+    <string name="notification_channel_mail">Thư mới</string>
+    <string name="notification_channel_mail_about">Một thông báo nhẹ nhàng cho mỗi cuộc trò chuyện mới, kèm người gửi và tiêu đề.</string>
+</resources>

@@ -31,7 +31,7 @@ class SnoozeTextTest {
 
     @Test fun slashDatesPutTheMonthFirstWhereTheLanguageDoes() {
         for (language in listOf("en", "ja", "ko", "zh", "hu")) assertTrue(language, SnoozeText.monthFirst(language))
-        for (language in listOf("de", "fr", "pt", "nb", "ru", "sq", "cs")) assertFalse(language, SnoozeText.monthFirst(language))
+        for (language in listOf("de", "fr", "pt", "nb", "ru", "sq", "cs", "vi")) assertFalse(language, SnoozeText.monthFirst(language))
         // A language the app does not have is shown in English.
         assertTrue(SnoozeText.monthFirst("ar"))
         assertTrue(SnoozeText.isEnglish("ar"))

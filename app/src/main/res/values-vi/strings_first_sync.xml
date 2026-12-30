@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="first_sync">Đang tải %1$s lần đầu…</string>
+    <string name="first_sync_mail">Đang tải thư của bạn lần đầu…</string>
+</resources>
