@@ -6,11 +6,13 @@
 
   <h1>HiTechCloud Mail for Android</h1>
 
+  <p><strong>English</strong> · <a href="README.vi.md">Tiếng Việt</a></p>
+
   <p><strong>Blazing fast mail. No bloat.</strong></p>
 
   <p>
-    A native email app for Android phones, and the companion to <a href="https://github.com/hitechcloudvn/hitechcloud-mail-desktop">HiTechCloud Mail for Mac</a> and <a href="https://github.com/hitechcloudvn/hitechcloud-mail-ios">HiTechCloud Mail for iOS</a>, written in Kotlin and Jetpack Compose.<br />
-    The same mail engine as the other two, and your mail kept on your phone.
+    A native email app for Android phones, tablets and foldables, written in Kotlin and Jetpack Compose.<br />
+    The same mail engine as HiTechCloud Mail on the desktop and iPhone, and your mail kept on your phone.
   </p>
 
   <p>
@@ -42,13 +44,19 @@
 > authors.
 <!-- /hitechcloud:keep -->
 
+<p align="center">
+  <img src=".github/assets/screens/en-inbox-light.png" alt="The inbox in light" width="24%" />
+  <img src=".github/assets/screens/en-thread-dark.png" alt="A signed conversation, in dark" width="24%" />
+  <img src=".github/assets/screens/en-compose.png" alt="Writing with attachments" width="24%" />
+  <img src=".github/assets/screens/en-security.png" alt="Signing and encrypting with S/MIME or OpenPGP" width="24%" />
+</p>
+
 ## Features
 
-HiTechCloud Mail for Android is early, and matches [HiTechCloud Mail for iOS](https://github.com/hitechcloudvn/hitechcloud-mail-ios) feature for feature, on the same mail engine as the Mac app.
-
-- **Your accounts.** Gmail and Google Workspace, Outlook.com and Microsoft 365 through their own sign-in pages, and any other address with its IMAP and SMTP servers, found for you or typed in, or JMAP (Fastmail and others). Several at once, in the order you choose, with All inboxes.
+- **Your accounts.** Gmail, Microsoft, JMAP and any address with IMAP and SMTP servers, found for you or typed in. Several at once, in the order you choose, with All inboxes. See [Accounts](#accounts).
 - **Split inbox.** Any account's inbox divided into People, Notifications and Newsletters, or Important and Other, as chips with their unread counts, or left whole, and threads under Today and Earlier.
 - **Threads that read well.** Earlier messages folded into one line each, the latest in full with its attachments, and HTML mail in a locked-down view with remote images only when you allow them.
+- **Verified senders.** A company's own logo (BIMI) with a check when its certificate says the logo is theirs, and S/MIME and OpenPGP signatures checked. Sign and encrypt with your own certificate or key.
 - **Gatekeeper.** The first mail from someone you don't know waits out of your inbox, without a notification, until you accept or block them, with Undo; turn it on for each account in Settings.
 - **One tap for the usual.** Done, Snooze, Trash, Reply and Forward float at the bottom of every thread; swipe a row for Done, Snooze or Trash, or touch and hold it for the rest.
 - **Snooze and reminders.** Later today, tomorrow, this weekend or next week, or any date and time; **Only if nobody replies** makes it a reminder, and it comes back on time.
@@ -62,11 +70,29 @@ HiTechCloud Mail for Android is early, and matches [HiTechCloud Mail for iOS](ht
 - **Settings and themes.** Six color themes in light and dark, profile picture sources, signatures and addresses per account, and senders' pictures and your contacts, only if you want them.
 - **Tablets and foldables.** The sidebar, list and thread side by side on a tablet, two columns across a foldable's hinge, and keyboard shortcuts.
 
-- **Push.** Gmail and Microsoft accounts get new mail the moment it arrives, even while HiTechCloud Mail is closed, through HiTechCloud Mail's push relay and Firebase Cloud Messaging, in a build made with Firebase set up ([Developing](docs/development.md#push)). The relay never sees your mail: it only wakes the phone, which fetches and notifies itself. Accounts with their own servers, and builds without Firebase, keep the background check.
+Push for new mail (through a relay and Firebase Cloud Messaging) is built in but not switched on: HiTechCloud runs no relay yet, so mail is checked every 15 minutes in the background.
+
+## Accounts
+
+| Account | How it connects |
+| --- | --- |
+| Gmail, Google Workspace | Google sign-in through HiTechCloud ID once HiTechCloud has opened it; until then, **Another address** with an [app password](https://myaccount.google.com/apppasswords) (IMAP and SMTP) |
+| Outlook.com, Hotmail, Microsoft 365 | Microsoft sign-in through HiTechCloud ID, once HiTechCloud has opened it |
+| Fastmail, Stalwart, any JMAP server | JMAP, with an API token or the password |
+| iCloud, Yahoo, Zoho, a company's own server | IMAP and SMTP, servers found from the address, with the password or an app password |
+
+Not supported: POP3, and Exchange over EWS or ActiveSync.
 
 ## Get it
 
-HiTechCloud Mail for Android isn't on Google Play yet. Each [release](https://github.com/hitechcloudvn/hitechcloud-mail-android/releases) carries an APK built by CI, not signed with a HiTechCloud release key (see its notes). Or build it with Android Studio or Gradle:
+Not on Google Play yet. Every [release](https://github.com/hitechcloudvn/hitechcloud-mail-android/releases) carries an APK to install by hand, on Android 10 or newer:
+
+1. Download the `debug-signed` APK (the `unsigned` one is for signing with a key of your own).
+2. Open it, and allow your browser or file manager to install apps when Android asks.
+
+It is signed with a test key, not a HiTechCloud release key: Android may warn about it, and a later release signed with another key has to be installed after removing this one. Accounts are then added again; your mail stays with your provider.
+
+Or build it:
 
 ```sh
 git clone https://github.com/hitechcloudvn/hitechcloud-mail-android
@@ -86,16 +112,16 @@ adb shell am start -n vn.hitechcloud.mail/.MainActivity --ez signedIn true
 
 ## Privacy
 
-- **Your mail stays on your phone.** HiTechCloud Mail talks straight to your mail provider, with no server of its own in between.
+- **Your mail stays on your phone.** HiTechCloud Mail talks straight to your mail provider, with no server of its own in between. Signing in to Gmail or Outlook goes through HiTechCloud ID, which keeps that sign-in and gives the app short-lived access; the mail itself does not pass through it.
 - **Secrets sealed by the Keystore.** Sign-ins and passwords are encrypted with AES-256-GCM under a key that lives in the Android Keystore and never leaves it, and kept in the app's own storage. Mail lives in the engine's encrypted store. Neither is ever in a backup or a device transfer, in logs or in the repo.
 - **Your own resolver.** Finding an address's servers asks the system's DNS (Private DNS included), never a DNS-over-HTTPS service of ours.
 - **Sign-in pages in your browser.** Google's and Microsoft's pages open in a Custom Tab, never in a web view the app could read. The answer comes back only to a sign-in the app started, and only once.
-- **Push without your mail.** A push from HiTechCloud Mail's relay carries an account's random hint and an id, never an address, a subject or a sender, and is data only, so neither Google nor the system shows anything of it: HiTechCloud Mail fetches and notifies itself. Firebase is only Cloud Messaging, started by the app when push is on, with no analytics.
+- **Push without your mail.** When push is switched on, a push from HiTechCloud Mail's relay carries an account's random hint and an id, never an address, a subject or a sender, and is data only, so neither Google nor the system shows anything of it: HiTechCloud Mail fetches and notifies itself. Firebase is only Cloud Messaging, started by the app when push is on, with no analytics.
 - **Checked connections.** Every connection is TLS, with certificates checked against Mozilla's roots; cleartext traffic is off for the whole app.
 
 ## Telemetry
 
-HiTechCloud Mail counts two things, anonymously, as the Mac and iOS apps do: how many Android phones open it each day, and how many times it's opened. Each time HiTechCloud Mail comes to the front, it sends this one event to [PostHog](https://posthog.com), hosted in the EU:
+**HiTechCloud's releases send none.** The app has the code for two anonymous counts (how many phones open it each day, and how many times), which only a build given a PostHog key sends, and HiTechCloud's builds are given none. Such a build would send this one event each time it comes to the front to [PostHog](https://posthog.com):
 
 ```json
 {
@@ -117,9 +143,20 @@ HiTechCloud Mail counts two things, anonymously, as the Mac and iOS apps do: how
 - `first_today` is true on the first open of the day on that device. Counting those gives daily users; counting every event gives opens. The day of the last open is kept on the device and never sent.
 - `distinct_id` is random and new every time, so two opens can't be linked to each other or to you. `$process_person_profile: false` tells PostHog to keep no profile, and `$geoip_disable: true` to skip working out where you are.
 - **Never sent:** your name, your addresses, your accounts or which providers you use, anything about your mail (senders, subjects, counts, labels), what you do in the app, crash data, or any ID that lasts beyond one event.
-- Nothing is sent from debug builds, test runs, builds made without `HITECHCLOUD_MAIL_POSTHOG_KEY` (any build you make yourself), or while you're offline. Settings › Privacy & Security › Anonymous usage counts turns it off, as on iOS, once the Settings screen arrives.
+- Nothing is sent from debug builds, test runs, builds made without `HITECHCLOUD_MAIL_POSTHOG_KEY` (any build you make yourself), or while you're offline. Settings › Privacy & Security › Anonymous usage counts turns it off.
 
 [`background/UsageCounts.kt`](app/src/main/java/vn/hitechcloud/mail/background/UsageCounts.kt) is all of the code, and its tests fail if the event ever carries anything more.
+
+## HiTechCloud Mail everywhere
+
+| Where | Get it | Languages |
+| --- | --- | --- |
+| [Mac, Windows, Linux](https://github.com/hitechcloudvn/hitechcloud-mail-desktop) | [Releases](https://github.com/hitechcloudvn/hitechcloud-mail-desktop/releases/latest), or [Homebrew](https://github.com/hitechcloudvn/homebrew-tap) | 26 |
+| [Android](https://github.com/hitechcloudvn/hitechcloud-mail-android) | [Releases](https://github.com/hitechcloudvn/hitechcloud-mail-android/releases) | 26 |
+| [iPhone and iPad](https://github.com/hitechcloudvn/hitechcloud-mail-ios) | [Releases](https://github.com/hitechcloudvn/hitechcloud-mail-ios/releases) | 26 |
+| [HarmonyOS](https://github.com/hitechcloudvn/hitechcloud-mail-harmony) | [Releases](https://github.com/hitechcloudvn/hitechcloud-mail-harmony/releases) (not run on a device yet) | English, Vietnamese |
+
+All of them run the same [mail engine](https://github.com/hitechcloudvn/hitechcloud-mail-desktop-core), written in Rust.
 
 ## Documentation
 
