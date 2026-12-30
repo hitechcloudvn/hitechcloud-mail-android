@@ -120,39 +120,8 @@ class SpacesBarGeometry(val width: Float) {
         return BarPlace(start, (width - start).coerceAtLeast(0f))
     }
 
-    /** The row's window within the Spaces: all of the button, less "+" as it opens. */
-    fun window(progress: Float): Float =
-        (spaces(progress).width - SpacesBarMeasures.add * progress.coerceIn(0f, 1f)).coerceAtLeast(0f)
-
-    /** The tabs' names and the closed ones: gone by the middle. */
-    fun leaving(progress: Float): Float = (1 - progress * 1.9f).coerceIn(0f, 1f)
-
     /** The Spaces' names and the ones not shown: from the middle on. */
     fun arriving(progress: Float): Float = (progress * 1.9f - 0.9f).coerceIn(0f, 1f)
-
-    /** The width each of [count] tabs has: the same for all. */
-    fun tabWidth(count: Int): Float = (wide - SpacesBarMeasures.inset * 2) / count
-
-    /** Whether every tab has room for its name, of [names] wide; if one has not, all are icons alone. */
-    fun showsNames(names: List<Float>): Boolean = names.all { it + SpacesBarMeasures.aroundTab <= tabWidth(names.size) }
-
-    /** One of [count] tabs within the tabs: the open one becomes the whole circle. */
-    fun tab(index: Int, isOpen: Boolean, count: Int, progress: Float): BarPlace {
-        val start = SpacesBarMeasures.inset + tabWidth(count) * index
-        val by = progress.coerceIn(0f, 1f)
-        return BarPlace(mix(start, 0f, by), mix(tabWidth(count), height, by), if (isOpen) 1f else leaving(progress))
-    }
-
-    /** A Space within the row's window. The highlighted one is the whole button while closed. */
-    fun item(index: Int, row: SpacesRow, weight: Float, scroll: Float, progress: Float): BarPlace {
-        val closedStart = mix((height - SpacesBarMeasures.item) / 2, 0f, weight)
-        val closedWidth = mix(SpacesBarMeasures.item, height, weight)
-        return BarPlace(
-            start = mix(closedStart, row.start(index) - scroll, progress),
-            width = mix(closedWidth, row.width(index), progress.coerceIn(0f, 1f)),
-            alpha = mix(arriving(progress), 1f, weight),
-        )
-    }
 
     /** The wash behind the highlighted Space, between two of them while it moves. */
     fun highlight(row: SpacesRow, weight: (Int) -> Float, scroll: Float, progress: Float): BarPlace {
@@ -176,81 +145,11 @@ class SpacesBarGeometry(val width: Float) {
         }
     }
 
-    /**
-     * How fast the row scrolls by itself, in dp a second, with a sliding finger at [x]: faster
-     * the nearer either end, still in between and on "+".
-     */
-    fun edgeSpeed(x: Float, scroll: Float, maxScroll: Float): Float {
-        val inRow = x - spaces(1f).start
-        return when {
-            inRow < EdgeZone && scroll > 0f -> -(EdgeZone - inRow).coerceAtMost(EdgeZone) * EdgeRate
-            inRow > view - EdgeZone && inRow <= view && scroll < maxScroll -> (inRow - view + EdgeZone) * EdgeRate
-            else -> 0f
-        }
-    }
-
-    /** Whether [x] is at the row's far end or past it, on "+": where a slide from the button starts. */
-    fun isAtEnd(x: Float): Boolean = x - spaces(1f).start > view - EdgeZone
-
     companion object {
-        private const val EdgeZone = 34f
-        private const val EdgeRate = 26f
-
         /** Where the open row starts, after the folded tabs. */
         val rowStart = SpacesBarMeasures.height + SpacesBarMeasures.gap
 
         /** For an open row [width] wide with no tabs beside it (the sidebar's): a point in it is [rowStart] further along. */
         fun ofRow(width: Float) = SpacesBarGeometry(width + rowStart)
-    }
-}
-
-/** What a touch on the Spaces turned out to be. */
-enum class BarGesture {
-    /** Not known yet; let go now, it is a tap. */
-    Tap,
-    /** The open row follows the finger. */
-    Scroll,
-    /** The Space under the finger is highlighted, and picked on release. */
-    Slide,
-    /** Held still: a Space's menu is open. */
-    Menu,
-    /** Moved off without choosing: nothing. */
-    None,
-}
-
-/**
- * Which gesture a touch at [x], [y] is, as it moves. On the button any movement slides; on the
- * open row a sideways one scrolls when there is more to see ([canScroll]), else slides. Held
- * still it is the menu, and moving sideways from there slides.
- */
-class BarTouch(private val wasOpen: Boolean, private val canScroll: Boolean, private val x: Float, private val y: Float) {
-    var gesture = BarGesture.Tap
-        private set
-
-    fun moved(toX: Float, toY: Float): BarGesture {
-        val dx = abs(toX - x)
-        val dy = abs(toY - y)
-        gesture = when (gesture) {
-            BarGesture.Tap -> when {
-                dx > Slop -> if (wasOpen && canScroll) BarGesture.Scroll else BarGesture.Slide
-                dy > Slop -> if (wasOpen) BarGesture.None else BarGesture.Slide
-                else -> BarGesture.Tap
-            }
-            BarGesture.Menu -> if (dx > MenuSlop) BarGesture.Slide else BarGesture.Menu
-            else -> gesture
-        }
-        return gesture
-    }
-
-    /** Still for [HoldMillis]. */
-    fun held(): BarGesture {
-        if (gesture == BarGesture.Tap) gesture = BarGesture.Menu
-        return gesture
-    }
-
-    companion object {
-        const val HoldMillis = 450L
-        private const val Slop = 8f
-        private const val MenuSlop = 14f
     }
 }

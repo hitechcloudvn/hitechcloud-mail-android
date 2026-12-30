@@ -79,7 +79,7 @@ sealed interface SpaceEditing {
 /**
  * The Space switcher with what it opens (iOS: SpaceSwitcher): the band, a Space's menu on a
  * long press, the New and Edit sheet, and the delete confirm. At the bottom of a foldable's
- * Mailboxes, above the tab bar, and of the tablet's sidebar; the phone has [SpacesBar].
+ * Mailboxes, above the tab bar, and of the sidebar (the phone's drawer).
  */
 @Composable
 fun SpaceSwitcherHost(model: AppModel, state: AppState, modifier: Modifier = Modifier) {
@@ -135,8 +135,7 @@ fun SpaceEditingHost(model: AppModel, state: AppState, editing: SpaceEditing?, s
 }
 
 /**
- * The Spaces' row where it is always open (18 · Spaces · Mailboxes), looking and working as the
- * open row of the phone's bar ([SpacesBar]): the shown one with its name on its colour's wash,
+ * The Spaces' row where it is always open (18 · Spaces · Mailboxes): the shown one with its name on its colour's wash,
  * which slides from one to the next, the others by their glyph, "+" fixed at the end. A drag
  * scrolls a row that overflows, by finger or wheel, and otherwise picks the Space it ends on.
  * Without Spaces, Home and "+", Home's long press doing nothing. Each item is a tab TalkBack
@@ -302,7 +301,7 @@ private fun OpenRow(
     }
 }
 
-/** The highlight's move from one Space to the next, as in the phone's bar. */
+/** The highlight's move from one Space to the next. */
 private val Highlight = spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 500f)
 
 /** What a slide along the row asks of it. */

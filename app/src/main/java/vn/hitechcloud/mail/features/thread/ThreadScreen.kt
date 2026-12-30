@@ -1,5 +1,11 @@
 package vn.hitechcloud.mail.features.thread
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.foundation.layout.offset
+import vn.hitechcloud.mail.design.ThreadAnswerBarHeight
+import vn.hitechcloud.mail.design.ThreadAnswerBar
+import vn.hitechcloud.mail.design.BarIconButton
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
@@ -37,12 +43,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -66,17 +70,12 @@ import vn.hitechcloud.mail.core.MessageBin
 import vn.hitechcloud.mail.core.MessageSecurity
 import vn.hitechcloud.mail.core.Unsubscribe
 import vn.hitechcloud.mail.design.BarAction
-import vn.hitechcloud.mail.design.FloatingChrome
-import vn.hitechcloud.mail.design.GlassIconButton
 import vn.hitechcloud.mail.design.Icon
 import vn.hitechcloud.mail.design.LabelPill
 import vn.hitechcloud.mail.design.LoadingLines
 import vn.hitechcloud.mail.design.HiTechCloudMailIcon
 import vn.hitechcloud.mail.design.HiTechCloudMailTextStyle
 import vn.hitechcloud.mail.design.HiTechCloudMailTheme
-import vn.hitechcloud.mail.design.TabBarMeasures
-import vn.hitechcloud.mail.design.ThreadActionBar
-import vn.hitechcloud.mail.design.ThreadActionBarMeasures
 import vn.hitechcloud.mail.design.engineColor
 import vn.hitechcloud.mail.design.text
 import vn.hitechcloud.mail.engine.MailError
@@ -166,9 +165,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * 03 · Thread: the subject beside Back in the header with Star and More, then the labels, who
- * is on it, earlier messages folded and the latest in full (it folds too), and the actions in a
- * floating glass bar. Opening it reads its messages and marks it read as Preferences say; links
+ * 03 · Thread: Back, Done, Trash, Mark as unread and More at the top, the subject with its Star,
+ * then the labels, who is on it, earlier messages folded and the latest in full (it folds too),
+ * and Reply, Reply all and Forward at the foot. Opening it reads its messages and marks it read as Preferences say; links
  * show their address before they leave the app. Done, trashed or snoozed from here, it closes
  * ([onGone], else [onBack]). (iOS: ThreadView.)
  *
@@ -199,7 +198,6 @@ fun ThreadScreen(
     val row = state.thread(key)
     // Who waits for an answer, while they do.
     val asked = if (onAnswer != null) state.waitingRow(key) else null
-    val subjectLeads = column != null || onAnswer != null
     val opened = state.opened[key]
     val untitled = stringResource(R.string.untitled)
     val subject = shownSubject(row?.subject.orEmpty(), untitled)
@@ -288,6 +286,7 @@ fun ThreadScreen(
                     reportSpam = { scope.launch { model.reportSpam(key) } },
                     label = { labelling = LabelRequest(key, it) },
                     sortSender = { sortingSender = true },
+                    snooze = { snoozing.value = true }.takeIf { column == null && state.canSnooze(key) },
                     blockSender = { if (asked != null && onAnswer != null) onAnswer(false) else model.blockSenderOf(key) },
                 )
             }
@@ -309,11 +308,17 @@ fun ThreadScreen(
                     more = more,
                 )
             } else Header(
-                subject = if (row != null && !subjectLeads) subject else "",
-                starred = row?.starred == true,
                 onBack = onBack,
                 leading = leading,
-                onStar = { scope.launch { model.toggleStar(key) } },
+                actions = listOf(
+                    BarAction(HiTechCloudMailIcon.Done, stringResource(R.string.done)) { scope.launch { model.markDoneFromThread(key) } },
+                    BarAction(HiTechCloudMailIcon.Trash, stringResource(if (inTrash) R.string.delete_forever else R.string.move_to_trash), ::trashOrDelete),
+                    // Back on the list, where it is unread again.
+                    BarAction(HiTechCloudMailIcon.MailDot, stringResource(R.string.mark_as_unread)) {
+                        model.keepUnread(key)
+                        (onGone ?: onBack)()
+                    },
+                ).takeIf { row != null }.orEmpty(),
                 more = more,
             )
             // The text in a column of its own, as wide as the layout lets it be, centred.
@@ -329,7 +334,7 @@ fun ThreadScreen(
                     .padding(
                         top = layout.top,
                         bottom = 24.dp + when {
-                            layout.hasActionBar -> ThreadActionBarMeasures.height + TabBarMeasures.bottomGap
+                            layout.hasActionBar -> ThreadAnswerBarHeight
                             column?.bottom != null -> QuickReplyMeasures.height
                             else -> 0.dp
                         },
@@ -339,9 +344,24 @@ fun ThreadScreen(
             ) {
                 if (row == null) return@Column
                 if (asked != null && onAnswer != null) GatekeeperQuestion(asked.waitingName, onAnswer)
-                // Beside the list, or under Gatekeeper's question, the subject leads the page (iOS: SubjectTitle).
-                if (subjectLeads) {
-                    Text(subject, style = HiTechCloudMailTextStyle.Subject.style, color = colors.textPrimary, modifier = Modifier.semantics { heading() })
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        subject,
+                        style = HiTechCloudMailTextStyle.Subject.style,
+                        color = colors.textPrimary,
+                        modifier = Modifier.weight(1f).padding(top = 8.dp).semantics { heading() },
+                    )
+                    // Beside the list, the star is in the column's bar.
+                    if (column == null) {
+                        BarIconButton(
+                            HiTechCloudMailIcon.Star,
+                            stringResource(if (row.starred) R.string.unstar else R.string.star),
+                            { scope.launch { model.toggleStar(key) } },
+                            modifier = Modifier.offset(x = 11.dp),
+                            tint = if (row.starred) colors.accentAmber else colors.textTertiary,
+                            selected = row.starred,
+                        )
+                    }
                 }
                 val labels = state.labelNames(row, key.accountId)
                 if (labels.isNotEmpty()) {
@@ -386,18 +406,15 @@ fun ThreadScreen(
             column.bottom?.let { bottom -> Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) { bottom() } }
         }
         if (row != null && layout.hasActionBar) {
-            ThreadActionBar(
+            ThreadAnswerBar(
                 actions = listOf(
-                    BarAction(HiTechCloudMailIcon.Done, stringResource(R.string.done)) { scope.launch { model.markDoneFromThread(key) } },
-                    BarAction(HiTechCloudMailIcon.Clock, stringResource(R.string.snooze)) { snoozing.value = true }.takeIf { state.canSnooze(key) },
-                    BarAction(HiTechCloudMailIcon.Trash, stringResource(if (inTrash) R.string.delete_forever else R.string.move_to_trash), ::trashOrDelete),
                     BarAction(HiTechCloudMailIcon.Reply, stringResource(R.string.reply)) { model.startAnswer(Answer.Reply, key) },
+                    // Only once the latest message shows there is someone else to answer; More has it otherwise.
+                    BarAction(HiTechCloudMailIcon.ReplyAll, stringResource(R.string.reply_all)) { model.startAnswer(Answer.ReplyAll, key) }
+                        .takeIf { state.replyAllReachesOthers(key) == true },
                     BarAction(HiTechCloudMailIcon.Forward, stringResource(R.string.forward)) { model.startAnswer(Answer.Forward, key) },
                 ).filterNotNull(),
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(bottom = TabBarMeasures.bottomGap + (TabBarMeasures.height - ThreadActionBarMeasures.height) / 2),
+                modifier = Modifier.align(Alignment.BottomCenter),
             )
         }
     }
@@ -448,44 +465,26 @@ fun ThreadScreen(
     if (needsAccess) FullAccessDialog(grant = { model.grantFullAccessThenDelete(key) { needsAccess = true } }, dismiss = { needsAccess = false })
 }
 
-/**
- * Back (or [leading] in its place), the subject on one line, Star and More: the header row,
- * as the owner asked for it.
- */
+/** Back (or [leading] in its place), then what can be done to the thread ([actions]) and More. */
 @Composable
 private fun Header(
-    subject: String,
-    starred: Boolean,
     onBack: () -> Unit,
     leading: (@Composable () -> Unit)?,
-    onStar: () -> Unit,
+    actions: List<BarAction>,
     more: @Composable (close: () -> Unit) -> Unit,
 ) {
     val colors = HiTechCloudMailTheme.colors
     var menu by remember { mutableStateOf(false) }
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = FloatingChrome.margin, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(FloatingChrome.itemGap),
+        Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (leading != null) leading() else GlassIconButton(HiTechCloudMailIcon.Back, stringResource(R.string.back), onBack)
-        Text(
-            subject,
-            style = HiTechCloudMailTextStyle.Headline.style,
-            color = colors.textPrimary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).semantics { heading() },
-        )
-        GlassIconButton(
-            HiTechCloudMailIcon.Star,
-            stringResource(if (starred) R.string.unstar else R.string.star),
-            onStar,
-            tint = if (starred) colors.accentAmber else colors.textPrimary,
-            selected = starred,
-        )
+        if (leading != null) leading() else BarIconButton(HiTechCloudMailIcon.Back, stringResource(R.string.back), onBack)
+        Spacer(Modifier.weight(1f))
+        for (action in actions) BarIconButton(action.icon, action.label, action.run)
         Box {
-            GlassIconButton(HiTechCloudMailIcon.More, stringResource(R.string.more), { menu = true })
+            BarIconButton(HiTechCloudMailIcon.More, stringResource(R.string.more), { menu = true })
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = colors.surfaceRaised) {
                 more { menu = false }
             }
@@ -508,6 +507,7 @@ private fun More(
     reportSpam: () -> Unit,
     label: (LabelRequest.Mode) -> Unit,
     sortSender: () -> Unit,
+    snooze: (() -> Unit)?,
     blockSender: () -> Unit,
 ) {
     val colors = HiTechCloudMailTheme.colors
@@ -524,15 +524,16 @@ private fun More(
             },
         )
     }
-    // Not when the latest message has no one else to answer, nor beside the list when the
-    // column's bar shows it already.
-    val reachesOthers = state.replyAllReachesOthers(key)
-    if (reachesOthers == null || (reachesOthers && LocalThreadLayout.current.hasActionBar)) {
+    // The phone has Mark as unread, Star and Trash on the page already.
+    val isPhone = LocalThreadLayout.current.hasActionBar
+    if (snooze != null) item(R.string.snooze, HiTechCloudMailIcon.Clock, run = snooze)
+    // Until the latest message says whom it reaches: Reply all is beside Reply, or not there, after that.
+    if (state.replyAllReachesOthers(key) == null) {
         item(R.string.reply_all, HiTechCloudMailIcon.ReplyAll) { model.startAnswer(Answer.ReplyAll, key) }
     }
     // The latest message as it arrived, an .eml; Forward itself is in the action bar.
     item(R.string.forward_as_attachment, HiTechCloudMailIcon.Clip) { model.startAnswer(Answer.ForwardAsAttachment, key) }
-    item(R.string.mark_as_unread, HiTechCloudMailIcon.Mail) { model.keepUnread(key) }
+    if (!isPhone) item(R.string.mark_as_unread, HiTechCloudMailIcon.Mail) { model.keepUnread(key) }
     // Mailboxes: Label (where labels are not folders), Move to, Star, Block sender.
     if (state.account(key.accountId)?.kind?.hasLabels != false) {
         item(R.string.label_action, HiTechCloudMailIcon.Tag) { label(LabelRequest.Mode.Label) }
@@ -541,7 +542,7 @@ private fun More(
     if (state.sortsSender(key)) item(R.string.always_show_in, HiTechCloudMailIcon.Inbox, run = sortSender)
     if (state.filterSource(key) != null) item(R.string.filters_like_this, HiTechCloudMailIcon.Sort) { model.newFilterLike(key) }
     val starred = state.thread(key)?.starred == true
-    item(if (starred) R.string.remove_star else R.string.star, HiTechCloudMailIcon.Star) { scope.launch { model.toggleStar(key) } }
+    if (!isPhone) item(if (starred) R.string.remove_star else R.string.star, HiTechCloudMailIcon.Star) { scope.launch { model.toggleStar(key) } }
     HorizontalDivider(color = colors.borderSubtle)
     if (state.isBlocked(key)) {
         item(R.string.unblock_sender, HiTechCloudMailIcon.Ban) { model.unblockSenderOf(key) }
@@ -571,7 +572,9 @@ private fun More(
     val context = LocalContext.current
     item(R.string.copy_hitechcloud_mail_link, HiTechCloudMailIcon.Copy) { scope.launch { model.messageLink(key)?.let { copyLink(context, model, it) } } }
     state.gmailUrl(key)?.let { url -> item(R.string.open_in_gmail, HiTechCloudMailIcon.Link) { openInBrowser(url) } }
-    if (outside == Mailbox.Trash) {
+    if (isPhone) {
+        // In the bar.
+    } else if (outside == Mailbox.Trash) {
         item(R.string.delete_forever, HiTechCloudMailIcon.Trash, destructive = true, run = delete)
     } else {
         item(R.string.move_to_trash, HiTechCloudMailIcon.Trash, destructive = true, run = trash)

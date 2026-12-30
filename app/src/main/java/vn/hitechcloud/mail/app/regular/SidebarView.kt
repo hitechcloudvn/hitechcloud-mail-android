@@ -1,5 +1,9 @@
 package vn.hitechcloud.mail.app.regular
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -84,7 +88,8 @@ import vn.hitechcloud.mail.model.switchSpaceBy
  * The kit's iPad/Sidebar (iOS: SidebarView): Mailboxes with the button that hides it
  * ([onHide]), Search, the accounts (All inboxes first), Templates, the account's Split Inbox and
  * mailboxes (or, with All inboxes, every account's), its labels, and Settings at the foot
- * ([onSettings]). Picking one shows it in the list ([onList]); a label held has its menu ([onEditLabel]).
+ * ([onSettings]). In the phone's drawer there is no [onHide] nor [onSearch] (its swipe closes
+ * it, and the bar over the list searches), and [onEditAccounts] puts the accounts in order. Picking one shows it in the list ([onList]); a label held has its menu ([onEditLabel]).
  */
 @Composable
 fun SidebarView(
@@ -92,11 +97,13 @@ fun SidebarView(
     state: AppState,
     list: ListChoice,
     onList: (ListChoice) -> Unit,
-    onHide: () -> Unit,
-    onSearch: () -> Unit,
+    onHide: (() -> Unit)?,
+    onSearch: (() -> Unit)?,
     onSettings: (() -> Unit)?,
     onEditLabel: (LabelEdit) -> Unit,
     modifier: Modifier = Modifier,
+    title: String = stringResource(R.string.mailboxes),
+    onEditAccounts: (() -> Unit)? = null,
 ) {
     val colors = HiTechCloudMailTheme.colors
     LaunchedEffect(state.accountId) { state.accountId?.let { model.showMailboxes(it) } }
@@ -106,19 +113,19 @@ fun SidebarView(
     Column(modifier.fillMaxHeight().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(Modifier.padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                stringResource(R.string.mailboxes),
+                title,
                 style = HiTechCloudMailTextStyle.Title.style,
                 color = colors.textPrimary,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
-            GlassIconButton(HiTechCloudMailIcon.Sidebar, stringResource(R.string.hide_sidebar), onHide)
+            if (onHide != null) GlassIconButton(HiTechCloudMailIcon.Sidebar, stringResource(R.string.hide_sidebar), onHide)
         }
-        SidebarSearchField(onSearch)
+        if (onSearch != null) SidebarSearchField(onSearch)
         // The list runs down to Settings' line, and scrolls its last row clear of it.
         // What is selected takes the shown account's colour, as on the Mac.
         CompositionLocalProvider(LocalAccountTint provides if (state.showsEveryAccount) null else state.account?.tint) {
-            LazyColumn(Modifier.weight(1f).spaceSwipes(switchSpaceBy.takeIf { state.spaces.size > 1 }), contentPadding = PaddingValues(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                accounts(model, state, list, onList)
+            LazyColumn(Modifier.weight(1f).spaceSwipes(switchSpaceBy.takeIf { onHide != null && state.spaces.size > 1 }), contentPadding = PaddingValues(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                accounts(model, state, list, onList, onEditAccounts)
                 templates(state, list, onList)
                 if (state.showsEveryAccount) {
                     everyAccount(state, list, onList)
@@ -139,9 +146,23 @@ fun SidebarView(
 }
 
 /** A section's overline, in the sidebar's places. */
-private fun LazyListScope.header(key: String, title: @Composable () -> String) {
+private fun LazyListScope.header(key: String, onEdit: (() -> Unit)? = null, title: @Composable () -> String) {
     item(key = "header-$key") {
-        SectionHeader(title(), Modifier.padding(start = 8.dp, top = 14.dp, bottom = 4.dp), color = HiTechCloudMailTheme.colors.textTertiary)
+        Row(Modifier.padding(top = 14.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            SectionHeader(title(), Modifier.weight(1f).padding(start = 8.dp), color = HiTechCloudMailTheme.colors.textTertiary)
+            if (onEdit != null) {
+                val hint = stringResource(R.string.edit_accounts_hint)
+                Text(
+                    stringResource(R.string.edit),
+                    style = HiTechCloudMailTextStyle.SubheadMedium.style,
+                    color = HiTechCloudMailTheme.colors.accent,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(role = Role.Button, onClickLabel = hint, onClick = onEdit)
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                )
+            }
+        }
     }
 }
 
@@ -149,9 +170,9 @@ private fun LazyListScope.header(key: String, title: @Composable () -> String) {
  * ACCOUNTS: All inboxes (with more than one), then each account by its address: the Space
  * shown's (ACCOUNTS · WORK).
  */
-private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListChoice, onList: (ListChoice) -> Unit) {
+private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListChoice, onList: (ListChoice) -> Unit, onEdit: (() -> Unit)?) {
     val space = state.shownSpace
-    header("accounts") { if (space != null) stringResource(R.string.accounts_of, space.name.uppercase()) else stringResource(R.string.accounts_header) }
+    header("accounts", onEdit.takeIf { state.spaceAccounts.size > 1 }) { if (space != null) stringResource(R.string.accounts_of, space.name.uppercase()) else stringResource(R.string.accounts_header) }
     if (space != null && state.spaceAccounts.isEmpty()) {
         item(key = "empty-space") {
             Text(
@@ -332,7 +353,6 @@ private fun LazyListScope.labels(
 ) {
     val name = account.displayName.uppercase()
     val labels = state.labels(account.id)
-    if (labels.isEmpty()) return
     // An IMAP or Microsoft account has folders, as the Mac calls them; Gmail and JMAP labels.
     header("labels") { stringResource(if (account.kind.hasLabels) R.string.labels_of else R.string.folders_of, name) }
     items(LabelTree.nodes(labels), key = { "label-${it.id}" }) { node ->
@@ -353,5 +373,12 @@ private fun LazyListScope.labels(
                 }
             }
         }
+    }
+    item(key = "new-label") {
+        SidebarRow(
+            HiTechCloudMailIcon.Plus,
+            stringResource(if (account.kind.hasLabels) R.string.new_label else R.string.new_folder),
+            onClick = { onEditLabel(LabelEdit.New(account.id)) },
+        )
     }
 }

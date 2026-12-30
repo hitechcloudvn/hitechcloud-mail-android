@@ -8,13 +8,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,58 +26,30 @@ import androidx.compose.ui.unit.dp
 import vn.hitechcloud.mail.R
 import vn.hitechcloud.mail.design.Icon
 import vn.hitechcloud.mail.design.HiTechCloudMailIcon
-import vn.hitechcloud.mail.design.HiTechCloudMailTextStyle
 import vn.hitechcloud.mail.design.HiTechCloudMailTheme
 import vn.hitechcloud.mail.design.glass
 
 /**
- * Attach, Templates, the text styles, Link and Send later, in a glass capsule over the keyboard. A style
+ * The text styles and Link, in a glass capsule over the keyboard. A style
  * that is on at the caret takes the accent on the selected fill. (iOS: FormattingBar.)
  */
 @Composable
 fun FormattingBar(
     editor: ComposeEditorModel,
-    hasAttachments: Boolean,
-    isSchedulingLater: Boolean,
-    showsTemplates: Boolean,
-    attachPhotos: () -> Unit,
-    attachFiles: () -> Unit,
-    templates: () -> Unit,
     link: () -> Unit,
-    sendLater: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var attaching by remember { mutableStateOf(false) }
     Row(
         modifier.padding(bottom = 8.dp).glass(CircleShape).padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(1.dp),
     ) {
-        // Each its width, or an equal share of a window too narrow for them all.
-        Box(Modifier.weight(1f, fill = false)) {
-            Tool(HiTechCloudMailIcon.Clip, stringResource(R.string.attach), isOn = hasAttachments, selectable = false, width = TOOL_WIDTH) { attaching = true }
-            DropdownMenu(expanded = attaching, onDismissRequest = { attaching = false }) {
-                MenuItem(stringResource(R.string.photos), HiTechCloudMailIcon.Image) {
-                    attaching = false
-                    attachPhotos()
-                }
-                MenuItem(stringResource(R.string.files), HiTechCloudMailIcon.File) {
-                    attaching = false
-                    attachFiles()
-                }
-            }
-        }
-        Tool(HiTechCloudMailIcon.FileText, stringResource(R.string.template_title), showsTemplates, Modifier.weight(1f, fill = false), width = TOOL_WIDTH, onClick = templates)
-        Tool(HiTechCloudMailIcon.Bold, stringResource(R.string.bold), editor.isBold, Modifier.weight(1f, fill = false), width = TOOL_WIDTH) { editor.exec("bold") }
-        Tool(HiTechCloudMailIcon.Italic, stringResource(R.string.italic), editor.isItalic, Modifier.weight(1f, fill = false), width = TOOL_WIDTH) { editor.exec("italic") }
-        Tool(HiTechCloudMailIcon.Underline, stringResource(R.string.underline), editor.isUnderlined, Modifier.weight(1f, fill = false), width = TOOL_WIDTH) { editor.exec("underline") }
-        Tool(HiTechCloudMailIcon.Bullets, stringResource(R.string.bulleted_list), editor.isBulleted, Modifier.weight(1f, fill = false), width = TOOL_WIDTH) { editor.exec("insertUnorderedList") }
-        Tool(HiTechCloudMailIcon.Link, stringResource(R.string.link), editor.link != null, Modifier.weight(1f, fill = false), width = TOOL_WIDTH, onClick = link)
-        Tool(HiTechCloudMailIcon.Clock, stringResource(R.string.send_later), isSchedulingLater, Modifier.weight(1f, fill = false), width = TOOL_WIDTH, onClick = sendLater)
+        Tool(HiTechCloudMailIcon.Bold, stringResource(R.string.bold), editor.isBold) { editor.exec("bold") }
+        Tool(HiTechCloudMailIcon.Italic, stringResource(R.string.italic), editor.isItalic) { editor.exec("italic") }
+        Tool(HiTechCloudMailIcon.Underline, stringResource(R.string.underline), editor.isUnderlined) { editor.exec("underline") }
+        Tool(HiTechCloudMailIcon.Bullets, stringResource(R.string.bulleted_list), editor.isBulleted) { editor.exec("insertUnorderedList") }
+        Tool(HiTechCloudMailIcon.Link, stringResource(R.string.link), editor.link != null, onClick = link)
     }
 }
-
-/** The eight of them fit a phone 360 dp wide; they are narrower on less. */
-private val TOOL_WIDTH = 42.dp
 
 /** One of the bar's tools: its glyph, lit on the selected fill while [isOn] (the signature editor's bar too). */
 @Composable
@@ -111,13 +78,4 @@ internal fun Tool(
     ) {
         Icon(icon, size = 18.dp, tint = if (isOn) colors.accent else colors.textPrimary)
     }
-}
-
-@Composable
-private fun MenuItem(text: String, icon: HiTechCloudMailIcon, onClick: () -> Unit) {
-    DropdownMenuItem(
-        text = { Text(text, style = HiTechCloudMailTextStyle.Body.style) },
-        leadingIcon = { Icon(icon, size = 20.dp, tint = HiTechCloudMailTheme.colors.textPrimary) },
-        onClick = onClick,
-    )
 }

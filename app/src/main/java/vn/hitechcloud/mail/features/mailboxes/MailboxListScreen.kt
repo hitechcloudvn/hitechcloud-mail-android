@@ -1,5 +1,9 @@
 package vn.hitechcloud.mail.features.mailboxes
 
+import vn.hitechcloud.mail.features.inbox.MoreButton
+import vn.hitechcloud.mail.features.inbox.PhoneListBar
+import vn.hitechcloud.mail.features.inbox.PhoneChrome
+import vn.hitechcloud.mail.features.selection.PhoneSelectionBar
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -113,6 +117,8 @@ fun MailboxListScreen(
     list: LazyListState = rememberLazyListState(),
     /** Gatekeeper's list, of the account listed or (null) of every one, from its line over an inbox. */
     onGatekeeper: ((accountId: String?) -> Unit)? = null,
+    /** On the phone: the search bar at the top, with the list's name under it. */
+    phone: PhoneChrome? = null,
 ) {
     val colors = HiTechCloudMailTheme.colors
     val listing = state.listings[key]
@@ -152,7 +158,17 @@ fun MailboxListScreen(
             bar()
         } else {
             Crossfade(isSelecting && selecting != null, animationSpec = tween(250), label = "bar") { selectingNow ->
-                if (selectingNow && selecting != null) {
+                val onSelect = if (selecting != null && threads.isNotEmpty()) ({ selecting.begin(key, null) }) else null
+                if (phone != null) {
+                    PhoneListBar(
+                        phone,
+                        title = listOfNotNull(title, listSubtitle(state, key)).joinToString(" · "),
+                        modifier = Modifier.padding(top = 6.dp),
+                        selection = selecting?.takeIf { selectingNow }?.let { { PhoneSelectionBar(state, it) } },
+                    ) {
+                        MoreMenu(state, key, label.takeIf { editLabels != null }, onMarkAllRead, onSelect, isFlat = true) { labelEdit = it }
+                    }
+                } else if (selectingNow && selecting != null) {
                     // Selection: Cancel takes Back's place.
                     SelectionHeaderRow(state, selecting, Modifier.padding(top = 6.dp))
                 } else {
@@ -162,7 +178,6 @@ fun MailboxListScreen(
                         title = { NavTitle(title, subtitle = listSubtitle(state, key)) },
                         trailing = {
                             GlassIconButton(HiTechCloudMailIcon.Search, stringResource(R.string.search), onSearch)
-                            val onSelect = if (selecting != null && threads.isNotEmpty()) ({ selecting.begin(key, null) }) else null
                             MoreMenu(state, key, label.takeIf { editLabels != null }, onMarkAllRead, onSelect) { labelEdit = it }
                         },
                     )
@@ -194,6 +209,7 @@ fun MailboxListScreen(
                                 { row, thread -> rowMenuItems(state, row, thread, state.actsAs(key), swipes.menu) { swipes.selecting.begin(key, thread) } }
                             },
                             selecting = state.rowSelecting(key, selecting),
+                            onPick = selecting?.let { { thread -> it.begin(key, thread) } },
                             accountOf = { row -> row.accountId ?: key.accountId },
                             inDrafts = key.mailbox == Mailbox.Drafts,
                             ownCopies = key.mailbox == Mailbox.Drafts || key.mailbox == Mailbox.Sent ||
@@ -235,13 +251,14 @@ private fun MoreMenu(
     label: MailLabel?,
     onMarkAllRead: (() -> Unit)?,
     onSelect: (() -> Unit)?,
+    isFlat: Boolean = false,
     edit: (LabelEdit) -> Unit,
 ) {
     if (label == null && onMarkAllRead == null && onSelect == null) return
     val colors = HiTechCloudMailTheme.colors
     var open by remember { mutableStateOf(false) }
     Box {
-        GlassIconButton(HiTechCloudMailIcon.More, stringResource(R.string.more), { open = true })
+        MoreButton(isFlat) { open = true }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = colors.surfaceRaised) {
             if (onSelect != null) {
                 DropdownMenuItem(

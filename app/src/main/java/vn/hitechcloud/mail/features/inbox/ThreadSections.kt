@@ -43,6 +43,9 @@ import vn.hitechcloud.mail.model.ThreadKey
  * user's own picture. [listsEveryAccount]: the rows are of several accounts (All inboxes, an
  * every-account mailbox), so with Account colors on each wears its account's colour.
  *
+ * A tap on a row's avatar picks it ([onPick] starts selecting with it), and with [swipes] each
+ * row has its star. Without [showsDates] the groups run on with no overline (the phone's Inbox).
+ *
  * While the list is [selecting], a tap picks or unpicks a row and Shift-click picks every row
  * from the last one picked; nothing opens, and rows neither swipe nor have their menu.
  */
@@ -63,6 +66,8 @@ fun LazyListScope.threadSections(
     starred: List<ThreadRow>? = null,
     selecting: RowSelecting? = null,
     listsEveryAccount: Boolean = false,
+    onPick: ((ThreadKey) -> Unit)? = null,
+    showsDates: Boolean = true,
 ) {
     fun rows(threads: List<ThreadRow>) = items(threads, key = { "${it.accountId}/${it.id}" }, contentType = { "row" }) { row ->
         // Beside the thread (tablet, foldable): the thread shown there is highlighted.
@@ -97,6 +102,8 @@ fun LazyListScope.threadSections(
                     check = selecting?.let { key in it.picked },
                     onShiftClick = selecting?.let { { it.extend(key) } },
                     stripe = stripe,
+                    onAvatarClick = if (selecting != null) ({ selecting.toggle(key) }) else onPick?.let { { it(key) } },
+                    onStar = swipes?.takeIf { selecting == null }?.let { { it.menu.toggleStar(key) } },
                 )
                 if (items.isNotEmpty()) ThreadRowMenu(menuOpen, { menuOpen = false }, items)
             }
@@ -127,8 +134,10 @@ fun LazyListScope.threadSections(
         }
     }
     for (group in groups) {
-        item(key = "header-${group.title}", contentType = "header") {
-            SectionHeaderRow(group.title.text())
+        if (showsDates) {
+            item(key = "header-${group.title}", contentType = "header") {
+                SectionHeaderRow(group.title.text())
+            }
         }
         rows(group.threads)
     }

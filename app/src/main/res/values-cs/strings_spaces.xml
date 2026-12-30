@@ -43,14 +43,6 @@
         <item quantity="many">%1$s, nepřečtené: %2$d, ztlumeno</item>
         <item quantity="other">%1$s, nepřečtené: %2$d, ztlumeno</item>
     </plurals>
-    <string name="spaces_button">Prostory, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Prostory, %1$s, nepřečtené v ostatních: %2$d</item>
-        <item quantity="few">Prostory, %1$s, nepřečtené v ostatních: %2$d</item>
-        <item quantity="many">Prostory, %1$s, nepřečtené v ostatních: %2$d</item>
-        <item quantity="other">Prostory, %1$s, nepřečtené v ostatních: %2$d</item>
-    </plurals>
-    <string name="show_tabs">Zobrazit karty</string>
     <string name="spaces_reorder">Změnit pořadí</string>
     <string name="spaces_color_none">Bez barvy</string>
     <string name="spaces_color_red">Červená</string>

@@ -39,12 +39,6 @@
         <item quantity="one">%1$s, %2$d μη αναγνωσμένο, σε σίγαση</item>
         <item quantity="other">%1$s, %2$d μη αναγνωσμένα, σε σίγαση</item>
     </plurals>
-    <string name="spaces_button">Χώροι, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Χώροι, %1$s, %2$d μη αναγνωσμένο σε άλλους</item>
-        <item quantity="other">Χώροι, %1$s, %2$d μη αναγνωσμένα σε άλλους</item>
-    </plurals>
-    <string name="show_tabs">Εμφάνιση καρτελών</string>
     <string name="spaces_reorder">Αναδιάταξη</string>
     <string name="spaces_color_none">Χωρίς χρώμα</string>
     <string name="spaces_color_red">Κόκκινο</string>

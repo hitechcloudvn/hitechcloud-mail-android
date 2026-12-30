@@ -1,5 +1,6 @@
 package vn.hitechcloud.mail.features.compose
 
+import vn.hitechcloud.mail.design.BarIconButton
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -92,7 +93,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -102,8 +102,6 @@ import vn.hitechcloud.mail.R
 import vn.hitechcloud.mail.core.MailTemplate
 import vn.hitechcloud.mail.core.Person
 import vn.hitechcloud.mail.core.SignatureInfo
-import vn.hitechcloud.mail.design.Brand
-import vn.hitechcloud.mail.design.GlassIconButton
 import vn.hitechcloud.mail.design.Icon
 import vn.hitechcloud.mail.design.HiTechCloudMailIcon
 import vn.hitechcloud.mail.design.HiTechCloudMailTextStyle
@@ -360,7 +358,27 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                     spaceHeight = it.size.height.toFloat()
                 },
             ) {
-                Header(composer, onClose = ::close) {
+                Header(
+                    composer,
+                    onClose = ::close,
+                    attachPhotos = { photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                    attachFiles = { documents.launch(arrayOf("*/*")) },
+                    templates = {
+                        said = null
+                        if (panel.isShown) {
+                            writeAgain()
+                        } else {
+                            isPickingFrom = false
+                            model.showTemplates()
+                            panel.show()
+                        }
+                    },
+                    sendLater = {
+                        focusManager.clearFocus()
+                        editor.blur()
+                        isSchedulingLater = true
+                    },
+                ) {
                     focusManager.clearFocus()
                     later { model.send(composer) }
                 }
@@ -577,29 +595,9 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
 
             FormattingBar(
                 editor = editor,
-                hasAttachments = composer.files.isNotEmpty() || composer.kept.isNotEmpty(),
-                isSchedulingLater = isSchedulingLater,
-                showsTemplates = panel.isShown,
-                attachPhotos = { photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                attachFiles = { documents.launch(arrayOf("*/*")) },
-                templates = {
-                    said = null
-                    if (panel.isShown) {
-                        writeAgain()
-                    } else {
-                        isPickingFrom = false
-                        model.showTemplates()
-                        panel.show()
-                    }
-                },
                 link = {
                     linkText = editor.link?.replace("mailto:", "").orEmpty()
                     isLinking = true
-                },
-                sendLater = {
-                    focusManager.clearFocus()
-                    editor.blur()
-                    isSchedulingLater = true
                 },
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
@@ -704,46 +702,73 @@ private fun ComposeToast(said: ComposeSaid?, modifier: Modifier = Modifier) {
     }
 }
 
-/** Close, the title, and Send (a spinner while it is being sent). */
+/** Close, the title, Attach, Send (a spinner while it is being sent), and More: Templates and Send later. */
 @Composable
-private fun Header(composer: Composer, onClose: () -> Unit, onSend: () -> Unit) {
+private fun Header(
+    composer: Composer,
+    onClose: () -> Unit,
+    attachPhotos: () -> Unit,
+    attachFiles: () -> Unit,
+    templates: () -> Unit,
+    sendLater: () -> Unit,
+    onSend: () -> Unit,
+) {
     val colors = HiTechCloudMailTheme.colors
-    val sendLabel = stringResource(R.string.send)
     Row(
-        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 12.dp),
+        Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        GlassIconButton(HiTechCloudMailIcon.X, stringResource(R.string.close), onClose)
+        BarIconButton(HiTechCloudMailIcon.X, stringResource(R.string.close), onClose)
         Text(
             stringResource(composer.kind.title),
             style = HiTechCloudMailTextStyle.Headline.style,
             color = colors.textPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.weight(1f).semantics { heading() },
+            modifier = Modifier.weight(1f).padding(start = 6.dp).semantics { heading() },
         )
-        Box(
-            Modifier
-                .size(44.dp)
-                .clip(CircleShape)
-                .background(Brand.button, CircleShape)
-                .clickable(enabled = !composer.isSending, onClick = onSend)
-                .semantics {
-                    contentDescription = sendLabel
-                    role = Role.Button
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            if (composer.isSending) {
-                CircularProgressIndicator(Modifier.size(20.dp), color = colors.onAccent, strokeWidth = 2.dp)
-            } else {
-                // The plane's weight sits up and right of its box: centred by eye.
-                Icon(HiTechCloudMailIcon.Send, Modifier.offset(x = (-1.5).dp, y = 1.5.dp), tint = colors.onAccent)
+        BarMenu(HiTechCloudMailIcon.Clip, stringResource(R.string.attach)) { pick ->
+            MenuItem(stringResource(R.string.photos), HiTechCloudMailIcon.Image) { pick(attachPhotos) }
+            MenuItem(stringResource(R.string.files), HiTechCloudMailIcon.File) { pick(attachFiles) }
+        }
+        if (composer.isSending) {
+            val sending = stringResource(R.string.sending)
+            Box(Modifier.size(44.dp).semantics { contentDescription = sending }, contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(Modifier.size(20.dp), color = colors.accent, strokeWidth = 2.dp)
+            }
+        } else {
+            BarIconButton(HiTechCloudMailIcon.Send, stringResource(R.string.send), onSend, tint = colors.accent)
+        }
+        BarMenu(HiTechCloudMailIcon.More, stringResource(R.string.more)) { pick ->
+            MenuItem(stringResource(R.string.template_title), HiTechCloudMailIcon.FileText) { pick(templates) }
+            MenuItem(stringResource(R.string.send_later), HiTechCloudMailIcon.Clock) { pick(sendLater) }
+        }
+    }
+}
+
+/** A glyph in the bar that opens a menu, closed by what is picked in it. */
+@Composable
+private fun BarMenu(icon: HiTechCloudMailIcon, label: String, items: @Composable (pick: (() -> Unit) -> Unit) -> Unit) {
+    var isOpen by remember { mutableStateOf(false) }
+    Box {
+        BarIconButton(icon, label, { isOpen = true })
+        DropdownMenu(expanded = isOpen, onDismissRequest = { isOpen = false }) {
+            items { run ->
+                isOpen = false
+                run()
             }
         }
     }
+}
+
+@Composable
+private fun MenuItem(text: String, icon: HiTechCloudMailIcon, onClick: () -> Unit) {
+    DropdownMenuItem(
+        text = { Text(text, style = HiTechCloudMailTextStyle.Body.style) },
+        leadingIcon = { Icon(icon, size = 20.dp, tint = HiTechCloudMailTheme.colors.textPrimary) },
+        onClick = onClick,
+    )
 }
 
 /** The title: how it started. */

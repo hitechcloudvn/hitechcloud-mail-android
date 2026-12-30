@@ -1,5 +1,8 @@
 package vn.hitechcloud.mail.features.scheduled
 
+import vn.hitechcloud.mail.model.displayName
+import vn.hitechcloud.mail.features.inbox.PhoneListBar
+import vn.hitechcloud.mail.features.inbox.PhoneChrome
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,7 +65,8 @@ import kotlinx.coroutines.launch
  * Scheduled: what waits for its time in an account, or in every one of the Space ([accountId]
  * null), soonest first under the day it goes. A tap opens the message in Compose; held, a row
  * has Send now, Change time and Cancel schedule, which TalkBack has too. No swipes, as on the
- * Mac. In a column beside the thread (tablet), [bar] takes the top bar's place.
+ * Mac. In a column beside the thread (tablet), [bar] takes the top bar's place; on the phone,
+ * [phone] is the search bar there.
  */
 @Composable
 fun ScheduledScreen(
@@ -73,6 +77,7 @@ fun ScheduledScreen(
     onSearch: (() -> Unit)?,
     onBack: () -> Unit,
     bar: (@Composable () -> Unit)? = null,
+    phone: PhoneChrome? = null,
 ) {
     val items = state.scheduled(accountId)
     var isListed by remember(accountId) { mutableStateOf(false) }
@@ -88,6 +93,9 @@ fun ScheduledScreen(
     Column(Modifier.fillMaxSize().background(HiTechCloudMailTheme.colors.bgList).statusBarsPadding()) {
         if (bar != null) {
             bar()
+        } else if (phone != null) {
+            val whose = accountId?.let { state.account(it)?.displayName } ?: stringResource(R.string.all_accounts)
+            PhoneListBar(phone, stringResource(R.string.mailbox_scheduled) + " · " + whose, Modifier.padding(top = 6.dp))
         } else {
             ChromeRow(
                 modifier = Modifier.padding(top = 6.dp),

@@ -1,5 +1,6 @@
 package vn.hitechcloud.mail.features.inbox
 
+import vn.hitechcloud.mail.features.selection.PhoneSelectionBar
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -64,6 +65,9 @@ import vn.hitechcloud.mail.model.waitingPeople
  * [showsChips] is off where the sidebar lists the categories, and [showsInboxZero] is off
  * where the layout draws Inbox zero behind every column (iOS: InboxList).
  *
+ * On the phone, [phone] is the search bar at the top, with the list's name under it, and the
+ * list has no dates between its rows. [emptySpace] says how to fill a Space with no account.
+ *
  * While someone waits for an answer in Gatekeeper, its line is first in the list, empty or not;
  * [onGatekeeper] opens theirs, of the account listed or (null) of every one.
  *
@@ -94,6 +98,8 @@ fun InboxScreen(
     showsInboxZero: Boolean = true,
     titleLeads: Boolean = false,
     onGatekeeper: ((accountId: String?) -> Unit)? = null,
+    phone: PhoneChrome? = null,
+    emptySpace: (@Composable () -> Unit)? = null,
 ) {
     val colors = HiTechCloudMailTheme.colors
     val key = state.inboxKey
@@ -114,7 +120,17 @@ fun InboxScreen(
             bar()
         } else {
             Crossfade(isSelecting && selecting != null, animationSpec = tween(250), label = "bar") { selectingNow ->
-                if (selectingNow && selecting != null) {
+                val onSelect = if (selecting != null && key != null && shown.isNotEmpty()) ({ selecting.begin(key, null) }) else null
+                if (phone != null) {
+                    val connection = connectionOverline(state)
+                    PhoneListBar(
+                        phone,
+                        title = connection ?: inboxName(state),
+                        modifier = Modifier.padding(top = 6.dp),
+                        titleColor = if (connection != null) colors.accentAmber else colors.textSecondary,
+                        selection = selecting?.takeIf { selectingNow }?.let { { PhoneSelectionBar(state, it) } },
+                    ) { MoreMenu(state.inboxFilter, onFilter, onMarkAllRead, onSelect, isFlat = true) }
+                } else if (selectingNow && selecting != null) {
                     // Selection: Cancel, how many, Select all.
                     SelectionHeaderRow(state, selecting, Modifier.padding(top = 6.dp))
                 } else {
@@ -128,22 +144,22 @@ fun InboxScreen(
                         modifier = Modifier.padding(top = 6.dp),
                         titleLeads = titleLeads,
                         onMarkAllRead = onMarkAllRead,
-                        onSelect = if (selecting != null && key != null && shown.isNotEmpty()) ({ selecting.begin(key, null) }) else null,
+                        onSelect = onSelect,
                     )
                 }
             }
         }
         PullToCheckBox(onCheck = onRefresh, modifier = Modifier.weight(1f), state = pull) {
-            val isLineShown = onGatekeeper != null && !isSelecting && state.waitingPeople(key).isNotEmpty()
+            val isLineShown = onGatekeeper != null && (phone != null || !isSelecting) && state.waitingPeople(key).isNotEmpty()
             KeepsTopForWaitingLine(list, isLineShown)
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomInset)) {
                 if (chips) {
-                    item(key = "chips") { SplitChips(state, onSplit, Modifier.padding(top = 12.dp, bottom = 16.dp)) }
+                    item(key = "chips") { SplitChips(state, onSplit, if (phone != null) Modifier.padding(top = 2.dp, bottom = 8.dp) else Modifier.padding(top = 12.dp, bottom = 16.dp)) }
                 }
                 if (isLineShown) waitingLine(state, key, onGatekeeper, overSky = isZero)
                 when {
                     threads.isNotEmpty() -> {
-                        if (!chips && !isLineShown) item(key = "gap") { Spacer(Modifier.height(12.dp)) }
+                        if (!chips && !isLineShown && phone == null) item(key = "gap") { Spacer(Modifier.height(12.dp)) }
                         if (shown.isEmpty()) {
                             item(key = "no-unread") {
                                 Text(
@@ -174,6 +190,8 @@ fun InboxScreen(
                             selecting = state.rowSelecting(key, selecting),
                             // All inboxes: each row can show its account's colour.
                             listsEveryAccount = key?.isEveryAccount == true,
+                            onPick = if (selecting != null && key != null) ({ selecting.begin(key, it) }) else null,
+                            showsDates = phone == null,
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {
@@ -188,6 +206,7 @@ fun InboxScreen(
                     listing?.isListed == true -> Unit
                     // An empty Space: nothing of another Space's (Mailboxes says how to fill it).
                     key == null && state.spaces.isNotEmpty() -> item(key = "empty-space") {
+                        if (emptySpace != null) return@item emptySpace()
                         Text(
                             stringResource(R.string.spaces_empty_list),
                             style = HiTechCloudMailTextStyle.Footnote.style,

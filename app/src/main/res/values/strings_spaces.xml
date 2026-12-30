@@ -58,12 +58,6 @@
         <item quantity="other">%1$s, %2$d unread, muted</item>
     </plurals>
     <!-- The bar's round Space button, and the tabs folded into one icon (TalkBack). "others": the Spaces not shown. -->
-    <string name="spaces_button">Spaces, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Spaces, %1$s, %2$d unread in others</item>
-        <item quantity="other">Spaces, %1$s, %2$d unread in others</item>
-    </plurals>
-    <string name="show_tabs">Show tabs</string>
     <!-- The handle a row is dragged by. -->
     <string name="spaces_reorder">Reorder</string>
     <string name="spaces_color_none">No color</string>

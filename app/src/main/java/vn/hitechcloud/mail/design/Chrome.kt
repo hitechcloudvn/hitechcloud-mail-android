@@ -79,3 +79,29 @@ fun GlassIconButton(
         Icon(icon, size = FloatingChrome.glyphSize, tint = tint)
     }
 }
+
+/** A kit glyph on its own, with a 44 dp target: the actions in the phone's bars (the search bar's menu, a thread's Trash). */
+@Composable
+fun BarIconButton(
+    icon: HiTechCloudMailIcon,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = HiTechCloudMailTheme.colors.textPrimary,
+    enabled: Boolean = true,
+    selected: Boolean? = null,
+) {
+    Box(
+        modifier
+            .size(FloatingChrome.itemSize)
+            .clip(CircleShape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .semantics {
+                contentDescription = label
+                if (selected != null) this.selected = selected
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, size = 22.dp, tint = if (enabled) tint else HiTechCloudMailTheme.colors.textFaint)
+    }
+}
