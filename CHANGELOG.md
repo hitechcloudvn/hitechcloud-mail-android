@@ -4,6 +4,12 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.1.6-hitechcloud.1] - 2026-12-31
+
+### Fixed
+- **A deleted label no longer stops new mail.** When a label or folder kept on your phone was deleted somewhere else, the account could stop checking for new mail. It is now left out, and the rest goes on (core 0.1.143-hitechcloud.1).
+- **People in spam are not suggested as recipients** after a search that finds mail in Spam.
+
 ## [0.1.5-hitechcloud.1] - 2026-12-30
 
 ### Fixed
