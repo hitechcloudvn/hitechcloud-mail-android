@@ -34,9 +34,9 @@ can be made again after an upstream merge.
 5. **Servers and links.** Nothing points at upstream's servers any more:
    1. Push: the push server address is `https://push-mail.hitechcloud.vn`, where no server
       runs yet, so push stays off (it also needs Firebase, which this build has not got).
-   2. No Google or Microsoft OAuth client is built in: Gmail and Outlook sign-in are to come
-      through HiTechCloud's own sign-in (IAM), which has no flow for this app yet, so those
-      two sign-ins stay off. IMAP/SMTP and JMAP accounts work without them.
+   2. No Google or Microsoft OAuth client is built in: Gmail and Outlook sign in
+      through HiTechCloud ID (IAM), which holds the sign-in with the provider and works once
+      HiTechCloud has turned it on at its server. IMAP/SMTP and JMAP accounts work without them.
    3. Usage counts (PostHog) and Firebase only turn on in a build given HiTechCloud's own
       keys; the CI builds have none.
    4. Help, website, privacy and support links go to https://hitechcloud.vn,

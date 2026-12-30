@@ -31,6 +31,8 @@ The mail engine, [hitechcloud-mail-core](https://github.com/hitechcloudvn/hitech
 
 ## Sign-in
 
+Without client ids of your own (the case for HiTechCloud's releases), Google and Microsoft sign in through HiTechCloud ID (`iam.hitechcloud.vn`): it holds the sign-in with the provider and gives the app short-lived access. That works once HiTechCloud has turned it on at its server. With client ids of your own:
+
 Google and Microsoft sign in on their own pages (OAuth with PKCE), opened in a Custom Tab, with the app's own client ids. They are public (a phone app has no secret) but not in the repo: put them in the gitignored `local.properties`.
 
 ```properties
@@ -41,11 +43,11 @@ hitechcloudmail.microsoftClientId=00000000-0000-0000-0000-000000000000
 - **Google** sends the page back to the client id reversed, `com.googleusercontent.apps.1234-abc:/oauth2redirect`, which the manifest catches. Use a Google OAuth client that allows that custom-scheme redirect for the package `vn.hitechcloud.mail`.
 - **Microsoft** sends it back to `msauth.vn.hitechcloud.mail://auth`, the redirect the iOS app registers too: Azure portal › App registrations › HiTechCloud Mail › Authentication › Mobile and desktop applications.
 
-Build again after changing them. A value left empty, or of the wrong shape, keeps that button, which then says sign-in isn't set up in this build. A redirect counts only while a sign-in started in the app waits for it, and only once.
+Build again after changing them. A value left empty, or of the wrong shape, makes that button sign in through HiTechCloud ID. A redirect counts only while a sign-in started in the app waits for it, and only once.
 
 ### Push
 
-New mail is pushed through [HiTechCloud Mail's push relay](https://github.com/hitechcloudvn/push) and Firebase Cloud Messaging. The build needs the Firebase app's four public values; they are not in the repo. Put them in the gitignored `local.properties`:
+New mail is pushed through [HiTechCloud Mail's push relay](https://github.com/hitechcloudvn/hitechcloud-mail-push) and Firebase Cloud Messaging. The build needs the Firebase app's four public values; they are not in the repo. Put them in the gitignored `local.properties`:
 
 ```properties
 hitechcloudmail.firebase.projectId=hitechcloud-mail-mail
