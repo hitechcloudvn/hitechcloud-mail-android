@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Gmail, cu o parolă de aplicație din contul Google.</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com, Hotmail și Microsoft 365. Vă conectați pe pagina Microsoft.</string>
+    <string name="add_account_google_hitechcloud_id_detail">Gmail și Google Workspace. Conectează-te cu HiTechCloud ID, apoi permite accesul pe pagina Google.</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com, Hotmail și Microsoft 365. Conectează-te cu HiTechCloud ID, apoi permite accesul pe pagina Microsoft.</string>
     <string name="another_address">Altă adresă</string>
     <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo sau propriul domeniu. HiTechCloud Mail găsește serverele.</string>
     <string name="imap_email">E-mail</string>

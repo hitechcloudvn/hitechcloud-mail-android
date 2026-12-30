@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Gmail Google-tilisi sovellussalasanalla.</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com, Hotmail ja Microsoft 365. Kirjaudut Microsoftin sivulla.</string>
+    <string name="add_account_google_hitechcloud_id_detail">Gmail ja Google Workspace. Kirjaudu HiTechCloud ID:lläsi ja salli sitten käyttö Googlen sivulla.</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com, Hotmail ja Microsoft 365. Kirjaudu HiTechCloud ID:lläsi ja salli sitten käyttö Microsoftn sivulla.</string>
     <string name="another_address">Muu osoite</string>
     <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo tai oma verkkotunnuksesi. HiTechCloud Mail löytää palvelimet.</string>
     <string name="imap_email">Sähköposti</string>

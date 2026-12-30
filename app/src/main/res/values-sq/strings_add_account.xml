@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Gmail, me një fjalëkalim aplikacioni nga llogaria juaj Google.</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com, Hotmail dhe Microsoft 365. Hyni në faqen e Microsoft.</string>
+    <string name="add_account_google_hitechcloud_id_detail">Gmail dhe Google Workspace. Hyr me HiTechCloud ID tënd, pastaj lejo qasjen në faqen e Google.</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com, Hotmail dhe Microsoft 365. Hyr me HiTechCloud ID tënd, pastaj lejo qasjen në faqen e Microsoft.</string>
     <string name="another_address">Adresë tjetër</string>
     <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo ose domeni juaj. HiTechCloud Mail i gjen serverët.</string>
     <string name="imap_email">Email</string>

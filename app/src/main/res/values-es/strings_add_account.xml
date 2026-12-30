@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Gmail, con una contraseña de aplicación de tu cuenta de Google.</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com, Hotmail y Microsoft 365. Inicias sesión en la página de Microsoft.</string>
+    <string name="add_account_google_hitechcloud_id_detail">Gmail y Google Workspace. Inicia sesión con tu HiTechCloud ID y luego permite el acceso en la página de Google.</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com, Hotmail y Microsoft 365. Inicia sesión con tu HiTechCloud ID y luego permite el acceso en la página de Microsoft.</string>
     <string name="another_address">Otra dirección</string>
     <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo o tu propio dominio. HiTechCloud Mail encuentra los servidores.</string>
     <string name="imap_email">Correo</string>

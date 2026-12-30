@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Googleアカウントのアプリパスワードを使うGmail。</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com、Hotmail、Microsoft 365。Microsoftのページでサインインします。</string>
+    <string name="add_account_google_hitechcloud_id_detail">GmailとGoogle Workspace。HiTechCloud ID でログインし、Google のページでアクセスを許可します。</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com、Hotmail、Microsoft 365。HiTechCloud ID でログインし、Microsoft のページでアクセスを許可します。</string>
     <string name="another_address">その他のアドレス</string>
     <string name="add_account_other_detail">Zoho、iCloud、Fastmail、Yahoo、または独自ドメイン。HiTechCloud Mailがサーバーを見つけます。</string>
     <string name="imap_email">メール</string>

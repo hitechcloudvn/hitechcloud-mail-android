@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Gmail, με συνθηματικό εφαρμογής από τον Λογαριασμό Google σας.</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com, Hotmail και Microsoft 365. Συνδέεστε στη σελίδα της Microsoft.</string>
+    <string name="add_account_google_hitechcloud_id_detail">Gmail και Google Workspace. Συνδεθείτε με το HiTechCloud ID σας και μετά επιτρέψτε την πρόσβαση στη σελίδα της Google.</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com, Hotmail και Microsoft 365. Συνδεθείτε με το HiTechCloud ID σας και μετά επιτρέψτε την πρόσβαση στη σελίδα της Microsoft.</string>
     <string name="another_address">Άλλη διεύθυνση</string>
     <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo ή δικός σας τομέας. Το HiTechCloud Mail βρίσκει τους διακομιστές.</string>
     <string name="imap_email">Email</string>

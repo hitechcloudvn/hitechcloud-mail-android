@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Gmail，使用 Google 账号中的 App 密码。</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com、Hotmail 和 Microsoft 365。在 Microsoft 的页面上登录。</string>
+    <string name="add_account_google_hitechcloud_id_detail">Gmail 和 Google Workspace。使用你的 HiTechCloud ID 登录，然后在 Google 页面上允许访问。</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com、Hotmail 和 Microsoft 365。使用你的 HiTechCloud ID 登录，然后在 Microsoft 页面上允许访问。</string>
     <string name="another_address">其他地址</string>
     <string name="add_account_other_detail">Zoho、iCloud、Fastmail、Yahoo 或你自己的域名。HiTechCloud Mail 会找到服务器。</string>
     <string name="imap_email">电子邮件</string>

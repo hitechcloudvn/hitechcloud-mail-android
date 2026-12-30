@@ -9,6 +9,8 @@
     <string name="add_account_google_app_password">Gmail s heslem aplikace z tvého účtu Google.</string>
     <string name="add_account_microsoft">Microsoft</string>
     <string name="add_account_microsoft_detail">Outlook.com, Hotmail a Microsoft 365. Přihlásíš se na stránce Microsoftu.</string>
+    <string name="add_account_google_hitechcloud_id_detail">Gmail a Google Workspace. Přihlaste se svým HiTechCloud ID a pak povolte přístup na stránce společnosti Google.</string>
+    <string name="add_account_microsoft_hitechcloud_id_detail">Outlook.com, Hotmail a Microsoft 365. Přihlaste se svým HiTechCloud ID a pak povolte přístup na stránce společnosti Microsoft.</string>
     <string name="another_address">Jiná adresa</string>
     <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo nebo vlastní doména. HiTechCloud Mail servery najde sama.</string>
     <string name="imap_email">E-mail</string>
