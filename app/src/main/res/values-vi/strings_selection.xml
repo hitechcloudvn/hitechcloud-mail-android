@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select">Chọn</string>
+    <string name="select_conversations">Chọn cuộc trò chuyện</string>
+    <plurals name="selected_count">
+        <item quantity="other">Đã chọn %d</item>
+    </plurals>
+    <string name="select_all">Chọn tất cả</string>
+    <string name="deselect_all">Bỏ chọn tất cả</string>
+    <string name="selection_actions">Thao tác với các cuộc trò chuyện đã chọn</string>
+    <string name="progress">Tiến độ</string>
+    <plurals name="delete_many_forever_title">
+        <item quantity="other">Xoá vĩnh viễn %d mục?</item>
+    </plurals>
+    <string name="delete_many_forever_message">Các mục này sẽ bị xoá vĩnh viễn khỏi máy chủ. Không thể hoàn tác.</string>
+    <plurals name="selected_the_first">
+        <item quantity="other">Đã chọn %d mục đầu tiên.</item>
+    </plurals>
+    <plurals name="bulk_undoing">
+        <item quantity="other">Đang hoàn tác %d mục…</item>
+    </plurals>
+    <plurals name="bulk_marking_done">
+        <item quantity="other">Đang đánh dấu xong %d mục…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_trash">
+        <item quantity="other">Đang chuyển %d mục vào thùng rác…</item>
+    </plurals>
+    <plurals name="bulk_reporting_spam">
+        <item quantity="other">Đang báo cáo %d mục là thư rác…</item>
+    </plurals>
+    <plurals name="bulk_marking_read">
+        <item quantity="other">Đang đánh dấu đã đọc %d mục…</item>
+    </plurals>
+    <plurals name="bulk_marking_unread">
+        <item quantity="other">Đang đánh dấu chưa đọc %d mục…</item>
+    </plurals>
+    <plurals name="bulk_starring">
+        <item quantity="other">Đang gắn sao %d mục…</item>
+    </plurals>
+    <plurals name="bulk_unstarring">
+        <item quantity="other">Đang bỏ sao %d mục…</item>
+    </plurals>
+    <plurals name="bulk_restoring">
+        <item quantity="other">Đang khôi phục %d mục…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_inbox">
+        <item quantity="other">Đang chuyển %d mục vào hộp thư đến…</item>
+    </plurals>
+    <plurals name="bulk_labelling">
+        <item quantity="other">Đang gắn nhãn “%2$s” cho %1$d mục…</item>
+    </plurals>
+    <plurals name="bulk_unlabelling">
+        <item quantity="other">Đang gỡ nhãn “%2$s” khỏi %1$d mục…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_label">
+        <item quantity="other">Đang chuyển %1$d mục đến “%2$s”…</item>
+    </plurals>
+    <plurals name="bulk_snoozing">
+        <item quantity="other">Đang tạm ẩn %d mục…</item>
+    </plurals>
+    <plurals name="bulk_marked_done">
+        <item quantity="other">Đã đánh dấu xong %d mục</item>
+    </plurals>
+    <plurals name="bulk_moved_to_trash">
+        <item quantity="other">Đã chuyển %d mục vào thùng rác</item>
+    </plurals>
+    <plurals name="bulk_reported_spam">
+        <item quantity="other">Đã báo cáo %d mục là thư rác</item>
+    </plurals>
+    <plurals name="bulk_marked_read">
+        <item quantity="other">Đã đánh dấu đã đọc %d mục</item>
+    </plurals>
+    <plurals name="bulk_marked_unread">
+        <item quantity="other">Đã đánh dấu chưa đọc %d mục</item>
+    </plurals>
+    <plurals name="bulk_starred">
+        <item quantity="other">Đã gắn sao %d mục</item>
+    </plurals>
+    <plurals name="bulk_unstarred">
+        <item quantity="other">Đã bỏ sao %d mục</item>
+    </plurals>
+    <plurals name="bulk_restored">
+        <item quantity="other">Đã khôi phục %d mục</item>
+    </plurals>
+    <plurals name="bulk_moved_to_inbox">
+        <item quantity="other">Đã chuyển %d mục vào hộp thư đến</item>
+    </plurals>
+    <plurals name="bulk_labelled">
+        <item quantity="other">Đã gắn nhãn “%2$s” cho %1$d mục</item>
+    </plurals>
+    <plurals name="bulk_unlabelled">
+        <item quantity="other">Đã gỡ nhãn “%2$s” khỏi %1$d mục</item>
+    </plurals>
+    <plurals name="bulk_moved_to_label">
+        <item quantity="other">Đã chuyển %1$d mục đến “%2$s”</item>
+    </plurals>
+    <plurals name="bulk_reminders">
+        <item quantity="other">Sẽ nhắc %1$d mục vào %2$s nếu không ai trả lời</item>
+    </plurals>
+    <plurals name="bulk_snoozed">
+        <item quantity="other">Đã tạm ẩn %1$d mục đến %2$s</item>
+    </plurals>
+    <string name="bulk_undone">Đã hoàn tác</string>
+    <plurals name="bulk_undone_count">
+        <item quantity="other">Đã hoàn tác %d mục</item>
+    </plurals>
+    <plurals name="bulk_stopped">
+        <item quantity="other">Đã dừng %d mục trước khi gửi đi</item>
+    </plurals>
+    <plurals name="bulk_refused">
+        <item quantity="other">Không thay đổi được %1$d mục: %2$s</item>
+    </plurals>
+    <plurals name="bulk_deleted_forever">
+        <item quantity="other">Đã xoá vĩnh viễn %d mục</item>
+    </plurals>
+    <plurals name="conversations_count">
+        <item quantity="other">%d cuộc trò chuyện</item>
+    </plurals>
+</resources>

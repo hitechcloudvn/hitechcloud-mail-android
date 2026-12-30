@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Ẩn thanh bên</string>
+    <string name="show_sidebar">Hiện thanh bên</string>
+    <string name="hide_sidebar_and_list">Ẩn thanh bên và danh sách</string>
+    <string name="back_to_inbox">Quay lại Hộp thư đến</string>
+    <string name="previous_thread">Cuộc trò chuyện trước</string>
+    <string name="next_thread">Cuộc trò chuyện tiếp theo</string>
+    <string name="mark_all_as_read">Đánh dấu tất cả đã đọc</string>
+    <string name="reply_to">Trả lời %1$s</string>
+    <string name="hide_list">Ẩn danh sách</string>
+    <string name="show_list">Hiện danh sách</string>
+    <string name="welcome_subtitle_tablet">HiTechCloud Mail đăng nhập qua nhà cung cấp của bạn. Thư được mã hoá và lưu trên chính máy tính bảng này.</string>
+    <string name="keyboard_file">Tệp</string>
+    <string name="keyboard_message">Thư</string>
+    <string name="keyboard_mailbox">Hộp thư</string>
+    <string name="mark_as_read">Đánh dấu đã đọc</string>
+    <string name="check_for_new_mail">Kiểm tra thư mới</string>
+</resources>

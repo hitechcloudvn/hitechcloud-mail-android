@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Nhãn</string>
+    <string name="move_to">Chuyển đến</string>
+    <string name="no_labels_yet">Bạn chưa có nhãn nào.</string>
+    <string name="nowhere_to_move">Chưa có nơi nào để chuyển đến.</string>
+    <string name="new_label">Nhãn mới</string>
+    <string name="new_folder">Thư mục mới</string>
+    <string name="labels_belong_to">Nhãn thuộc về %1$s. Dùng dạng “Cha/Con” để tạo nhãn con.</string>
+    <string name="folders_belong_to">Thư mục thuộc về %1$s. Dùng dạng “Cha/Con” để tạo thư mục con.</string>
+    <string name="edit_label">Sửa nhãn</string>
+    <string name="edit_folder">Sửa thư mục</string>
+    <string name="label_name">Tên nhãn</string>
+    <string name="folder_name">Tên thư mục</string>
+    <string name="nest_under_header">NẰM TRONG</string>
+    <string name="top_level">Cấp cao nhất</string>
+    <string name="cancel">Huỷ</string>
+    <string name="create">Tạo</string>
+    <string name="save">Lưu</string>
+    <string name="label_in">Trong %1$s</string>
+    <string name="renamed_in_gmail">Tên và vị trí cũng thay đổi trong Gmail.</string>
+    <string name="renamed_on_server">Tên và vị trí cũng thay đổi trên máy chủ thư.</string>
+    <string name="label_inside_moves">Nhãn con %1$s cũng được chuyển theo và giữ nguyên trạng thái thu gọn. %2$s</string>
+    <string name="folder_inside_moves">Thư mục con %1$s cũng được chuyển theo và giữ nguyên trạng thái thu gọn. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="other">%1$d nhãn con cũng được chuyển theo và giữ nguyên trạng thái thu gọn. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="other">%1$d thư mục con cũng được chuyển theo và giữ nguyên trạng thái thu gọn. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Cũng được tạo trong Gmail.</string>
+    <string name="made_on_server">Cũng được tạo trên máy chủ thư.</string>
+    <string name="made_in_gmail_inside">Cũng được tạo trong Gmail, nằm trong %1$s.</string>
+    <string name="made_on_server_inside">Cũng được tạo trên máy chủ thư, nằm trong %1$s.</string>
+    <string name="goes_on_conversation">Sẽ áp dụng cho cuộc trò chuyện này. %1$s</string>
+    <string name="delete_label_title">Xoá “%1$s”?</string>
+    <string name="delete_label">Xoá nhãn</string>
+    <string name="delete_folder">Xoá thư mục</string>
+    <string name="delete_label_gmail">Nhãn bị gỡ khỏi Gmail. Các thư từng gắn nhãn này vẫn ở nguyên chỗ cũ.</string>
+    <string name="delete_label_jmap">Nhãn bị gỡ khỏi máy chủ thư. Các thư từng gắn nhãn này vẫn ở nguyên chỗ cũ.</string>
+    <string name="delete_folder_server">Thư mục bị gỡ khỏi máy chủ thư. Các thư từng nằm trong đó vẫn được giữ lại.</string>
+    <string name="label_edit_ellipsis">Sửa…</string>
+    <string name="new_label_inside">Nhãn con mới…</string>
+    <string name="new_folder_inside">Thư mục con mới…</string>
+    <string name="delete_label_ellipsis">Xoá nhãn…</string>
+    <string name="delete_folder_ellipsis">Xoá thư mục…</string>
+    <string name="labels_fold_footnote">Mũi tên thu gọn các nhãn con. Nhấn giữ một nhãn để sửa, chuyển vào nhãn khác hoặc tạo nhãn con.</string>
+    <string name="folders_fold_footnote">Mũi tên thu gọn các thư mục con. Nhấn giữ một thư mục để sửa, chuyển vào thư mục khác hoặc tạo thư mục con.</string>
+    <string name="labels_hold_footnote">Nhấn giữ một nhãn để sửa, chuyển vào nhãn khác hoặc tạo nhãn con.</string>
+    <string name="folders_hold_footnote">Nhấn giữ một thư mục để sửa, chuyển vào thư mục khác hoặc tạo thư mục con.</string>
+    <string name="label_folded">Đã thu gọn</string>
+    <string name="label_open">Đang mở</string>
+    <string name="label_fold">Thu gọn</string>
+    <string name="label_unfold">Mở rộng</string>
+    <string name="label_created">Đã tạo “%1$s”.</string>
+    <string name="moved_to_label">Đã chuyển đến “%1$s”.</string>
+    <string name="label_deleted">Đã xoá nhãn. Các thư từng gắn nhãn này vẫn còn.</string>
+    <string name="folder_deleted">Đã xoá thư mục. Các thư từng nằm trong đó vẫn còn.</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="always_show_in">Luôn hiển thị trong…</string>
+    <string name="category_automatic">Tự động</string>
+    <string name="sender_sorted">Từ giờ, thư từ %1$s sẽ vào %2$s.</string>
+    <string name="sender_sorted_gmail">HiTechCloud Mail sẽ yêu cầu Gmail giữ thư từ %1$s trong %2$s.</string>
+    <string name="sender_sorted_automatic">HiTechCloud Mail lại tự sắp xếp thư từ %1$s.</string>
+</resources>

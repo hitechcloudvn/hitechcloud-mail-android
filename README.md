@@ -58,7 +58,7 @@ HiTechCloud Mail for Android is early, and matches [HiTechCloud Mail for iOS](ht
 - **Filters.** New mail sorted as it arrives, by sender, recipient, words or attachment: out of the inbox, read, starred, labeled, moved or in Trash, and on the mail you already have too if you want.
 - **Notifications and staying current.** New mail as it lands while HiTechCloud Mail is open, and every 15 minutes in the background, with Done and Mark as read on each notification (after you unlock).
 - **Inbox zero.** The aurora, a falling star now and then, and a line for the day.
-- **Your language.** HiTechCloud Mail speaks 25 languages, the same as on the Mac, and follows your phone's language or the one you pick for it in Settings.
+- **Your language.** HiTechCloud Mail speaks 26 languages, Vietnamese among them, the same as on the Mac, and follows your phone's language or the one you pick for it in Settings.
 - **Settings and themes.** Six color themes in light and dark, profile picture sources, signatures and addresses per account, and senders' pictures and your contacts, only if you want them.
 - **Tablets and foldables.** The sidebar, list and thread side by side on a tablet, two columns across a foldable's hinge, and keyboard shortcuts.
 

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="other">%d thư hiện có khớp</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="other">Áp dụng cho %d thư hiện có</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="other">Đã áp dụng cho %d thư.</item>
+    </plurals>
+    <string name="filters_title">Bộ lọc</string>
+    <string name="filters_what">Sắp xếp thư mới ngay khi thư đến.</string>
+    <string name="filters_how">Để tạo bộ lọc, chọn Lọc các thư tương tự trong menu ⋯ của một thư, hoặc Bộ lọc mới.</string>
+    <string name="filters_new">Bộ lọc mới</string>
+    <string name="filters_edit">Sửa bộ lọc</string>
+    <string name="filters_delete">Xoá</string>
+    <string name="filters_when">Khi thư mới khớp với</string>
+    <string name="filters_do">Thực hiện</string>
+    <string name="filters_from">Từ</string>
+    <string name="filters_to">Đến</string>
+    <string name="filters_subject">Tiêu đề</string>
+    <string name="filters_words">Có các từ</string>
+    <string name="filters_without">Không có</string>
+    <string name="filters_attachment">Có tệp đính kèm</string>
+    <string name="filters_from_placeholder">Tên, địa chỉ hoặc tên miền</string>
+    <string name="filters_any">Bất kỳ</string>
+    <string name="filters_archive">Bỏ qua hộp thư đến</string>
+    <string name="filters_read">Đánh dấu đã đọc</string>
+    <string name="filters_star">Gắn sao</string>
+    <string name="filters_label">Gắn nhãn</string>
+    <string name="filters_move">Chuyển vào thư mục</string>
+    <string name="filters_place_none">Không có</string>
+    <string name="filters_trash">Chuyển vào thùng rác</string>
+    <string name="filters_also">Áp dụng cho thư hiện có</string>
+    <string name="filters_create">Tạo bộ lọc</string>
+    <string name="filters_save">Lưu</string>
+    <string name="filters_gone">Nhãn hoặc thư mục đó không còn nữa. Hãy sửa bộ lọc để chọn mục khác.</string>
+    <string name="filters_needs_match">Hãy thêm ít nhất một điều kiện để lọc thư.</string>
+    <string name="filters_needs_action">Hãy chọn việc bộ lọc sẽ làm.</string>
+    <string name="filters_too_many">Mỗi tài khoản có tối đa 200 bộ lọc.</string>
+    <string name="filters_cannot_use">Bộ lọc không dùng được cách tìm kiếm này. Hãy bỏ phần chỉ Gmail mới hiểu, hoặc rút ngắn lại.</string>
+    <string name="filters_not_saved">Không lưu được bộ lọc. Hãy thử lại.</string>
+    <string name="filters_not_applied">Chưa áp dụng được cho thư hiện có. Hãy kiểm tra kết nối, rồi sửa bộ lọc để thử lại.</string>
+    <string name="filters_does_archive">bỏ qua hộp thư đến</string>
+    <string name="filters_does_read">đánh dấu đã đọc</string>
+    <string name="filters_does_star">gắn sao</string>
+    <string name="filters_does_label">gắn nhãn %1$s</string>
+    <string name="filters_does_move">chuyển vào %1$s</string>
+    <string name="filters_does_trash">chuyển vào Thùng rác</string>
+    <string name="filters_like_this">Lọc các thư tương tự</string>
+    <string name="filters_tap">Chạm vào một từ để chỉ lọc thư có từ đó trong tiêu đề.</string>
+    <string name="filters_only">Chỉ thư có %1$s trong tiêu đề.</string>
+    <string name="filters_another">Thêm mục khác</string>
+    <string name="filters_or">hoặc</string>
+    <string name="filters_and">và</string>
+    <string name="filters_anyone">Mọi người tại %1$s</string>
+    <string name="filters_kept">Thư đến khi HiTechCloud Mail đang đóng sẽ được sắp xếp vào lần mở tiếp theo. Bộ lọc được lưu trên thiết bị này.</string>
+    <string name="filters_newest">Đây là các thư mới nhất. Thư do bạn gửi không bao giờ bị lọc.</string>
+    <string name="filters_created">Đã tạo bộ lọc</string>
+    <string name="filters_saved">Đã lưu bộ lọc</string>
+    <string name="filters_deleted">Đã xoá bộ lọc</string>
+    <string name="filters_zero">Không có thư hiện có nào khớp</string>
+    <string name="filters_many">Từ 500 thư hiện có trở lên khớp</string>
+</resources>

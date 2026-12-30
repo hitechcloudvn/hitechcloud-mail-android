@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Tìm kiếm thư</string>
+    <string name="search_clear">Xoá</string>
+    <string name="search_people_header">NGƯỜI</string>
+    <string name="search_conversations_header">CUỘC TRÒ CHUYỆN</string>
+    <string name="search_tips_header">MẸO TÌM KIẾM</string>
+    <string name="searching_gmail">Đang tìm trong Gmail</string>
+    <string name="searching">Đang tìm</string>
+    <string name="no_results">Không có kết quả</string>
+    <string name="search_failed_in">Không tìm kiếm được trong %1$s.</string>
+    <string name="nothing_matches">Không có gì khớp với “%1$s”.</string>
+    <string name="search_person_hint">Tất cả thư trao đổi với họ</string>
+    <string name="search_tip_from">Từ một người</string>
+    <string name="search_tip_cc">Có Cc cho một người</string>
+    <string name="search_tip_bcc">Có Bcc cho một người</string>
+    <string name="search_tip_attachment">Có tệp đính kèm</string>
+    <string name="search_tip_unread">Chỉ thư chưa đọc</string>
+    <string name="search_tip_week">Trong tuần qua</string>
+    <string name="trash_and_spam">Thùng rác và Thư rác</string>
+    <string name="search_trash_and_spam_too">Tìm cả trong Thùng rác và Thư rác</string>
+    <string name="related_mail_from">Thư từ %1$s</string>
+    <string name="related_all_mail_with">Tất cả thư với %1$s</string>
+    <string name="related_subject">Thư có tiêu đề này</string>
+</resources>

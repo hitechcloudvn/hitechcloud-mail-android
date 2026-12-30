@@ -28,6 +28,7 @@ class SnoozeText(private val functions: EngineFunctions, private val language: S
         /** The app's languages that write a date's day before its month. */
         private val dayFirst = setOf(
             "cs", "da", "de", "el", "es", "fi", "fr", "it", "nb", "nl", "pl", "pt", "ro", "ru", "sq", "sv", "tr", "uk",
+            "vi",
         )
         private val yearFirst = setOf("ja", "ko", "zh", "hu")
 

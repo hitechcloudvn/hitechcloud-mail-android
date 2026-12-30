@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Dọn sạch Thùng rác</string>
+    <string name="empty_spam">Xoá hết thư rác</string>
+    <string name="empty_trash_question">Dọn sạch Thùng rác?</string>
+    <string name="empty_spam_question">Xoá hết thư rác?</string>
+    <string name="empty_trash_message">Mọi thư trong Thùng rác sẽ bị xoá vĩnh viễn khỏi máy chủ. Không thể hoàn tác.</string>
+    <string name="empty_spam_message">Mọi thư trong mục Thư rác sẽ bị xoá vĩnh viễn khỏi máy chủ. Không thể hoàn tác.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="other">Mọi thư trong Thùng rác của cả %1$d tài khoản sẽ bị xoá vĩnh viễn khỏi máy chủ. Không thể hoàn tác.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="other">Mọi thư trong mục Thư rác của cả %1$d tài khoản sẽ bị xoá vĩnh viễn khỏi máy chủ. Không thể hoàn tác.</item>
+    </plurals>
+    <string name="emptying_bin">Đang dọn sạch %1$s…</string>
+    <string name="bin_already_empty">%1$s vốn đã trống.</string>
+    <string name="bin_not_emptied">Chưa dọn sạch được %1$s</string>
+    <plurals name="bin_emptied">
+        <item quantity="other">Đã xoá vĩnh viễn %1$d thư khỏi %2$s.</item>
+    </plurals>
+</resources>

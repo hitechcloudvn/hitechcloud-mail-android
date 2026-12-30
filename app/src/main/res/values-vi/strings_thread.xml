@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">Thư</string>
+    <string name="untitled">Chưa đặt tên</string>
+    <string name="sender_me">Tôi</string>
+    <string name="you">bạn</string>
+    <plurals name="message_count">
+        <item quantity="other">%1$d thư</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">đến %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="other">đến %1$s và %2$d người khác</item>
+    </plurals>
+    <string name="shows_whole_message">Hiện toàn bộ thư</string>
+    <string name="fold">Thu gọn</string>
+    <string name="open">Mở</string>
+    <string name="shows_details">Hiện chi tiết</string>
+    <string name="hides_details">Ẩn chi tiết</string>
+    <string name="no_content">Không có nội dung</string>
+    <string name="could_not_load_message">Không tải được thư này.</string>
+    <string name="try_again">Thử lại</string>
+    <string name="loading_message">Đang tải thư</string>
+    <string name="hide">Ẩn</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="other">%1$d thư không nằm trong Thùng rác</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="other">%1$d thư không nằm trong Thư rác</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="other">%1$d thư đã xoá</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="other">%1$d thư trong mục Thư rác</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="other">%1$d thư trong Thùng rác hoặc Thư rác</item>
+    </plurals>
+    <string name="detail_from">Từ</string>
+    <string name="detail_to">Đến</string>
+    <string name="detail_cc">Cc</string>
+    <string name="detail_bcc">Bcc</string>
+    <string name="detail_reply_to">Trả lời đến</string>
+    <string name="detail_date">Ngày</string>
+    <string name="detail_you">(bạn)</string>
+    <string name="copy_address">Sao chép địa chỉ</string>
+    <string name="image">Hình ảnh</string>
+    <string name="image_alt">Hình ảnh: %1$s</string>
+    <string name="remote_images_hidden">Hình ảnh từ xa được ẩn để bảo vệ quyền riêng tư của bạn.</string>
+    <string name="reader_images_hidden">Hình ảnh đang ẩn ở chế độ đọc.</string>
+    <string name="reader_images_shown">Hình ảnh đang hiện ở chế độ đọc.</string>
+    <string name="show_images">Hiện hình ảnh</string>
+    <string name="hide_images">Ẩn hình ảnh</string>
+    <string name="load_images">Tải hình ảnh</string>
+    <string name="this_message_only">Chỉ thư này</string>
+    <string name="always_from">Luôn tải từ %1$s</string>
+    <string name="has_attachments">Có tệp đính kèm</string>
+    <string name="opens_the_file">Mở tệp</string>
+    <string name="open_file">Mở</string>
+    <string name="add_to_calendar">Thêm vào Lịch</string>
+    <string name="adds_event_to_calendar">Thêm sự kiện vào lịch của bạn</string>
+    <string name="share">Chia sẻ</string>
+    <string name="attachment">Tệp đính kèm</string>
+    <string name="attachment_not_opened">Không mở được tệp đính kèm.</string>
+    <string name="no_app_for_file">Không có ứng dụng nào trên điện thoại này mở được tệp này.</string>
+    <string name="star">Gắn sao</string>
+    <string name="unstar">Bỏ sao</string>
+    <string name="reply">Trả lời</string>
+    <string name="reply_all">Trả lời tất cả</string>
+    <string name="forward">Chuyển tiếp</string>
+    <string name="forward_as_attachment">Chuyển tiếp dưới dạng tệp đính kèm</string>
+    <string name="mark_as_unread">Đánh dấu chưa đọc</string>
+    <string name="label_action">Gắn nhãn</string>
+    <string name="remove_star">Bỏ sao</string>
+    <string name="block_sender">Chặn người gửi</string>
+    <string name="unblock_sender">Bỏ chặn người gửi</string>
+    <string name="switch_to_reader">Chuyển sang chế độ đọc</string>
+    <string name="switch_to_original">Chuyển sang bản gốc</string>
+    <string name="unsubscribe">Huỷ đăng ký</string>
+    <string name="move_to_inbox">Chuyển vào Hộp thư đến</string>
+    <string name="open_in_gmail">Mở trong Gmail</string>
+    <string name="move_to_trash">Chuyển vào thùng rác</string>
+    <string name="delete_forever">Xoá vĩnh viễn</string>
+    <string name="snooze">Tạm ẩn</string>
+    <string name="open_link">Mở liên kết</string>
+    <string name="copy_link">Sao chép liên kết</string>
+    <string name="open_host">Mở %1$s</string>
+    <string name="opens_host_to_unsubscribe">Mở %1$s trong trình duyệt để huỷ đăng ký.</string>
+    <string name="invalid_unsubscribe">Địa chỉ huỷ đăng ký của danh sách này không hợp lệ.</string>
+    <string name="delete_forever_title">Xoá vĩnh viễn?</string>
+    <string name="delete_forever_message">Cuộc trò chuyện sẽ bị xoá vĩnh viễn khỏi máy chủ. Không thể hoàn tác.</string>
+    <string name="continue_word">Tiếp tục</string>
+    <string name="one_more_permission">Cần thêm một quyền</string>
+    <string name="full_access_message">Để xoá vĩnh viễn, cần quyền truy cập toàn bộ thư của Google. HiTechCloud Mail chỉ xin quyền này khi cần đến. Không có gì bị xoá cho đến khi bạn cho phép.</string>
+    <string name="marked_done">Đã đánh dấu xong</string>
+    <string name="moved_to_trash">Đã chuyển vào thùng rác</string>
+    <string name="reported_as_spam">Đã báo cáo là thư rác</string>
+    <string name="restored">Đã khôi phục</string>
+    <string name="moved_to_inbox">Đã chuyển vào hộp thư đến</string>
+    <string name="deleted_forever">Đã xoá vĩnh viễn</string>
+    <string name="snoozed_until">Đã tạm ẩn đến %1$s</string>
+    <string name="reminder_if_nobody_replies">Sẽ nhắc vào %1$s nếu không ai trả lời</string>
+    <string name="swipe_done">Xong</string>
+    <string name="swipe_mark_done">Đánh dấu xong</string>
+    <string name="swipe_snooze">Tạm ẩn</string>
+    <string name="swipe_snooze_more">Tạm ẩn…</string>
+    <string name="swipe_trash">Thùng rác</string>
+    <string name="swipe_inbox">Hộp thư đến</string>
+    <string name="swipe_read">Đã đọc</string>
+    <string name="swipe_mark_read">Đánh dấu đã đọc</string>
+    <string name="swipe_unread">Chưa đọc</string>
+    <string name="swipe_mark_unread">Đánh dấu chưa đọc</string>
+    <string name="swipe_star">Gắn sao</string>
+    <string name="swipe_unstar">Bỏ sao</string>
+    <plurals name="hidden_messages">
+        <item quantity="other">%1$d thư bị ẩn</item>
+    </plurals>
+    <string name="hidden_from">từ %1$s</string>
+    <string name="names_two">%1$s và %2$s</string>
+    <string name="names_three">%1$s, %2$s và %3$s</string>
+    <plurals name="names_others">
+        <item quantity="other">%1$s, %2$s và %3$d người khác</item>
+    </plurals>
+    <string name="shows_hidden_messages">Hiện các thư bị ẩn</string>
+    <string name="full_link">Liên kết đầy đủ</string>
+    <string name="event_all_day">Cả ngày</string>
+    <string name="copy_hitechcloud_mail_link">Sao chép liên kết HiTechCloud Mail</string>
+    <string name="link_copied">Đã sao chép liên kết</string>
+    <string name="link_not_found">HiTechCloud Mail không tìm thấy thư đó trong các tài khoản của bạn.</string>
+    <string name="link_not_understood">HiTechCloud Mail không mở được liên kết đó.</string>
+    <string name="more_files">+%1$s tệp</string>
+    <plurals name="more_files_label">
+        <item quantity="other">Hiện thêm %d tệp đính kèm</item>
+    </plurals>
+</resources>
