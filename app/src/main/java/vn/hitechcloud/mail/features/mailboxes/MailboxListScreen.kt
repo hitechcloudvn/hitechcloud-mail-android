@@ -159,10 +159,13 @@ fun MailboxListScreen(
         } else {
             Crossfade(isSelecting && selecting != null, animationSpec = tween(250), label = "bar") { selectingNow ->
                 val onSelect = if (selecting != null && threads.isNotEmpty()) ({ selecting.begin(key, null) }) else null
-                if (selectingNow && selecting != null && phone != null) {
-                    PhoneSelectionBar(state, selecting, Modifier.padding(top = 6.dp))
-                } else if (phone != null) {
-                    PhoneListBar(phone, listOfNotNull(title, listSubtitle(state, key)).joinToString(" · "), Modifier.padding(top = 6.dp)) {
+                if (phone != null) {
+                    PhoneListBar(
+                        phone,
+                        title = listOfNotNull(title, listSubtitle(state, key)).joinToString(" · "),
+                        modifier = Modifier.padding(top = 6.dp),
+                        selection = selecting?.takeIf { selectingNow }?.let { { PhoneSelectionBar(state, it) } },
+                    ) {
                         MoreMenu(state, key, label.takeIf { editLabels != null }, onMarkAllRead, onSelect, isFlat = true) { labelEdit = it }
                     }
                 } else if (selectingNow && selecting != null) {

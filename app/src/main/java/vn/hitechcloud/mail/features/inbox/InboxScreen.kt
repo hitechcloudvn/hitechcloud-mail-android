@@ -121,15 +121,14 @@ fun InboxScreen(
         } else {
             Crossfade(isSelecting && selecting != null, animationSpec = tween(250), label = "bar") { selectingNow ->
                 val onSelect = if (selecting != null && key != null && shown.isNotEmpty()) ({ selecting.begin(key, null) }) else null
-                if (selectingNow && selecting != null && phone != null) {
-                    PhoneSelectionBar(state, selecting, Modifier.padding(top = 6.dp))
-                } else if (phone != null) {
+                if (phone != null) {
                     val connection = connectionOverline(state)
                     PhoneListBar(
                         phone,
                         title = connection ?: inboxName(state),
                         modifier = Modifier.padding(top = 6.dp),
                         titleColor = if (connection != null) colors.accentAmber else colors.textSecondary,
+                        selection = selecting?.takeIf { selectingNow }?.let { { PhoneSelectionBar(state, it) } },
                     ) { MoreMenu(state.inboxFilter, onFilter, onMarkAllRead, onSelect, isFlat = true) }
                 } else if (selectingNow && selecting != null) {
                     // Selection: Cancel, how many, Select all.
@@ -151,7 +150,7 @@ fun InboxScreen(
             }
         }
         PullToCheckBox(onCheck = onRefresh, modifier = Modifier.weight(1f), state = pull) {
-            val isLineShown = onGatekeeper != null && !isSelecting && state.waitingPeople(key).isNotEmpty()
+            val isLineShown = onGatekeeper != null && (phone != null || !isSelecting) && state.waitingPeople(key).isNotEmpty()
             KeepsTopForWaitingLine(list, isLineShown)
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomInset)) {
                 if (chips) {

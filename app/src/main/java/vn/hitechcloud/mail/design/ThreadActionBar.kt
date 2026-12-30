@@ -18,8 +18,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 
 /** One of the thread's actions: its glyph, what TalkBack says, and what it does. */
@@ -31,19 +33,15 @@ fun ThreadAnswerBar(actions: List<BarAction>, modifier: Modifier = Modifier) {
     val colors = HiTechCloudMailTheme.colors
     Column(modifier.fillMaxWidth().background(colors.bgList)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(colors.borderSubtle))
-        Row(
-            Modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+        AnswersRow(Modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
             for (action in actions) {
                 Row(
                     Modifier
-                        .weight(1f)
                         .clip(CircleShape)
                         .border(1.dp, colors.borderStrong, CircleShape)
                         .clickable(role = Role.Button, onClick = action.run)
                         .heightIn(min = 44.dp)
-                        .padding(horizontal = 10.dp),
+                        .padding(horizontal = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -56,6 +54,28 @@ fun ThreadAnswerBar(actions: List<BarAction>, modifier: Modifier = Modifier) {
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+            }
+        }
+    }
+}
+
+/** The answers side by side across the width: each as wide as its words, with an equal share of what is left over. */
+@Composable
+private fun AnswersRow(modifier: Modifier, content: @Composable () -> Unit) {
+    Layout(content, modifier.fillMaxWidth()) { answers, constraints ->
+        val gap = 8.dp.roundToPx()
+        val room = constraints.maxWidth - gap * (answers.size - 1)
+        val words = answers.map { it.maxIntrinsicWidth(constraints.maxHeight) }
+        val all = words.sum().coerceAtLeast(1)
+        val placed = answers.mapIndexed { index, answer ->
+            val width = if (all <= room) words[index] + (room - all) / answers.size else words[index] * room / all
+            answer.measure(Constraints(minWidth = width, maxWidth = width))
+        }
+        layout(constraints.maxWidth, placed.maxOfOrNull { it.height } ?: 0) {
+            var x = 0
+            for (answer in placed) {
+                answer.placeRelative(x, 0)
+                x += answer.width + gap
             }
         }
     }

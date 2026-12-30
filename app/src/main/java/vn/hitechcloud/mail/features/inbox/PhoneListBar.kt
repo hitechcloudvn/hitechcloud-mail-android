@@ -32,6 +32,8 @@ class PhoneChrome(val onDrawer: () -> Unit, val onSearch: () -> Unit, val accoun
 
 /**
  * The top of the phone's lists: the search bar, then the list's name with its [more] at the end.
+ * While selecting, [selection] is in the search bar's place and the name stays, so the rows do not
+ * move under the finger that picks them.
  */
 @Composable
 fun PhoneListBar(
@@ -39,10 +41,11 @@ fun PhoneListBar(
     title: String,
     modifier: Modifier = Modifier,
     titleColor: Color = HiTechCloudMailTheme.colors.textSecondary,
+    selection: (@Composable () -> Unit)? = null,
     more: @Composable () -> Unit = {},
 ) {
     Column(modifier) {
-        MailSearchBar(phone.onDrawer, phone.onSearch, account = phone.account)
+        if (selection != null) selection() else MailSearchBar(phone.onDrawer, phone.onSearch, account = phone.account)
         Row(
             Modifier.fillMaxWidth().heightIn(min = FloatingChrome.itemSize).padding(start = 20.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -55,7 +58,7 @@ fun PhoneListBar(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
-            Box { more() }
+            if (selection == null) Box { more() }
         }
     }
 }
