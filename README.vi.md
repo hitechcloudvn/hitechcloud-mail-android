@@ -8,6 +8,8 @@
 
 **Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-mail-android-vi.pptx), [PDF](docs/presentation/hitechcloud-mail-android-vi.pdf)
 
+**Hướng dẫn**: [giới thiệu](docs/vi/GIOI-THIEU.md), [sử dụng](docs/vi/HUONG-DAN-SU-DUNG.md), [kỹ thuật](docs/vi/KY-THUAT.md) · **Catalog**: [PDF](docs/presentation/hitechcloud-mail-android-catalog-vi.pdf) · **Slide đầy đủ**: [PowerPoint](docs/presentation/hitechcloud-mail-android-day-du-vi.pptx), [PDF](docs/presentation/hitechcloud-mail-android-day-du-vi.pdf) · **Sổ tay**: [PDF](docs/presentation/hitechcloud-mail-android-so-tay-ky-thuat-vi.pdf) · [Tất cả tài liệu](docs/vi/README.md)
+
 <p align="center"><img src="docs/presentation/images/features-vi.png" alt="Bạn làm được gì: Hộp thư chia nhóm; Tạm ẩn và nhắc lại; Hoàn tác, gửi sau; Ký và mã hoá; Người gác cổng; Máy tính bảng, máy gập"></p>
 
 <p align="center">
@@ -26,7 +28,7 @@
 
 ## Tính năng
 
-- **Mọi tài khoản một nơi.** Gmail, Microsoft, JMAP và mọi địa chỉ có IMAP, SMTP. Nhiều tài khoản cùng lúc, xem chung trong Tất cả hộp thư.
+- **Mọi tài khoản một nơi.** Gmail, Microsoft, JMAP và mọi địa chỉ có IMAP, SMTP. Nhiều tài khoản cùng lúc, xem chung trong Tất cả hộp thư đến.
 - **Mọi thứ trong tầm tay.** Thanh tìm kiếm ở đầu mỗi danh sách; hộp thư, tài khoản, nhãn và Cài đặt trong menu trượt từ bên trái; nút Soạn thư nổi ở góc dưới bên phải.
 - **Hộp thư đến chia nhóm.** Cá nhân, Thông báo và Bản tin, hoặc Quan trọng và Khác, có số thư chưa đọc; hoặc để nguyên một danh sách.
 - **Người gửi đã xác minh.** Logo thương hiệu (BIMI) kèm dấu xác minh khi chứng chỉ khẳng định logo là của họ. Kiểm tra chữ ký S/MIME, OpenPGP; ký và mã hoá bằng chứng chỉ của bạn.

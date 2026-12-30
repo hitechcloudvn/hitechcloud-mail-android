@@ -6,7 +6,7 @@
 
 A native mail app for Android 10 and later that keeps your mail on the phone.
 
-Download: [PowerPoint](hitechcloud-mail-android-en.pptx) · [PDF](hitechcloud-mail-android-en.pdf)
+Download: [PowerPoint](hitechcloud-mail-android-en.pptx) · [PDF](hitechcloud-mail-android-en.pdf) · In Vietnamese: [full deck](hitechcloud-mail-android-day-du-vi.pptx), [catalog](hitechcloud-mail-android-catalog-vi.pdf), [handbook](hitechcloud-mail-android-so-tay-ky-thuat-vi.pdf), [guides](../vi/README.md)
 
 ## Mail without a middleman
 
