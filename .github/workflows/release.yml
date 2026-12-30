@@ -117,10 +117,9 @@ jobs:
           | hitechcloud-mail-android-$VERSION-unsigned.apk | The release build, unsigned: Android won't install it until it is signed. |
           | hitechcloud-mail-android-$VERSION-debug-signed.apk | The same build signed with a throwaway Android debug key, for testing only. Not for distribution; a later properly signed build will not update it in place (uninstall first). |
 
-          Gmail and Outlook sign-in are off in this build: no Google or Microsoft client is
-          built in; they are to come through HiTechCloud's own sign-in (IAM), not available yet.
-          Push (Firebase) and usage counts are off too. IMAP/SMTP and JMAP accounts need none
-          of them.
+          Gmail and Outlook sign-in go through HiTechCloud ID and work once HiTechCloud turns
+          them on on its server; until then, add those accounts with IMAP/SMTP and an app
+          password. Push (Firebase) and usage counts are off in this build.
           EOF
           gh release create "$TAG" out/*.apk out/SHA256SUMS.txt --title "HiTechCloud Mail for Android $VERSION" \
             --notes-file notes.md --prerelease --verify-tag

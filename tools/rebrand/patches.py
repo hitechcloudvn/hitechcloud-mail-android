@@ -161,10 +161,10 @@ def desktop(root: Path):
 # --------------------------------------------------------------------------------------
 # hitechcloud-mail-android (from nimbra-mail/android)
 
-ANDROID_CORE_VERSION = "0.1.140-hitechcloud.1"
+ANDROID_CORE_VERSION = "0.1.142-hitechcloud.1"
 # HiTechCloudMailCoreAndroid.zip of that release (hitechcloud-mail-desktop-core): set by
 # hand after the core release, as upstream does. Empty: CI builds the engine from core's main.
-ANDROID_CORE_SHA256 = "72fb5a2d4f3e6a5fbaf9144a4a861744aeb9a66012faf5de7555454b4f1b8330"
+ANDROID_CORE_SHA256 = "7af4967cf0300781ed2b6ef94a8335b56757e79b588827dcb15d2047ecc54a42"
 
 README_BANNER = """<!-- hitechcloud:keep -->
 > **HiTechCloud Mail for Android** is a modified version of

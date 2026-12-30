@@ -4,7 +4,10 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.1.4-hitechcloud.1] - 2026-12-30
+
 ### New
+- **Signing in to Gmail or Outlook through HiTechCloud ID says what went wrong.** When that sign-in is turned off on the server, a permission was not ticked or the provider was out of reach, the app says so instead of "cancelled".
 - **Tiếng Việt.** HiTechCloud Mail speaks Vietnamese, everywhere in the app: it follows your phone's language, or pick it in Settings › Apps › HiTechCloud Mail › Language (Android 13 and later).
 - **Verified brands.** A sender whose logo a Verified Mark Certificate proves to be theirs has a blue check beside their name, on mail that passed its sender's check. A message's details say whose logo it is and who checked it (core 0.1.140-hitechcloud.1).
 - **Templates.** Keep the messages you write often and use them again: Templates in the composer's bar takes the keyboard's place, and a tap adds one where you are writing, with its subject when yours is empty. Save as template… keeps what you wrote, pictures too. Mailboxes › Templates starts a new message from one, and is where you search, rename or delete them, with Undo. Every account uses the same ones, and a settings backup carries them. Thanks, [corentinclichy](https://github.com/corentinclichy).
