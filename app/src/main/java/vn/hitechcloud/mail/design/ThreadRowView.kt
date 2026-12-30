@@ -1,12 +1,15 @@
 package vn.hitechcloud.mail.design
 
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -102,14 +105,18 @@ data class RowPill(val name: String, val dot: Color, val icon: HiTechCloudMailIc
  * shown there: that one sits on a rounded surface/selected, [inset] in from the list's sides
  * (Figma: iOS/Thread Row · Selected), selected as its state too. Null on the phone.
  *
- * While threads are being selected, [check] says whether this one is: its [SelectionCheck]
- * shows before the avatar, and a picked row sits on the same surface, selected as its state;
- * null otherwise. Shift held as it is clicked (a tablet's mouse or keyboard) runs
+ * While threads are being selected, [check] says whether this one is: a picked row has the
+ * check in its avatar's place and sits on the same surface, selected as its state; null
+ * otherwise. Shift held as it is clicked (a tablet's mouse or keyboard) runs
  * [onShiftClick] instead of [onClick], when given.
  *
  * [stripe], in a list of several accounts with Account colors on, is the row's account's
  * colour: a bar down the row's left edge, its whole height, so one account's rows read as
  * one bar (iOS: ThreadRow's accountStripe).
+ *
+ * An unread row is in heavier type, its time in the accent. A tap on the avatar runs
+ * [onAvatarClick] (it picks the thread), and [onStar] puts the star at the row's end; both are
+ * among [actions] for TalkBack, as Select and Star.
  *
  * [title] takes the names' place (Scheduled's "To: Ana"), the faces staying theirs. Without
  * [onClick] it is only shown (the mail a filter catches), on whatever is under it.
@@ -133,6 +140,8 @@ fun ThreadRowView(
     onShiftClick: (() -> Unit)? = null,
     stripe: Color? = null,
     title: String? = null,
+    onAvatarClick: (() -> Unit)? = null,
+    onStar: (() -> Unit)? = null,
 ) {
     val colors = HiTechCloudMailTheme.colors
     val unreadText = stringResource(R.string.unread)
@@ -150,6 +159,7 @@ fun ThreadRowView(
     val more = if (title == null) people?.more ?: 0 else 0
     val senderSaid = if (more > 0) pluralStringResource(R.plurals.row_more_people, more, sender, more) else sender
     val highlight = RoundedCornerShape(16.dp)
+    val starRoom = if (onStar == null) 0.dp else StarTarget - 16.dp
     // Picked while selecting, else the thread shown beside the list.
     val selectedNow = check ?: isSelected
     // Whether Shift was held as the row was last pressed (a click says nothing of it).
@@ -186,24 +196,23 @@ fun ThreadRowView(
                 if (actions.isNotEmpty()) customActions = actions
             },
     ) {
-        if (row.unread) {
-            Box(Modifier.offset(x = 7.dp, y = 29.dp).size(7.dp).background(colors.accent, CircleShape))
-        }
-        Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            AnimatedVisibility(
-                visible = check != null,
-                enter = expandHorizontally(tween(200), expandFrom = Alignment.Start) + fadeIn(tween(200)),
-                exit = shrinkHorizontally(tween(200), shrinkTowards = Alignment.Start) + fadeOut(tween(150)),
-            ) {
-                // Centred on the avatar beside it.
-                SelectionCheck(check == true, Modifier.padding(top = (AvatarSize - SelectionCheckSize) / 2))
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            AnimatedContent(
+                targetState = check == true,
+                // TalkBack picks the row with its Select action, or the row itself while selecting.
+                modifier = Modifier.clearAndSetSemantics {}.then(
+                    if (onAvatarClick == null) Modifier else Modifier.clip(CircleShape).clickable(onClick = onAvatarClick),
+                ),
+                transitionSpec = { (fadeIn(tween(200)) + scaleIn(tween(200), initialScale = 0.8f)) togetherWith fadeOut(tween(150)) },
+                label = "check",
+            ) { picked ->
+                if (picked) SelectionCheck() else RowFaces(row, if (title == null) sender else "", people, ownCopies)
             }
-            RowFaces(row, if (title == null) sender else "", people, ownCopies)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     // The sender, the count and the pill take what the time leaves.
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(sender, style = HiTechCloudMailTextStyle.Sender.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).then(if (more > 0) Modifier.clearAndSetSemantics { this.text = AnnotatedString(senderSaid) } else Modifier))
+                        Text(sender, style = HiTechCloudMailTextStyle.Sender.style.weighted(row.unread), color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).then(if (more > 0) Modifier.clearAndSetSemantics { this.text = AnnotatedString(senderSaid) } else Modifier))
                         if (more > 0) {
                             Text("+$more", style = HiTechCloudMailTextStyle.Caption.style, color = colors.textTertiary, modifier = Modifier.clearAndSetSemantics {})
                         }
@@ -228,16 +237,16 @@ fun ThreadRowView(
                     }
                     Text(
                         time ?: MailDate.short(row.timestampMs, stringResource(R.string.yesterday)),
-                        style = HiTechCloudMailTextStyle.Footnote.style,
-                        color = colors.textTertiary,
+                        style = HiTechCloudMailTextStyle.Footnote.style.weighted(row.unread),
+                        color = if (row.unread) colors.accent else colors.textTertiary,
                     )
                 }
                 if (LocalSubjectOwnLine.current) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
                             row.subject.ifEmpty { stringResource(R.string.no_subject) },
-                            style = HiTechCloudMailTextStyle.SubheadMedium.style,
-                            color = colors.textPrimary,
+                            style = HiTechCloudMailTextStyle.SubheadMedium.style.weighted(row.unread),
+                            color = if (row.unread) colors.textPrimary else colors.textSecondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false),
@@ -246,13 +255,13 @@ fun ThreadRowView(
                             Icon(HiTechCloudMailIcon.Clip, size = 14.dp, tint = colors.textTertiary)
                         }
                     }
-                    Text(snippet, style = HiTechCloudMailTextStyle.Subhead.style, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(snippet, style = HiTechCloudMailTextStyle.Subhead.style, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = starRoom))
                 } else {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.padding(end = starRoom), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
                             row.subject.ifEmpty { stringResource(R.string.no_subject) },
-                            style = HiTechCloudMailTextStyle.SubheadMedium.style,
-                            color = colors.textPrimary,
+                            style = HiTechCloudMailTextStyle.SubheadMedium.style.weighted(row.unread),
+                            color = if (row.unread) colors.textPrimary else colors.textSecondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             // At most 200 dp, so the start of the message shows after it.
@@ -266,8 +275,24 @@ fun ThreadRowView(
                 }
             }
         }
+        if (onStar != null) {
+            Box(
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .clearAndSetSemantics {}
+                    .clip(CircleShape)
+                    .clickable(onClick = onStar)
+                    .size(StarTarget),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(HiTechCloudMailIcon.Star, size = 20.dp, tint = if (row.starred) colors.accentAmber else colors.textFaint)
+            }
+        }
     }
 }
+
+/** A row's words: heavier while the thread is unread. */
+private fun TextStyle.weighted(unread: Boolean): TextStyle = copy(fontWeight = if (unread) FontWeight.SemiBold else FontWeight.Normal)
 
 /**
  * The row's avatar: the first person it names in front of the second, in one avatar's room,
@@ -306,8 +331,11 @@ private fun RowFaces(row: ThreadRow, sender: String, people: RowPeople?, ownCopi
 private val StackedFaceSize = 30.dp
 private val StackedFaceRing = 1.5.dp
 
-/** The avatar's size beside the check. */
-private val AvatarSize = 40.dp
+/** The avatar's size, and the check's in its place. */
+internal val AvatarSize = 40.dp
+
+/** The star's target at the row's end. */
+private val StarTarget = 48.dp
 
 /** The account colour's bar at the row's left edge: narrower than the Mac's 4, beside the phone's edge. */
 private val AccountStripeWidth = 3.dp

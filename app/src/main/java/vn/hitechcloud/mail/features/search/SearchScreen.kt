@@ -1,5 +1,6 @@
 package vn.hitechcloud.mail.features.search
 
+import vn.hitechcloud.mail.design.SearchBarMargin
 import vn.hitechcloud.mail.model.labelColor
 import vn.hitechcloud.mail.design.engineColor
 import androidx.compose.foundation.background
@@ -129,18 +130,14 @@ fun SearchScreen(model: AppModel, state: AppState, everyAccount: Boolean, onOpen
     }
 
     Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding().imePadding()) {
-        ChromeRow(
-            modifier = Modifier.padding(top = 6.dp),
-            leading = { GlassIconButton(HiTechCloudMailIcon.Back, stringResource(R.string.back), onBack) },
-            title = { NavTitle(stringResource(R.string.search)) },
-        )
         SearchField(
             value = query,
             onValueChange = { query = it },
             placeholder = stringResource(R.string.search_mail),
             clearLabel = stringResource(R.string.search_clear),
             focusRequester = focus,
-            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 4.dp),
+            onBack = onBack,
+            modifier = Modifier.padding(start = SearchBarMargin, end = SearchBarMargin, top = 6.dp, bottom = 4.dp),
         )
         if (state.spaceAccounts.size > 1) {
             SearchScopes(

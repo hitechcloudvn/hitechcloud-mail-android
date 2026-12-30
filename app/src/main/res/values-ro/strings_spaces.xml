@@ -41,13 +41,6 @@
         <item quantity="few">%1$s, necitite: %2$d, fără sunet</item>
         <item quantity="other">%1$s, necitite: %2$d, fără sunet</item>
     </plurals>
-    <string name="spaces_button">Spații, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Spații, %1$s, necitite în celelalte: %2$d</item>
-        <item quantity="few">Spații, %1$s, necitite în celelalte: %2$d</item>
-        <item quantity="other">Spații, %1$s, necitite în celelalte: %2$d</item>
-    </plurals>
-    <string name="show_tabs">Afișează filele</string>
     <string name="spaces_reorder">Reordonează</string>
     <string name="spaces_color_none">Fără culoare</string>
     <string name="spaces_color_red">Roșu</string>

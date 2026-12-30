@@ -37,11 +37,6 @@
     <plurals name="spaces_item_unread_muted">
         <item quantity="other">%1$s, %2$d thư chưa đọc, đã tắt thông báo</item>
     </plurals>
-    <string name="spaces_button">Không gian, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="other">Không gian, %1$s, %2$d thư chưa đọc ở các Không gian khác</item>
-    </plurals>
-    <string name="show_tabs">Hiện các thẻ</string>
     <string name="spaces_reorder">Sắp xếp lại</string>
     <string name="spaces_color_none">Không có màu</string>
     <string name="spaces_color_red">Đỏ</string>

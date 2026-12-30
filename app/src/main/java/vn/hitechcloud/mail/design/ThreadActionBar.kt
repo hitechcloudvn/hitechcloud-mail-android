@@ -1,54 +1,65 @@
 package vn.hitechcloud.mail.design
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 /** One of the thread's actions: its glyph, what TalkBack says, and what it does. */
 data class BarAction(val icon: HiTechCloudMailIcon, val label: String, val run: () -> Unit)
 
-/**
- * Done, Snooze, Delete, Reply and Forward in one glass capsule at the tab bar's place (the tab
- * bar slides away under it), as icons (iOS: ThreadActionBar). Delete says what it does: Move to
- * trash, or Delete forever for a thread already in Trash.
- */
+/** The thread's answers at the screen's foot: Reply, Reply all where it reaches others, and Forward, in words. */
 @Composable
-fun ThreadActionBar(actions: List<BarAction>, modifier: Modifier = Modifier) {
-    Row(
-        modifier
-            .glass(CircleShape)
-            .padding(horizontal = 5.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        for (action in actions) {
-            Box(
-                Modifier
-                    .size(width = ThreadActionBarMeasures.actionWidth, height = ThreadActionBarMeasures.actionHeight)
-                    .clip(CircleShape)
-                    .clickable(role = Role.Button, onClick = action.run)
-                    .semantics { contentDescription = action.label },
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(action.icon, size = 22.dp)
+fun ThreadAnswerBar(actions: List<BarAction>, modifier: Modifier = Modifier) {
+    val colors = HiTechCloudMailTheme.colors
+    Column(modifier.fillMaxWidth().background(colors.bgList)) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(colors.borderSubtle))
+        Row(
+            Modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            for (action in actions) {
+                Row(
+                    Modifier
+                        .weight(1f)
+                        .clip(CircleShape)
+                        .border(1.dp, colors.borderStrong, CircleShape)
+                        .clickable(role = Role.Button, onClick = action.run)
+                        .heightIn(min = 44.dp)
+                        .padding(horizontal = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(action.icon, size = 18.dp)
+                    Text(
+                        action.label,
+                        style = HiTechCloudMailTextStyle.SubheadMedium.style,
+                        color = colors.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }
 }
 
-/** The action bar's sizes: 330 by 56, as the system's bottom bar had them on iOS. */
-object ThreadActionBarMeasures {
-    val actionWidth = 64.dp
-    val actionHeight = 48.dp
-    val height = actionHeight + 8.dp
-}
+/** The answers' height over the system's navigation bar. */
+val ThreadAnswerBarHeight = 61.dp

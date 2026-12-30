@@ -41,13 +41,6 @@
         <item quantity="many">%1$s, %2$d não lidas, silenciado</item>
         <item quantity="other">%1$s, %2$d não lidas, silenciado</item>
     </plurals>
-    <string name="spaces_button">Espaços, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Espaços, %1$s, %2$d não lida noutros</item>
-        <item quantity="many">Espaços, %1$s, %2$d não lidas noutros</item>
-        <item quantity="other">Espaços, %1$s, %2$d não lidas noutros</item>
-    </plurals>
-    <string name="show_tabs">Mostrar separadores</string>
     <string name="spaces_reorder">Reordenar</string>
     <string name="spaces_color_none">Sem cor</string>
     <string name="spaces_color_red">Vermelho</string>

@@ -39,12 +39,6 @@
         <item quantity="one">%1$s, %2$d ungelesen, stummgeschaltet</item>
         <item quantity="other">%1$s, %2$d ungelesen, stummgeschaltet</item>
     </plurals>
-    <string name="spaces_button">Bereiche, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Bereiche, %1$s, %2$d ungelesen in anderen</item>
-        <item quantity="other">Bereiche, %1$s, %2$d ungelesen in anderen</item>
-    </plurals>
-    <string name="show_tabs">Tabs einblenden</string>
     <string name="spaces_reorder">Neu anordnen</string>
     <string name="spaces_color_none">Keine Farbe</string>
     <string name="spaces_color_red">Rot</string>

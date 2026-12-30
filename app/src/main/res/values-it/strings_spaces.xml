@@ -41,13 +41,6 @@
         <item quantity="many">%1$s, %2$d da leggere, silenziato</item>
         <item quantity="other">%1$s, %2$d da leggere, silenziato</item>
     </plurals>
-    <string name="spaces_button">Spazi, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Spazi, %1$s, %2$d da leggere negli altri</item>
-        <item quantity="many">Spazi, %1$s, %2$d da leggere negli altri</item>
-        <item quantity="other">Spazi, %1$s, %2$d da leggere negli altri</item>
-    </plurals>
-    <string name="show_tabs">Mostra schede</string>
     <string name="spaces_reorder">Riordina</string>
     <string name="spaces_color_none">Nessun colore</string>
     <string name="spaces_color_red">Rosso</string>

@@ -43,14 +43,6 @@
         <item quantity="many">%1$s, nieprzeczytane: %2$d, wyciszona</item>
         <item quantity="other">%1$s, nieprzeczytane: %2$d, wyciszona</item>
     </plurals>
-    <string name="spaces_button">Przestrzenie, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Przestrzenie, %1$s, nieprzeczytane w innych: %2$d</item>
-        <item quantity="few">Przestrzenie, %1$s, nieprzeczytane w innych: %2$d</item>
-        <item quantity="many">Przestrzenie, %1$s, nieprzeczytane w innych: %2$d</item>
-        <item quantity="other">Przestrzenie, %1$s, nieprzeczytane w innych: %2$d</item>
-    </plurals>
-    <string name="show_tabs">Pokaż karty</string>
     <string name="spaces_reorder">Zmień kolejność</string>
     <string name="spaces_color_none">Bez koloru</string>
     <string name="spaces_color_red">Czerwony</string>

@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The folding Spaces bar's places, targets and gestures (iOS: SpacesBarGeometryTests). */
+/** The Spaces row's places and targets. */
 class SpacesBarGeometryTest {
     // A 368 dp phone: 328 across, 258 for the wide side, 210 for the row's window.
     private val bar = SpacesBarGeometry(328f)
@@ -27,28 +27,13 @@ class SpacesBarGeometryTest {
         }
     }
 
-    @Test fun namesLeaveBeforeOthersArrive() {
-        assertEquals(1f, bar.leaving(0f))
+    @Test fun namesArriveWithTheRow() {
         assertEquals(0f, bar.arriving(0f))
-        assertEquals(0f, bar.leaving(1f))
         assertEquals(1f, bar.arriving(1f))
-        for (step in 0..20) assertTrue(bar.leaving(step / 20f) == 0f || bar.arriving(step / 20f) < 0.1f)
     }
 
-    @Test fun theOpenTabBecomesTheCircle() {
-        // Closed, the middle one of three equal tabs.
-        near(4f + bar.tabWidth(3), bar.tab(1, isOpen = true, count = 3, progress = 0f).start)
-        assertEquals(BarPlace(0f, 62f, 1f), bar.tab(1, isOpen = true, count = 3, progress = 1f))
-        assertEquals(0f, bar.tab(0, isOpen = false, count = 3, progress = 1f).alpha)
-    }
-
-    @Test fun theShownSpaceIsTheWholeButtonWhileClosed() {
+    @Test fun theWashIsBehindTheShownSpace() {
         val row = row(5, highlighted = 2)
-        assertEquals(BarPlace(0f, 62f, 1f), bar.item(2, row, 1f, scroll = 30f, progress = 0f))
-        assertEquals(0f, bar.item(1, row, 0f, scroll = 30f, progress = 0f).alpha)
-        // Open, each is at its place in the row, scrolled.
-        assertEquals(BarPlace(row.start(2) - 30f, 100f, 1f), bar.item(2, row, 1f, scroll = 30f, progress = 1f))
-        assertEquals(BarPlace(row.start(1) - 30f, 44f, 1f), bar.item(1, row, 0f, scroll = 30f, progress = 1f))
         assertEquals(BarPlace(4f, 54f), bar.highlight(row, { if (it == 2) 1f else 0f }, 30f, 0f))
         assertEquals(BarPlace(row.start(2) - 30f, 100f), bar.highlight(row, { if (it == 2) 1f else 0f }, 30f, 1f))
     }
@@ -107,51 +92,5 @@ class SpacesBarGeometryTest {
         assertTrue(logicalX(31f, 328f, isRtl = true) >= bar.spaces(0f).start)
         assertEquals(BarTarget.Add, bar.target(logicalX(20f, 328f, isRtl = true), 31f, row(5), 0f))
         assertEquals(BarTarget.Space(0), bar.target(logicalX(250f, 328f, isRtl = true), 31f, row(5), 0f))
-    }
-
-    @Test fun theRowScrollsByItselfNearItsEnds() {
-        assertTrue(bar.edgeSpeed(80f, scroll = 20f, maxScroll = 90f) < 0f)
-        assertEquals(0f, bar.edgeSpeed(80f, scroll = 0f, maxScroll = 90f))
-        assertTrue(bar.edgeSpeed(270f, scroll = 20f, maxScroll = 90f) > 0f)
-        assertEquals(0f, bar.edgeSpeed(270f, scroll = 90f, maxScroll = 90f))
-        assertEquals(0f, bar.edgeSpeed(170f, scroll = 20f, maxScroll = 90f))
-        // A slide starts at that end, on the button.
-        assertTrue(bar.isAtEnd(297f))
-        assertTrue(!bar.isAtEnd(170f))
-        // On "+" it stays put.
-        assertEquals(0f, bar.edgeSpeed(300f, scroll = 20f, maxScroll = 90f))
-    }
-
-    @Test fun tabsShareTheWidthEvenlyAndShowEveryNameOrNone() {
-        // A 360 dp phone, less the margins.
-        val narrow = SpacesBarGeometry(320f)
-        val each = (250f - 8f) / 3
-        near(each, narrow.tabWidth(3))
-        for (i in 0..2) near(4f + each * i, narrow.tab(i, isOpen = i == 0, count = 3, progress = 0f).start)
-        assertTrue(narrow.showsNames(listOf(30f, 72f, 50f)))
-        assertTrue(!narrow.showsNames(listOf(30f, 73f, 50f)))
-    }
-
-    @Test fun aTouchIsATapUntilItMoves() {
-        val touch = BarTouch(wasOpen = false, canScroll = true, 290f, 30f)
-        assertEquals(BarGesture.Tap, touch.moved(283f, 25f))
-        assertEquals(BarGesture.Slide, touch.moved(281f, 25f))
-        assertEquals(BarGesture.Slide, touch.held())
-        assertEquals(BarGesture.Slide, touch.moved(290f, 30f))
-    }
-
-    @Test fun theOpenRowScrollsOrSlides() {
-        assertEquals(BarGesture.Scroll, BarTouch(wasOpen = true, canScroll = true, 150f, 30f).moved(140f, 30f))
-        assertEquals(BarGesture.Slide, BarTouch(wasOpen = true, canScroll = false, 150f, 30f).moved(140f, 30f))
-        assertEquals(BarGesture.None, BarTouch(wasOpen = true, canScroll = true, 150f, 30f).moved(150f, 10f))
-        assertEquals(BarGesture.Slide, BarTouch(wasOpen = false, canScroll = true, 290f, 30f).moved(290f, 10f))
-    }
-
-    @Test fun holdingOpensTheMenuAndMovingOnSlides() {
-        val touch = BarTouch(wasOpen = true, canScroll = true, 150f, 30f)
-        assertEquals(BarGesture.Menu, touch.held())
-        assertEquals(BarGesture.Menu, touch.moved(162f, 30f))
-        assertEquals(BarGesture.Menu, touch.moved(150f, -40f))
-        assertEquals(BarGesture.Slide, touch.moved(166f, 30f))
     }
 }

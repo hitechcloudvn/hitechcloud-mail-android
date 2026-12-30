@@ -43,14 +43,6 @@
         <item quantity="many">%1$s, непрочитаних: %2$d, без звуку</item>
         <item quantity="other">%1$s, непрочитаних: %2$d, без звуку</item>
     </plurals>
-    <string name="spaces_button">Простори, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Простори, %1$s, непрочитаних в інших: %2$d</item>
-        <item quantity="few">Простори, %1$s, непрочитаних в інших: %2$d</item>
-        <item quantity="many">Простори, %1$s, непрочитаних в інших: %2$d</item>
-        <item quantity="other">Простори, %1$s, непрочитаних в інших: %2$d</item>
-    </plurals>
-    <string name="show_tabs">Показати вкладки</string>
     <string name="spaces_reorder">Змінити порядок</string>
     <string name="spaces_color_none">Без кольору</string>
     <string name="spaces_color_red">Червоний</string>

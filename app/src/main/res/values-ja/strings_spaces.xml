@@ -37,11 +37,6 @@
     <plurals name="spaces_item_unread_muted">
         <item quantity="other">%1$s、未読%2$d件、ミュート中</item>
     </plurals>
-    <string name="spaces_button">スペース、%1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="other">スペース、%1$s、ほかに未読%2$d件</item>
-    </plurals>
-    <string name="show_tabs">タブを表示</string>
     <string name="spaces_reorder">並べ替え</string>
     <string name="spaces_color_none">カラーなし</string>
     <string name="spaces_color_red">レッド</string>

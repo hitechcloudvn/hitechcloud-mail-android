@@ -39,12 +39,6 @@
         <item quantity="one">%1$s, %2$d e palexuar, e heshtur</item>
         <item quantity="other">%1$s, %2$d të palexuara, e heshtur</item>
     </plurals>
-    <string name="spaces_button">Hapësirat, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Hapësirat, %1$s, %2$d e palexuar në të tjerat</item>
-        <item quantity="other">Hapësirat, %1$s, %2$d të palexuara në të tjerat</item>
-    </plurals>
-    <string name="show_tabs">Shfaq skedat</string>
     <string name="spaces_reorder">Rirendit</string>
     <string name="spaces_color_none">Pa ngjyrë</string>
     <string name="spaces_color_red">E kuqe</string>

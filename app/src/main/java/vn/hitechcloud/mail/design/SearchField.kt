@@ -1,5 +1,7 @@
 package vn.hitechcloud.mail.design
 
+import vn.hitechcloud.mail.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -39,7 +41,8 @@ import androidx.compose.ui.unit.dp
  * The search field under a screen's top bar (iOS: the navigation bar's search drawer): the
  * search glyph, what is typed in Body over [placeholder], and a clear button while there is
  * text. Search on the keyboard closes it. With [closes], that button is also there while the
- * field has the focus, which it takes away too (Templates).
+ * field has the focus, which it takes away too (Templates). With [onBack] it is Search's own
+ * bar, in the place of the lists' ([MailSearchBar]), and starts with Back.
  */
 @Composable
 fun SearchField(
@@ -50,6 +53,7 @@ fun SearchField(
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester = FocusRequester(),
     closes: Boolean = false,
+    onBack: (() -> Unit)? = null,
 ) {
     val colors = HiTechCloudMailTheme.colors
     val focus = LocalFocusManager.current
@@ -60,13 +64,17 @@ fun SearchField(
     Row(
         modifier
             .fillMaxWidth()
-            .height(FloatingChrome.itemSize)
+            .height(if (onBack != null) SearchBarHeight else FloatingChrome.itemSize)
             .background(colors.surfaceHover, CircleShape)
-            .padding(start = 14.dp, end = 4.dp),
+            .padding(start = if (onBack != null) 4.dp else 14.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(HiTechCloudMailIcon.Search, size = 18.dp, tint = colors.textTertiary)
+        if (onBack != null) {
+            BarIconButton(HiTechCloudMailIcon.Back, stringResource(R.string.back), onBack)
+        } else {
+            Icon(HiTechCloudMailIcon.Search, size = 18.dp, tint = colors.textTertiary)
+        }
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (value.isEmpty()) {
                 Text(placeholder, style = HiTechCloudMailTextStyle.Body.style, color = colors.textTertiary, maxLines = 1)

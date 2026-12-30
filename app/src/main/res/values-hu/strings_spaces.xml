@@ -39,12 +39,6 @@
         <item quantity="one">%1$s, %2$d olvasatlan, némítva</item>
         <item quantity="other">%1$s, %2$d olvasatlan, némítva</item>
     </plurals>
-    <string name="spaces_button">Terek, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Terek, %1$s, %2$d olvasatlan a többiben</item>
-        <item quantity="other">Terek, %1$s, %2$d olvasatlan a többiben</item>
-    </plurals>
-    <string name="show_tabs">Lapok megjelenítése</string>
     <string name="spaces_reorder">Átrendezés</string>
     <string name="spaces_color_none">Nincs szín</string>
     <string name="spaces_color_red">Piros</string>

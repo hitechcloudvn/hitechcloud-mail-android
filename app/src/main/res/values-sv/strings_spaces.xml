@@ -39,12 +39,6 @@
         <item quantity="one">%1$s, %2$d oläst, tystat</item>
         <item quantity="other">%1$s, %2$d olästa, tystat</item>
     </plurals>
-    <string name="spaces_button">Områden, %1$s</string>
-    <plurals name="spaces_button_unread">
-        <item quantity="one">Områden, %1$s, %2$d oläst i andra</item>
-        <item quantity="other">Områden, %1$s, %2$d olästa i andra</item>
-    </plurals>
-    <string name="show_tabs">Visa flikar</string>
     <string name="spaces_reorder">Ändra ordning</string>
     <string name="spaces_color_none">Ingen färg</string>
     <string name="spaces_color_red">Röd</string>

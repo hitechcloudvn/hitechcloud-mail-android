@@ -20,37 +20,50 @@ shot() { # <name> <seconds> <extras…>
   adb shell am force-stop $app
   adb shell am start -W -n $app/.MainActivity --ez signedIn true "$@" >/dev/null
   sleep "$wait"
-  if [ -n "${tap:-}" ]; then
-    # The first row that names this sender or subject.
-    adb shell uiautomator dump /sdcard/ui.xml >/dev/null
+  # Then each of $taps, by the words on it; a thread's name after "pick:" taps its avatar.
+  local step at words
+  while IFS= read -r step; do
+    [ -n "$step" ] || continue
+    words=${step#pick:}
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null </dev/null
     adb pull -q /sdcard/ui.xml "$out/.ui.xml"
-    at=$(python3 - "$out/.ui.xml" "$tap" <<'PY'
+    at=$(python3 - "$out/.ui.xml" "$words" <<'PY'
 import re, sys
 import xml.etree.ElementTree as tree
-for node in tree.parse(sys.argv[1]).iter("node"):
-    if sys.argv[2] in node.get("text", "") + node.get("content-desc", ""):
-        a, b, c, d = map(int, re.findall(r"\d+", node.get("bounds")))
-        print((a + c) // 2, (b + d) // 2)
-        break
+nodes = list(tree.parse(sys.argv[1]).iter("node"))
+exact = [n for n in nodes if sys.argv[2] in (n.get("text"), n.get("content-desc"))]
+for node in exact or [n for n in nodes if sys.argv[2] in n.get("text", "") + n.get("content-desc", "")]:
+    a, b, c, d = map(int, re.findall(r"\d+", node.get("bounds")))
+    print((a + c) // 2, (b + d) // 2)
+    break
 PY
 )
-    [ -n "$at" ] || { echo "nothing named $tap on screen" >&2; exit 1; }
-    adb shell input tap $at
+    [ -n "$at" ] || { echo "nothing named $words on screen" >&2; exit 1; }
+    [ "$words" = "$step" ] || at="95 ${at#* }"
+    adb shell input tap $at </dev/null
     sleep 4
-  fi
+  done <<<"${taps:-}"
   adb exec-out screencap -p > "$out/$name.png"
 }
 
 for language in vi-VN en-US; do
   adb shell cmd locale set-app-locales $app --locales $language
   l=${language%-*}
+  # What is tapped, as the app says it.
+  words=app/src/main/res/values; [ $l = vi ] && words=$words-vi
+  named() { sed -n "s/.*name=\"$1\">\(.*\)<.*/\1/p" $words/strings*.xml | head -1; }
+  menu=$(named mailboxes) search=$(named search_mail) starred=$(named mailbox_starred)
   for night in no yes; do
     adb shell cmd uimode night $night
     look=light; [ $night = yes ] && look=dark
     shot "$l-inbox-$look" 9
-    tap="Q4 launch plan" shot "$l-thread-$look" 7
+    taps="Q4 launch plan" shot "$l-thread-$look" 7
+    taps="$menu" shot "$l-drawer-$look" 7
   done
   adb shell cmd uimode night no
+  taps="pick:Q4 launch plan" shot "$l-selecting" 7
+  taps="$search" shot "$l-search" 7
+  taps="$menu"$'\n'"$starred" shot "$l-mailbox" 7
   shot "$l-compose" 8 --es compose attachments
   shot "$l-settings" 7 --es present settings
   shot "$l-appearance" 7 --es present settings --es settings appearance

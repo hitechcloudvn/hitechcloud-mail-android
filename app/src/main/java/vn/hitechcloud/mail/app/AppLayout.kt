@@ -3,7 +3,7 @@ package vn.hitechcloud.mail.app
 /**
  * Which of the signed-in layouts a window gets, by its width in dp (iOS: AppLayout).
  *
- * - [Compact] (under 600): the phone's tabs ([MainTabs]), unchanged; also a foldable's
+ * - [Compact] (under 600): the phone's lists and drawer ([PhoneRoot]); also a foldable's
  *   cover screen and a narrow window in split screen.
  * - [Duo] (600 to 900): the list and the thread side by side ([vn.hitechcloud.mail.app.duo.DuoSplitView]),
  *   a foldable's open screen and a mid-width tablet window.

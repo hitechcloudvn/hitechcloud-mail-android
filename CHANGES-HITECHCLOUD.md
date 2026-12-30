@@ -58,6 +58,9 @@ can be made again after an upstream merge.
 1. **Verified brands.** A blue check beside a sender whose logo a Verified Mark Certificate
    proves to be theirs, and whose it is in the message's details. It needs HiTechCloud's core
    `0.1.142-hitechcloud.1`.
+2. **The phone's layout.** One list with a search bar and a drawer (`app/PhoneRoot.kt`) in place
+   of the tab bar and the folding Spaces bar; tablets and foldables keep theirs. The rows, the
+   conversation's bars, selecting and the composer's bar changed with it.
 
 ## Keeping up with upstream
 

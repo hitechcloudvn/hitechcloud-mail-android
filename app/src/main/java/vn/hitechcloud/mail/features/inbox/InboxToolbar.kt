@@ -1,5 +1,6 @@
 package vn.hitechcloud.mail.features.inbox
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -140,16 +141,20 @@ fun ChromeRow(
 
 /** The account's picture: its menu has All inboxes (with more than one account) and the accounts. */
 @Composable
-private fun AccountMenu(
+fun AccountMenu(
     state: AppState,
     onShowInbox: (String?) -> Unit,
     onAddAccount: (() -> Unit)?,
     onSettings: (() -> Unit)?,
+    glyph: Dp = FloatingChrome.itemSize,
 ) {
     var open by remember { mutableStateOf(false) }
     val label = stringResource(R.string.accounts)
     Box {
-        AccountGlyph(state, Modifier.clickable(role = Role.Button) { open = true }.semantics { contentDescription = label })
+        Box(
+            Modifier.size(FloatingChrome.itemSize).clip(CircleShape).clickable(role = Role.Button) { open = true }.semantics { contentDescription = label },
+            contentAlignment = Alignment.Center,
+        ) { AccountGlyph(state, size = glyph) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             // The Space shown's accounts (every account without Spaces).
             if (state.spaceAccounts.size > 1) {
@@ -183,16 +188,16 @@ fun AccountActions(onAddAccount: (() -> Unit)?, onSettings: (() -> Unit)?, divid
  * have at 36 (Figma: 13.5).
  */
 @Composable
-fun AccountGlyph(state: AppState, modifier: Modifier = Modifier) {
-    AccountAvatar(state.account, modifier.size(FloatingChrome.itemSize).clip(CircleShape), size = FloatingChrome.itemSize, initialsSize = 13.5f)
+fun AccountGlyph(state: AppState, modifier: Modifier = Modifier, size: Dp = FloatingChrome.itemSize) {
+    AccountAvatar(state.account, modifier.size(size).clip(CircleShape), size = size, initialsSize = 13.5f)
 }
 
 /** More: All or Unread, as the list's filter, then Select and Mark all as read. */
 @Composable
-private fun MoreMenu(filter: InboxFilter, onFilter: (InboxFilter) -> Unit, onMarkAllRead: (() -> Unit)?, onSelect: (() -> Unit)?) {
+internal fun MoreMenu(filter: InboxFilter, onFilter: (InboxFilter) -> Unit, onMarkAllRead: (() -> Unit)?, onSelect: (() -> Unit)?, isFlat: Boolean = false) {
     var open by remember { mutableStateOf(false) }
     Box {
-        GlassIconButton(HiTechCloudMailIcon.More, stringResource(R.string.more), onClick = { open = true })
+        MoreButton(isFlat) { open = true }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             Text(
                 stringResource(R.string.show),

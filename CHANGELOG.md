@@ -4,6 +4,15 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### New
+- **A new layout for the phone.** A search bar is at the top of every list, with your account's picture at its end. Its menu, or a swipe from the left, opens everything that was in the Mailboxes tab: accounts, mailboxes, labels, Spaces and Settings. Compose floats at the bottom right, and shrinks to its icon as you scroll down.
+- **Lists say more at a glance.** Unread conversations are in heavier type, with their time in color. Each row has a star at its end, and a tap on a sender's picture selects the conversation.
+- **The conversation's actions are where you look for them.** Done, Trash and Mark as unread are at the top, with Snooze in More, and Reply, Reply all and Forward are at the bottom in words. The subject is shown in full.
+
+### Changed
+- While you select conversations, what you can do to them is in the bar at the top, and Select all is in its More.
+- Compose has Attach beside Send, and Templates and Send later in More.
+
 ## [0.1.6-hitechcloud.1] - 2026-12-31
 
 ### Fixed

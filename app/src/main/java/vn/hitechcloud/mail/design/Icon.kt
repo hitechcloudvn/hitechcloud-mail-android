@@ -66,6 +66,7 @@ enum class HiTechCloudMailIcon(@DrawableRes val drawable: Int) {
     MailDot(R.drawable.ic_mail_dot),
     MailOpen(R.drawable.ic_mail_open),
     Moon(R.drawable.ic_moon),
+    Menu(R.drawable.ic_menu),
     More(R.drawable.ic_more),
     News(R.drawable.ic_news),
     Palette(R.drawable.ic_palette),
