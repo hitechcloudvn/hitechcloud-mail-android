@@ -11,7 +11,7 @@
 <p align="center"><img src="docs/presentation/images/features-vi.png" alt="Bạn làm được gì: Hộp thư chia nhóm; Tạm ẩn và nhắc lại; Hoàn tác, gửi sau; Ký và mã hoá; Người gác cổng; Máy tính bảng, máy gập"></p>
 
 <p align="center">
-<img src=".github/assets/screens/en-inbox-light.png" width="32%" alt="Hộp thư đến theo ngày, giao diện sáng">
+<img src=".github/assets/screens/en-inbox-light.png" width="32%" alt="Hộp thư đến, giao diện sáng">
 <img src=".github/assets/screens/en-thread-dark.png" width="32%" alt="Cuộc trò chuyện có chữ ký, giao diện tối">
 <img src=".github/assets/screens/vi-inbox-light.png" width="32%" alt="Hộp thư đến bằng tiếng Việt">
 </p>

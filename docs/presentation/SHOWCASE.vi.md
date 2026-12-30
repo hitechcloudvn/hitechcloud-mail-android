@@ -22,9 +22,9 @@ Tải về: [PowerPoint](hitechcloud-mail-android-vi.pptx) · [PDF](hitechcloud-
 
 ## Hình ảnh thực tế
 
-**Hộp thư đến theo ngày, giao diện sáng**
+**Hộp thư đến, giao diện sáng**
 
-<img src="../../.github/assets/screens/en-inbox-light.png" alt="Hộp thư đến theo ngày, giao diện sáng">
+<img src="../../.github/assets/screens/en-inbox-light.png" alt="Hộp thư đến, giao diện sáng">
 
 **Cuộc trò chuyện có chữ ký, giao diện tối**
 

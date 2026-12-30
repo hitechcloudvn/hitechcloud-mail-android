@@ -11,7 +11,7 @@ Kotlin and Jetpack Compose app for Gmail, Microsoft, JMAP, IMAP and SMTP account
 <p align="center"><img src="docs/presentation/images/features-en.png" alt="What you can do in the app: Split inbox; Snooze and remind; Undo and send later; Signed and encrypted; Gatekeeper; Tablet and foldable"></p>
 
 <p align="center">
-<img src=".github/assets/screens/en-inbox-light.png" width="32%" alt="Inbox grouped by day, light theme">
+<img src=".github/assets/screens/en-inbox-light.png" width="32%" alt="Inbox in the light theme">
 <img src=".github/assets/screens/en-thread-dark.png" width="32%" alt="Signed conversation, dark theme">
 <img src=".github/assets/screens/vi-inbox-light.png" width="32%" alt="The same inbox in Vietnamese">
 </p>
@@ -41,7 +41,7 @@ Kotlin and Jetpack Compose app for Gmail, Microsoft, JMAP, IMAP and SMTP account
 - **One tap for the usual.** Done, Snooze, Trash, Reply and Forward float at the bottom of every thread; swipe a row for Done, Snooze or Trash, or touch and hold it for the rest.
 - **Snooze and reminders.** Later today, tomorrow, this weekend or next week, or any date and time; **Only if nobody replies** makes it a reminder, and it comes back on time.
 - **Writing.** From any account or address, recipients as chips with suggestions, the signature under what you write, a formatting bar, attachments, Undo after Send, and Send later, with a Scheduled list of what is waiting.
-- **Templates.** Keep the messages you write often, pictures too, and add one from the composer's bar or start a new message from it in Mailboxes. Every account uses the same ones, and a settings backup carries them.
+- **Templates.** Keep the messages you write often, pictures too, and add one from More in the composer or start a new message from it in the menu. Every account uses the same ones, and a settings backup carries them.
 - **Search, labels and blocking.** Search every account at once or just one, and the people you write with, labels as a tree you can edit and nest, and a sender's mail straight to Blocked.
 - **Filters.** New mail sorted as it arrives, by sender, recipient, words or attachment: out of the inbox, read, starred, labeled, moved or in Trash, and on the mail you already have too if you want.
 - **Notifications and staying current.** New mail as it lands while HiTechCloud Mail is open, and every 15 minutes in the background, with Done and Mark as read on each notification (after you unlock).

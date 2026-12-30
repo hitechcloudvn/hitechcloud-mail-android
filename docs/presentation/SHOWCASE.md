@@ -22,9 +22,9 @@ Download: [PowerPoint](hitechcloud-mail-android-en.pptx) · [PDF](hitechcloud-ma
 
 ## Screenshots
 
-**Inbox grouped by day, light theme**
+**Inbox in the light theme**
 
-<img src="../../.github/assets/screens/en-inbox-light.png" alt="Inbox grouped by day, light theme">
+<img src="../../.github/assets/screens/en-inbox-light.png" alt="Inbox in the light theme">
 
 **Signed conversation, dark theme**
 
