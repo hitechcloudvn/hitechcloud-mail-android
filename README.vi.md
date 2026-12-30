@@ -1,38 +1,28 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/icon-dark.png" />
-    <img src=".github/assets/icon-light.png" alt="HiTechCloud Mail" width="128" height="128" />
-  </picture>
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Mail cho Android: Ứng dụng thư cho Android 10 trở lên, giữ thư ngay trên điện thoại"></p>
 
-  <h1>HiTechCloud Mail cho Android</h1>
+# HiTechCloud Mail cho Android
 
-  <p><a href="README.md">English</a> · <strong>Tiếng Việt</strong></p>
+[English](README.md) · **Tiếng Việt**
 
-  <p><strong>Thư nhanh tức thì. Không thừa thứ gì.</strong></p>
+Ứng dụng viết bằng Kotlin và Jetpack Compose cho tài khoản Gmail, Microsoft, JMAP, IMAP và SMTP. Ứng dụng nói chuyện thẳng với nhà cung cấp thư, lưu thư trong kho mã hoá trên máy và có 26 ngôn ngữ, gồm tiếng Việt. Dự án đang ở giai đoạn đầu, là bản chỉnh sửa của một dự án mã nguồn mở được ghi công ở bên dưới và trong NOTICE.
 
-  <p>
-    Ứng dụng thư cho điện thoại, máy tính bảng và máy gập Android, viết bằng Kotlin và Jetpack Compose.<br />
-    Dùng chung lõi thư với bản máy tính và iPhone, và thư nằm trên máy của bạn.
-  </p>
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-mail-android-vi.pptx), [PDF](docs/presentation/hitechcloud-mail-android-vi.pdf)
 
-  <p>
-    <a href="#tính-năng">Tính năng</a> ·
-    <a href="#tài-khoản">Tài khoản</a> ·
-    <a href="#cài-đặt">Cài đặt</a> ·
-    <a href="#quyền-riêng-tư">Quyền riêng tư</a> ·
-    <a href="docs/development.md">Phát triển</a> ·
-    <a href="https://support.hitechcloud.vn">Hỗ trợ</a>
-  </p>
-</div>
-
-> **HiTechCloud Mail cho Android** là bản chỉnh sửa của một ứng dụng thư mã nguồn mở, do [HiTechCloud](https://hitechcloud.vn) đổi thương hiệu và phát hành theo cùng giấy phép GPL-3.0-or-later. Dự án gốc và tác giả được ghi trong [NOTICE](NOTICE), các thay đổi trong [CHANGES-HITECHCLOUD.md](CHANGES-HITECHCLOUD.md).
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Bạn làm được gì: Hộp thư chia nhóm; Tạm ẩn và nhắc lại; Hoàn tác, gửi sau; Ký và mã hoá; Người gác cổng; Máy tính bảng, máy gập"></p>
 
 <p align="center">
-  <img src=".github/assets/screens/vi-inbox-light.png" alt="Hộp thư đến, giao diện sáng" width="24%" />
-  <img src=".github/assets/screens/vi-thread-dark.png" alt="Một cuộc trò chuyện đã ký số, giao diện tối" width="24%" />
-  <img src=".github/assets/screens/vi-compose.png" alt="Soạn thư có tệp đính kèm" width="24%" />
-  <img src=".github/assets/screens/vi-security.png" alt="Ký số và mã hoá bằng S/MIME hoặc OpenPGP" width="24%" />
+<img src=".github/assets/screens/en-inbox-light.png" width="32%" alt="Hộp thư đến theo ngày, giao diện sáng">
+<img src=".github/assets/screens/en-thread-dark.png" width="32%" alt="Cuộc trò chuyện có chữ ký, giao diện tối">
+<img src=".github/assets/screens/vi-inbox-light.png" width="32%" alt="Hộp thư đến bằng tiếng Việt">
 </p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Tài khoản → Lõi thư → Kho mã hoá → Ứng dụng"></p>
+
+## Nguồn gốc
+
+> **HiTechCloud Mail** là bản chỉnh sửa của một dự án mã nguồn mở, do [HiTechCloud](https://hitechcloud.vn) đổi thương hiệu theo cùng giấy phép GPL-3.0-or-later. Dự án gốc và tác giả được ghi trong [NOTICE](NOTICE), các thay đổi trong [CHANGES-HITECHCLOUD.md](CHANGES-HITECHCLOUD.md).
 
 ## Tính năng
 
@@ -77,7 +67,7 @@ Muốn tự dựng, xem [hướng dẫn phát triển](docs/development.md) (ti�
 - **Thư nằm trên điện thoại,** được mã hoá. Ứng dụng nói chuyện thẳng với nhà cung cấp thư của bạn. Khi đăng nhập Gmail hay Outlook, HiTechCloud ID giữ phiên đăng nhập và cấp quyền truy cập ngắn hạn cho ứng dụng; nội dung thư không đi qua đó.
 - **Mật khẩu được niêm phong** bằng khoá trong Android Keystore, không vào bản sao lưu, không vào nhật ký.
 - **Mọi kết nối đều qua TLS** và luôn kiểm tra chứng chỉ.
-- **Không gửi số liệu sử dụng.** Các bản phát hành của HiTechCloud không gửi gì cả. Chi tiết ở [README tiếng Anh](README.md#telemetry).
+- **Không gửi số liệu sử dụng.** Các bản phát hành của HiTechCloud không gửi gì cả. Chi tiết ở [docs/telemetry.md](docs/telemetry.md).
 
 ## HiTechCloud Mail trên mọi thiết bị
 
@@ -97,3 +87,7 @@ Xem [CONTRIBUTING.md](CONTRIBUTING.md). Phát hiện lỗ hổng bảo mật? H�
 ## Giấy phép
 
 GPL-3.0-or-later ([LICENSE](LICENSE)), kèm điều khoản bổ sung cho các kho ứng dụng ([APP_STORE_EXCEPTION.md](APP_STORE_EXCEPTION.md)).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Thông báo pháp lý](NOTICE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
