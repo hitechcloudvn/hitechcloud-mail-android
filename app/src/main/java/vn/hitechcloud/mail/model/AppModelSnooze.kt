@@ -14,6 +14,8 @@ data class SnoozeUndo(
     val onlyIfNoReply: Boolean,
     /** The listings it was in, and where. */
     val places: Map<ListingKey, Int>,
+    /** The groups whose search had it. */
+    val found: Map<SenderGroupRef, ThreadRow>,
 )
 
 // Snoozing: a thread put away until a time (or, as a reminder, until then if nobody replied),
@@ -29,6 +31,7 @@ suspend fun AppModel.snooze(key: ThreadKey, untilMs: Long, onlyIfNoReply: Boolea
     val state = _state.value
     val shown = state.thread(key)
     val before = state.listings
+    val found = state.foundCopies(key)
     // Its account's listings and every account's (the phone's inbox lists them merged).
     val places = state.listings.mapNotNull { (listing, value) ->
         if (listing.accountId != key.accountId && !listing.isEveryAccount) return@mapNotNull null
@@ -37,7 +40,7 @@ suspend fun AppModel.snooze(key: ThreadKey, untilMs: Long, onlyIfNoReply: Boolea
     }.toMap()
     remove(key)
     engine(key.accountId, report = true) { it.snooze(key.accountId, key.threadId, untilMs, onlyIfNoReply) } ?: run {
-        _state.update { it.copy(listings = before) }
+        _state.update { it.givingBack(key, found).copy(listings = before) }
         forgetLeft(key)
         // It waits in Gatekeeper: it still does, as it was.
         if (state.waitingRow(key) != null) loadWaiting()
@@ -49,7 +52,7 @@ suspend fun AppModel.snooze(key: ThreadKey, untilMs: Long, onlyIfNoReply: Boolea
     // One message's row puts its whole conversation away: its other rows go too.
     relistMessagesAfter(key)
     shown ?: return null
-    val undo = SnoozeUndo(key, shown, untilMs, onlyIfNoReply, places)
+    val undo = SnoozeUndo(key, shown, untilMs, onlyIfNoReply, places, found)
     // Longer with TalkBack on, so there is time to reach Undo.
     val duration = if (screenReaderOn()) 12_000L else 4_000L
     show(Toast(Toast.What.Snoozed(untilMs, onlyIfNoReply), durationMs = duration)) { undoSnooze(undo) }
@@ -69,7 +72,7 @@ private suspend fun AppModel.unsnooze(key: ThreadKey, undo: SnoozeUndo?) {
     forgetLeft(key)
     if (undo != null) {
         _state.update { state ->
-            state.copy(listings = undo.places.entries.fold(state.listings) { listings, (listing, index) ->
+            state.givingBack(key, undo.found).copy(listings = undo.places.entries.fold(state.listings) { listings, (listing, index) ->
                 val value = listings[listing] ?: return@fold listings
                 if (value.threads.any { it.isThread(key, listing) }) return@fold listings
                 val threads = value.threads.toMutableList().apply { add(minOf(index, size), undo.row) }

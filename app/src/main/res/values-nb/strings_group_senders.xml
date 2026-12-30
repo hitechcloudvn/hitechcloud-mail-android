@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Grupper e-post etter avsender</string>
+    <string name="group_mail_by_sender_footnote">Samtaler med én person eller tjeneste deler én rad.</string>
+    <string name="group_or_more">%d eller flere</string>
+    <string name="group_named_or_more">%1$s, %2$d eller flere</string>
+    <string name="group_opens_list">Åpner en liste</string>
+    <plurals name="group_done_title">
+        <item quantity="one">Vil du markere %d samtale som ferdig?</item>
+        <item quantity="other">Vil du markere %d samtaler som ferdige?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">Vil du flytte %d samtale til papirkurven?</item>
+        <item quantity="other">Vil du flytte %d samtaler til papirkurven?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Slette %d samtale permanent? Dette kan ikke angres.</item>
+        <item quantity="other">Slette %d samtaler permanent? Dette kan ikke angres.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">%d av dem har stjerne.</item>
+    </plurals>
+    <string name="group_older_stay">Eldre samtaler med denne avsenderen blir værende.</string>
+</resources>

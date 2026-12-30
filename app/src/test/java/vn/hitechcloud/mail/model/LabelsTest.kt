@@ -58,7 +58,7 @@ class LabelsTest {
         // Already gone counts as deleted: the list and the threads forget it.
         assertNull(model.state.value.alert)
         assertNull(model.state.value.listings[travel])
-        assertEquals(Toast.What.LabelDeleted(folder = false), model.state.value.toast?.what)
+        assertEquals(Toast.What.LabelDeleted(LabelDeletion.GmailLabel), model.state.value.toast?.what)
     }
 
     @Test fun aRenamedFolderTakesItsThreadsToItsNewId() = runTest {

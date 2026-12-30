@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">E-Mails nach Absender gruppieren</string>
+    <string name="group_mail_by_sender_footnote">Konversationen mit einer Person oder einem Dienst teilen sich eine Zeile.</string>
+    <string name="group_or_more">%d oder mehr</string>
+    <string name="group_named_or_more">%1$s, %2$d oder mehr</string>
+    <string name="group_opens_list">Öffnet eine Liste</string>
+    <plurals name="group_done_title">
+        <item quantity="one">%d Konversation als erledigt markieren?</item>
+        <item quantity="other">%d Konversationen als erledigt markieren?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">%d Konversation in den Papierkorb legen?</item>
+        <item quantity="other">%d Konversationen in den Papierkorb legen?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">%d Konversation endgültig löschen? Das kann nicht widerrufen werden.</item>
+        <item quantity="other">%d Konversationen endgültig löschen? Das kann nicht widerrufen werden.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="one">%d davon ist mit Stern markiert.</item>
+        <item quantity="other">%d davon sind mit Stern markiert.</item>
+    </plurals>
+    <string name="group_older_stay">Ältere Konversationen mit diesem Absender bleiben.</string>
+</resources>

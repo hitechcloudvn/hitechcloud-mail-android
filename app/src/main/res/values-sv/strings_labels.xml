@@ -40,7 +40,6 @@
     <string name="delete_folder">Radera mapp</string>
     <string name="delete_label_gmail">Etiketten tas bort från Gmail. E-posten som hade den ligger kvar där den är.</string>
     <string name="delete_label_jmap">Etiketten tas bort från din e-postserver. E-posten som hade den ligger kvar där den är.</string>
-    <string name="delete_folder_server">Mappen tas bort från din e-postserver. E-posten som låg i den ligger kvar där den är.</string>
     <string name="label_edit_ellipsis">Redigera…</string>
     <string name="new_label_inside">Ny etikett i den…</string>
     <string name="new_folder_inside">Ny mapp i den…</string>

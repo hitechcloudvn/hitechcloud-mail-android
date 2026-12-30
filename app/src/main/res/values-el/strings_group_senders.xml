@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Ομαδοποίηση email ανά αποστολέα</string>
+    <string name="group_mail_by_sender_footnote">Οι συζητήσεις με ένα άτομο ή μια υπηρεσία μοιράζονται μία γραμμή.</string>
+    <string name="group_or_more">%d ή περισσότερες</string>
+    <string name="group_named_or_more">%1$s, %2$d ή περισσότερες</string>
+    <string name="group_opens_list">Ανοίγει λίστα</string>
+    <plurals name="group_done_title">
+        <item quantity="one">Ολοκλήρωση %d συζήτησης;</item>
+        <item quantity="other">Ολοκλήρωση %d συζητήσεων;</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">Μετακίνηση %d συζήτησης στον Κάδο;</item>
+        <item quantity="other">Μετακίνηση %d συζητήσεων στον Κάδο;</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Οριστική διαγραφή %d συζήτησης; Η ενέργεια δεν αναιρείται.</item>
+        <item quantity="other">Οριστική διαγραφή %d συζητήσεων; Η ενέργεια δεν αναιρείται.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">Με αστέρι: %d.</item>
+    </plurals>
+    <string name="group_older_stay">Οι παλαιότερες συζητήσεις με αυτόν τον αποστολέα παραμένουν.</string>
+</resources>

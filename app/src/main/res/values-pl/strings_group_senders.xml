@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Grupuj pocztę według nadawcy</string>
+    <string name="group_mail_by_sender_footnote">Wątki z jedną osobą lub usługą zajmują jeden wiersz.</string>
+    <string name="group_or_more">%d lub więcej</string>
+    <string name="group_named_or_more">%1$s, %2$d lub więcej</string>
+    <string name="group_opens_list">Otwiera listę</string>
+    <plurals name="group_done_title">
+        <item quantity="one">Oznaczyć %d wątek jako gotowy?</item>
+        <item quantity="few">Oznaczyć %d wątki jako gotowe?</item>
+        <item quantity="many">Oznaczyć %d wątków jako gotowe?</item>
+        <item quantity="other">Oznaczyć %d wątku jako gotowe?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">Przenieść %d wątek do kosza?</item>
+        <item quantity="few">Przenieść %d wątki do kosza?</item>
+        <item quantity="many">Przenieść %d wątków do kosza?</item>
+        <item quantity="other">Przenieść %d wątku do kosza?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Usunąć %d wątek na zawsze? Tego nie można cofnąć.</item>
+        <item quantity="few">Usunąć %d wątki na zawsze? Tego nie można cofnąć.</item>
+        <item quantity="many">Usunąć %d wątków na zawsze? Tego nie można cofnąć.</item>
+        <item quantity="other">Usunąć %d wątku na zawsze? Tego nie można cofnąć.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">Z gwiazdką: %d.</item>
+    </plurals>
+    <string name="group_older_stay">Starsze wątki z tym nadawcą zostaną.</string>
+</resources>

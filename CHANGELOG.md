@@ -4,6 +4,15 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.1.8-hitechcloud.1] - 2026-12-31
+
+### New
+- **Group mail by sender.** Turn it on in Settings › Appearance and the conversations with one person or service share one row in your inbox, folders and labels, with their count and the newest two subjects. Tap it to read them as usual, with the sender's older mail loading as you scroll: the count ends in "+" while there may be more. Touch and hold it to mark them all as read or done, move them, or move them to trash, with one Undo. In Trash, deleting them forever asks first and can't be undone. It is off until you turn it on, and each device has its own (core 0.1.142). Thanks, [dvasyliev](https://github.com/dvasyliev).
+
+### Fixed
+- **A Space can stand alone.** Deleting Personal no longer takes your only other Space with it: the one left holds every account. Put every account in your first Space and no empty Personal comes with it. Thanks, [corentinclichy](https://github.com/corentinclichy).
+- **Deleting a folder says what happens to its mail.** On an IMAP or Microsoft account the server deletes the folder with the mail in it, and the app said the mail was kept. Labels, tags and Proton folders still keep theirs, and say so.
+
 ## [0.1.7-hitechcloud.1] - 2026-12-31
 
 ### New

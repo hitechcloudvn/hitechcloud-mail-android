@@ -42,7 +42,6 @@
     <string name="delete_folder">Supprimer le dossier</string>
     <string name="delete_label_gmail">Le libellé est retiré de Gmail. Les messages qui le portaient restent où ils sont.</string>
     <string name="delete_label_jmap">Le libellé est retiré de votre serveur de messagerie. Les messages qui le portaient restent où ils sont.</string>
-    <string name="delete_folder_server">Le dossier est retiré de votre serveur de messagerie. Les messages qu’il contenait restent où ils sont.</string>
     <string name="label_edit_ellipsis">Modifier…</string>
     <string name="new_label_inside">Nouveau libellé à l’intérieur…</string>
     <string name="new_folder_inside">Nouveau dossier à l’intérieur…</string>

@@ -4,7 +4,6 @@ import vn.hitechcloud.mail.features.selection.PhoneSelectionBar
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -16,13 +15,11 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -44,6 +41,9 @@ import vn.hitechcloud.mail.features.mailboxes.rowMenuItems
 import vn.hitechcloud.mail.features.selection.SelectionHeaderRow
 import vn.hitechcloud.mail.features.selection.SelectsThreads
 import vn.hitechcloud.mail.features.selection.rowSelecting
+import vn.hitechcloud.mail.model.ListEntry
+import vn.hitechcloud.mail.model.entries
+import vn.hitechcloud.mail.model.groupsBySender
 import vn.hitechcloud.mail.model.AppState
 import vn.hitechcloud.mail.model.InboxFilter
 import vn.hitechcloud.mail.model.InboxSplit
@@ -107,6 +107,11 @@ fun InboxScreen(
     val threads = listing?.threads.orEmpty()
     val shown = state.inboxFilter.apply(threads)
     LaunchedEffect(reselections) { if (reselections > 0) list.animateScrollToItem(0) }
+    // An open group takes the list's place.
+    val group = state.openGroup?.takeIf { it.key == key }
+    if (group != null && swipes != null) return SenderGroupScreen(state, group, bottomInset, onOpen, swipes, isPhone = phone != null)
+    val entries = if (key == null) shown.map(ListEntry::Conversation) else state.entries(key, shown)
+    val groupRows = key?.let { senderGroupRows(state, it, entries, swipes) }
     val selecting = swipes?.selecting
     if (selecting != null) SelectsThreads(state, key, selecting)
     val isSelecting = state.isSelecting(key)
@@ -171,7 +176,7 @@ fun InboxScreen(
                                 )
                             }
                         }
-                        val layout = ThreadGroup.inbox(shown, starredFirst = state.inboxType == InboxType.StarredFirst)
+                        val layout = ThreadGroup.inbox(entries.map { it.thread }, starredFirst = state.inboxType == InboxType.StarredFirst)
                         threadSections(
                             groups = layout.groups,
                             starred = layout.starred,
@@ -192,13 +197,11 @@ fun InboxScreen(
                             listsEveryAccount = key?.isEveryAccount == true,
                             onPick = if (selecting != null && key != null) ({ selecting.begin(key, it) }) else null,
                             showsDates = phone == null,
+                            groupRow = groupRows,
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {
-                                LaunchedEffect(listing.nextPage) { onLoadMore() }
-                                Box(Modifier.fillMaxWidth().padding(bottom = 24.dp), contentAlignment = Alignment.Center) {
-                                    CircularProgressIndicator(color = colors.accent)
-                                }
+                                ListEnd(key, listing, entries.size, state.groupsBySender, list, onLoadMore, Modifier.padding(bottom = 24.dp))
                             }
                         }
                     }

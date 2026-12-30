@@ -78,6 +78,8 @@ class ThreadSwipes(
     private val deleteForever: (ThreadKey) -> Unit,
     val menu: ThreadRowActions,
     val selecting: ListSelecting,
+    /** For what a group's row and its open group do (SenderGroups.kt). */
+    val model: AppModel,
 ) {
     /** A row's buttons each way, and whether a full swipe runs the outermost. */
     data class Row(
@@ -224,6 +226,7 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
                 sortSender = { sorting = it },
                 openInGmail = { openInBrowser(context, it) },
             ),
+            model = model,
             selecting = ListSelecting(
                 begin = { key, thread -> model.beginSelecting(key, thread) },
                 toggle = { model.toggleSelected(it) },

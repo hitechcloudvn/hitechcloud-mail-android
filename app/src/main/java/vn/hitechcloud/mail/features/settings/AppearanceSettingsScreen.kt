@@ -108,6 +108,10 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
                 { on -> model.setPreference { it.copy(conversations = on) } }, icon = HiTechCloudMailIcon.Mail,
             )
             ToggleRow(
+                stringResource(R.string.group_mail_by_sender), preferences.groupBySender,
+                { on -> model.setPreference { it.copy(groupBySender = on) } }, icon = HiTechCloudMailIcon.Users,
+            )
+            ToggleRow(
                 stringResource(R.string.newest_message_first), preferences.newestFirst,
                 { on -> model.setPreference { it.copy(newestFirst = on) } }, icon = HiTechCloudMailIcon.Sort,
             )
@@ -128,6 +132,7 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
         // The size applies to the text of emails only: the rest of the app follows the phone's font size.
         GroupFootnote(stringResource(R.string.text_size_footnote))
         GroupFootnote(stringResource(R.string.group_conversations_footnote))
+        GroupFootnote(stringResource(R.string.group_mail_by_sender_footnote))
 
         SettingsHeader(stringResource(R.string.reading_header))
         GroupCard {

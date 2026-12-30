@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Group mail by sender (features/inbox/SenderGroups.kt; iOS: SenderGroupRow and its neighbours). -->
+
+    <!-- Settings, Appearance: the switch that puts one sender's conversations in one row. -->
+    <string name="group_mail_by_sender">Group mail by sender</string>
+    <!-- Under the switch. -->
+    <string name="group_mail_by_sender_footnote">Conversations with one person or service share one row.</string>
+    <!-- TalkBack's words for a group's count with a "+": there may be more. -->
+    <string name="group_or_more">%d or more</string>
+    <!-- TalkBack's words for an open group's title: whose it is, then the count with a "+". -->
+    <string name="group_named_or_more">%1$s, %2$d or more</string>
+    <!-- What TalkBack says a tap on a group's row does. -->
+    <string name="group_opens_list">Opens a list</string>
+    <!-- Asked before marking a group's conversations done. -->
+    <plurals name="group_done_title">
+        <item quantity="one">Mark %d conversation as done?</item>
+        <item quantity="other">Mark %d conversations as done?</item>
+    </plurals>
+    <!-- Asked before moving a group's conversations to Trash. -->
+    <plurals name="group_trash_title">
+        <item quantity="one">Move %d conversation to Trash?</item>
+        <item quantity="other">Move %d conversations to Trash?</item>
+    </plurals>
+    <!-- Asked before deleting a group's conversations for good. -->
+    <plurals name="group_delete_title">
+        <item quantity="one">Delete %d conversation forever? This can’t be undone.</item>
+        <item quantity="other">Delete %d conversations forever? This can’t be undone.</item>
+    </plurals>
+    <!-- Under those questions, when some are starred. -->
+    <plurals name="group_starred">
+        <item quantity="one">%d of them is starred.</item>
+        <item quantity="other">%d of them are starred.</item>
+    </plurals>
+    <!-- Under those questions, when the sender has more mail than is shown. -->
+    <string name="group_older_stay">Older conversations with this sender stay.</string>
+</resources>

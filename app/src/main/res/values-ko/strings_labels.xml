@@ -38,7 +38,6 @@
     <string name="delete_folder">폴더 삭제</string>
     <string name="delete_label_gmail">라벨이 Gmail에서 제거됩니다. 라벨이 붙은 메일은 그대로 남습니다.</string>
     <string name="delete_label_jmap">라벨이 메일 서버에서 제거됩니다. 라벨이 붙어 있던 메일은 그대로 있습니다.</string>
-    <string name="delete_folder_server">폴더가 메일 서버에서 제거됩니다. 안에 있던 메일은 그대로 있습니다.</string>
     <string name="label_edit_ellipsis">편집…</string>
     <string name="new_label_inside">하위 라벨 만들기…</string>
     <string name="new_folder_inside">하위 폴더 만들기…</string>

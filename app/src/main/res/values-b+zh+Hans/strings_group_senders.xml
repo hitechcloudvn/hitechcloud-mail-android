@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">按发件人分组邮件</string>
+    <string name="group_mail_by_sender_footnote">与同一个人或服务的对话合并为一行。</string>
+    <string name="group_or_more">%d 个或更多</string>
+    <string name="group_named_or_more">%1$s, %2$d 个或更多</string>
+    <string name="group_opens_list">打开列表</string>
+    <plurals name="group_done_title">
+        <item quantity="other">要将 %d 个对话标记为完成吗？</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="other">要将 %d 个对话移到废纸篓吗？</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="other">要永久删除 %d 个对话吗？此操作无法撤销。</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">其中 %d 个已加星标。</item>
+    </plurals>
+    <string name="group_older_stay">与此发件人的更早对话会保留。</string>
+</resources>

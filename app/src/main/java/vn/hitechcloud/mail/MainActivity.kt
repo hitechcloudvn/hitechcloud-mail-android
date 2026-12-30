@@ -302,10 +302,12 @@ class MainActivity : ComponentActivity() {
                             val offline = intent.getBooleanExtra(OFFLINE, false)
                             val firstSync = intent.getBooleanExtra(FIRST_SYNC, false)
                             // `--es readerImages off` (none in reader mode), `--ez badgeAllFolders true`
-                            // (the badge counts all folders), `--es draftState sent` (a draft gone was sent elsewhere).
+                            // (the badge counts all folders), `--es draftState sent` (a draft gone was sent elsewhere),
+                            // `--ez groupBySender true` (mail grouped by sender).
                             val preferences = standardPreferences.copy(
                                 readerImages = intent.getStringExtra(READER_IMAGES) != "off",
                                 badgeAllFolders = intent.getBooleanExtra(BADGE_ALL_FOLDERS, false),
+                                groupBySender = intent.getBooleanExtra(GROUP_BY_SENDER, false),
                             )
                             val sentElsewhere = intent.getStringExtra(DRAFT_STATE) == "sent"
                             // `--ez sampleSpaces true`: three Spaces, Work shown (desktop's `HITECHCLOUD_MAIL_SPACES`).
@@ -398,6 +400,7 @@ class MainActivity : ComponentActivity() {
 
         /** `--ez badgeAllFolders true`: Badge counts starts on All folders. */
         const val BADGE_ALL_FOLDERS = "badgeAllFolders"
+        const val GROUP_BY_SENDER = "groupBySender"
 
         /** `--es draftState sent` (with `--es compose draft-gone`): the draft was sent elsewhere, not deleted. */
         const val DRAFT_STATE = "draftState"

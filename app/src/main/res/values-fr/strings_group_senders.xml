@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Grouper les e-mails par expéditeur</string>
+    <string name="group_mail_by_sender_footnote">Les conversations avec une seule personne ou un seul service partagent une ligne.</string>
+    <string name="group_or_more">%d ou plus</string>
+    <string name="group_named_or_more">%1$s, %2$d ou plus</string>
+    <string name="group_opens_list">Ouvre une liste</string>
+    <plurals name="group_done_title">
+        <item quantity="one">Marquer %d conversation comme terminée ?</item>
+        <item quantity="other">Marquer %d conversations comme terminées ?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">Placer %d conversation dans la corbeille ?</item>
+        <item quantity="other">Placer %d conversations dans la corbeille ?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Supprimer définitivement %d conversation ? Cette action est irréversible.</item>
+        <item quantity="other">Supprimer définitivement %d conversations ? Cette action est irréversible.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="one">%d d’entre elles est suivie.</item>
+        <item quantity="other">%d d’entre elles sont suivies.</item>
+    </plurals>
+    <string name="group_older_stay">Les conversations plus anciennes avec cet expéditeur restent.</string>
+</resources>

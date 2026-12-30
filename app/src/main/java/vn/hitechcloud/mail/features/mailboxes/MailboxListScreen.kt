@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -30,7 +29,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -52,12 +50,17 @@ import vn.hitechcloud.mail.design.gap
 import vn.hitechcloud.mail.features.gatekeeper.KeepsTopForWaitingLine
 import vn.hitechcloud.mail.features.gatekeeper.waitingLine
 import vn.hitechcloud.mail.features.inbox.ChromeRow
+import vn.hitechcloud.mail.features.inbox.ListEnd
 import vn.hitechcloud.mail.features.inbox.ThreadSwipes
 import vn.hitechcloud.mail.features.inbox.threadSections
 import vn.hitechcloud.mail.features.inboxzero.InboxZeroView
 import vn.hitechcloud.mail.features.selection.SelectionHeaderRow
 import vn.hitechcloud.mail.features.selection.SelectsThreads
 import vn.hitechcloud.mail.features.selection.rowSelecting
+import vn.hitechcloud.mail.features.inbox.SenderGroupScreen
+import vn.hitechcloud.mail.features.inbox.senderGroupRows
+import vn.hitechcloud.mail.model.entries
+import vn.hitechcloud.mail.model.groupsBySender
 import vn.hitechcloud.mail.model.AppState
 import vn.hitechcloud.mail.model.LabelEdit
 import vn.hitechcloud.mail.model.ListingKey
@@ -123,6 +126,11 @@ fun MailboxListScreen(
     val colors = HiTechCloudMailTheme.colors
     val listing = state.listings[key]
     val threads = listing?.threads.orEmpty()
+    // An open group takes the list's place.
+    val group = state.openGroup?.takeIf { it.key == key }
+    if (group != null && swipes != null) return SenderGroupScreen(state, group, bottomInset, onOpen, swipes, isPhone = phone != null)
+    val entries = state.entries(key, threads)
+    val groupRows = senderGroupRows(state, key, entries, swipes)
     val title = listTitle(state, key)
     val pill = pill(key.mailbox)
     var labelEdit by remember { mutableStateOf<LabelEdit?>(null) }
@@ -196,7 +204,8 @@ fun MailboxListScreen(
                             }
                         }
                         threadSections(
-                            groups = groups(state, key, threads),
+                            groups = groups(state, key, entries.map { it.thread }),
+                            groupRow = groupRows,
                             onOpen = onOpen,
                             labels = { row -> state.labelNames(row, key.accountId).filter { it != ownLabel } },
                             labelColors = state::labelColor,
@@ -218,10 +227,7 @@ fun MailboxListScreen(
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {
-                                LaunchedEffect(listing.nextPage) { onLoadMore() }
-                                Box(Modifier.fillMaxWidth().padding(vertical = 16.dp), contentAlignment = Alignment.Center) {
-                                    CircularProgressIndicator(color = colors.accent)
-                                }
+                                ListEnd(key, listing, entries.size, state.groupsBySender, list, onLoadMore, Modifier.padding(vertical = 16.dp))
                             }
                         }
                     }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">이 계정 서버의 폴더이므로 안에 있는 메일과 함께 삭제됩니다.</string>
+    <string name="delete_folder_and_mail">폴더와 메일 삭제</string>
+    <string name="folder_deleted_with_mail">폴더가 삭제되었습니다.</string>
+    <string name="delete_tag_server">메일 서버의 메일에서 태그가 제거됩니다. 메일은 그대로 남습니다.</string>
+    <string name="delete_tag">태그 삭제</string>
+    <string name="tag_deleted">태그가 삭제되었습니다.</string>
+    <string name="delete_label_proton">라벨이 Proton Mail에서 제거됩니다. 라벨이 붙은 메일은 그대로 남습니다.</string>
+    <string name="delete_folder_proton">폴더가 Proton Mail에서 제거됩니다. 안에 있던 메일은 “전체 메일”에 남습니다.</string>
+</resources>

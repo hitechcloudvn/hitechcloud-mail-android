@@ -17,6 +17,8 @@ data class ThreadSelection(
     val ids: Set<ThreadKey> = emptySet(),
     /** The last row picked or unpicked, where Shift extends from. */
     val anchor: ThreadKey? = null,
+    /** Picking inside an open group: whose. */
+    val sender: String? = null,
 )
 
 /**
@@ -136,6 +138,8 @@ data class BulkItem(
     val row: ThreadRow,
     /** The listings it was in, and where. */
     val places: Map<ListingKey, Int>,
+    /** The open groups that found it beyond their list. */
+    val found: List<SenderGroupRef> = emptyList(),
 )
 
 /** How an action on many conversations went. */

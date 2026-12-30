@@ -93,6 +93,7 @@ import vn.hitechcloud.mail.model.ThreadKey
 import vn.hitechcloud.mail.model.addAccount
 import vn.hitechcloud.mail.model.answerSender
 import vn.hitechcloud.mail.model.cancelToast
+import vn.hitechcloud.mail.model.closeSenderGroup
 import vn.hitechcloud.mail.model.endRelatedSearch
 import vn.hitechcloud.mail.model.isSelecting
 import vn.hitechcloud.mail.model.loadMoreInbox
@@ -208,6 +209,8 @@ fun PhoneRoot(model: AppModel, state: AppState) {
         val notified = state.notifications.notifiedThread ?: return@LaunchedEffect
         drawer.close()
         nav.popBackStack(InboxRoute, inclusive = false)
+        // Back from it goes to the inbox, not to a group left open.
+        model.state.value.openGroup?.let { model.closeSenderGroup(it.key) }
         nav.navigate(ThreadRoute(notified.accountId, notified.threadId))
         model.notifiedThreadShown()
     }
@@ -221,6 +224,7 @@ fun PhoneRoot(model: AppModel, state: AppState) {
     fun show(picked: ListChoice) {
         scope.launch { drawer.close() }
         nav.popBackStack(InboxRoute, inclusive = false)
+        state.openGroup?.let { model.closeSenderGroup(it.key) }
         when (picked) {
             ListChoice.Inbox -> Unit
             ListChoice.Listing(ListingKey.allInboxes) -> {

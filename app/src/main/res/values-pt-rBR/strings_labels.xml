@@ -42,7 +42,6 @@
     <string name="delete_folder">Excluir pasta</string>
     <string name="delete_label_gmail">O marcador é removido do Gmail. Os e-mails que o tinham ficam onde estão.</string>
     <string name="delete_label_jmap">O marcador é removido do seu servidor de e-mail. Os e-mails que o tinham ficam onde estão.</string>
-    <string name="delete_folder_server">A pasta é removida do seu servidor de e-mail. Os e-mails que estavam nela ficam onde estão.</string>
     <string name="label_edit_ellipsis">Editar…</string>
     <string name="new_label_inside">Novo marcador dentro…</string>
     <string name="new_folder_inside">Nova pasta dentro…</string>

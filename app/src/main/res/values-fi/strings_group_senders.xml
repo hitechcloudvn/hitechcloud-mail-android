@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Ryhmittele viestit lähettäjän mukaan</string>
+    <string name="group_mail_by_sender_footnote">Yhden henkilön tai palvelun kanssa käydyt keskustelut ovat samalla rivillä.</string>
+    <string name="group_or_more">%d tai enemmän</string>
+    <string name="group_named_or_more">%1$s, %2$d tai enemmän</string>
+    <string name="group_opens_list">Avaa luettelon</string>
+    <plurals name="group_done_title">
+        <item quantity="one">Merkitäänkö %d keskustelu valmiiksi?</item>
+        <item quantity="other">Merkitäänkö %d keskustelua valmiiksi?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">Siirretäänkö %d keskustelu roskakoriin?</item>
+        <item quantity="other">Siirretäänkö %d keskustelua roskakoriin?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Poistetaanko %d keskustelu pysyvästi? Tätä ei voi kumota.</item>
+        <item quantity="other">Poistetaanko %d keskustelua pysyvästi? Tätä ei voi kumota.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">Tähdellä merkittyjä: %d.</item>
+    </plurals>
+    <string name="group_older_stay">Vanhemmat keskustelut tämän lähettäjän kanssa jäävät.</string>
+</resources>

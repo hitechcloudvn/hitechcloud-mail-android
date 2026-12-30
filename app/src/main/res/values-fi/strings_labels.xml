@@ -40,7 +40,6 @@
     <string name="delete_folder">Poista kansio</string>
     <string name="delete_label_gmail">Tunniste poistetaan Gmailista. Viestit, joissa se oli, pysyvät paikallaan.</string>
     <string name="delete_label_jmap">Tunniste poistetaan sähköpostipalvelimeltasi. Viestit, joissa se oli, pysyvät paikallaan.</string>
-    <string name="delete_folder_server">Kansio poistetaan sähköpostipalvelimeltasi. Siinä olleet viestit pysyvät paikallaan.</string>
     <string name="label_edit_ellipsis">Muokkaa…</string>
     <string name="new_label_inside">Uusi tunniste tämän alle…</string>
     <string name="new_folder_inside">Uusi kansio tämän sisään…</string>

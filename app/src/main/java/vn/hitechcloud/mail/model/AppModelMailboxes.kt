@@ -156,6 +156,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
             )
         }
         if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = true)
+        forgetFoundMail(key)
         askAttachmentFlags(key)
         if (key.mailbox.isInboxLike) inboxRefreshed(key, answers)
     } finally {

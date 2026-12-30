@@ -31,6 +31,7 @@
 - **Hộp thư đến chia nhóm.** Cá nhân, Thông báo và Bản tin, hoặc Quan trọng và Khác, có số thư chưa đọc; hoặc để nguyên một danh sách.
 - **Người gửi đã xác minh.** Logo thương hiệu (BIMI) kèm dấu xác minh khi chứng chỉ khẳng định logo là của họ. Kiểm tra chữ ký S/MIME, OpenPGP; ký và mã hoá bằng chứng chỉ của bạn.
 - **Người gác cổng.** Thư đầu tiên từ người lạ chờ ngoài hộp thư đến, không thông báo, cho đến khi bạn nhận hoặc chặn.
+- **Gom thư theo người gửi.** Bật trong Cài đặt › Giao diện: các cuộc trò chuyện với cùng một người hoặc dịch vụ nằm chung một hàng, để đọc, chuyển hoặc dọn cùng lúc.
 - **Một chạm là xong.** Xong, Xoá và Đánh dấu chưa đọc ở đầu cuộc trò chuyện, Tạm ẩn trong menu Thêm; Trả lời, Trả lời tất cả và Chuyển tiếp ở cuối. Trong danh sách, chạm ngôi sao, vuốt, hoặc chạm ảnh người gửi để chọn nhiều thư.
 - **Tạm ẩn và nhắc lại.** Đến lúc bạn chọn thư mới quay lại, hoặc chỉ nhắc khi chưa ai trả lời.
 - **Soạn thư.** Gợi ý người nhận, chữ ký theo từng địa chỉ, định dạng, tệp đính kèm, hoàn tác gửi và gửi sau.

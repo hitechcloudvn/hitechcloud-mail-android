@@ -42,7 +42,6 @@
     <string name="delete_folder">Eliminar carpeta</string>
     <string name="delete_label_gmail">La etiqueta se quita de Gmail. El correo que la tenía se queda donde está.</string>
     <string name="delete_label_jmap">La etiqueta se quita de tu servidor de correo. El correo que la tenía se queda donde está.</string>
-    <string name="delete_folder_server">La carpeta se quita de tu servidor de correo. El correo que tenía se queda donde está.</string>
     <string name="label_edit_ellipsis">Editar…</string>
     <string name="new_label_inside">Nueva etiqueta dentro…</string>
     <string name="new_folder_inside">Nueva carpeta dentro…</string>

@@ -42,7 +42,6 @@
     <string name="delete_folder">Eliminar pasta</string>
     <string name="delete_label_gmail">A etiqueta é removida do Gmail. O correio que a tinha fica onde está.</string>
     <string name="delete_label_jmap">A etiqueta é removida do seu servidor de e-mail. O e-mail que a tinha fica onde está.</string>
-    <string name="delete_folder_server">A pasta é removida do seu servidor de e-mail. O e-mail que estava nela fica onde está.</string>
     <string name="label_edit_ellipsis">Editar…</string>
     <string name="new_label_inside">Nova etiqueta dentro…</string>
     <string name="new_folder_inside">Nova pasta dentro…</string>

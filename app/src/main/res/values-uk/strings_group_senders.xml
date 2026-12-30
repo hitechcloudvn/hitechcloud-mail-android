@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Групувати листи за відправником</string>
+    <string name="group_mail_by_sender_footnote">Розмови з однією людиною чи сервісом стоять одним рядком.</string>
+    <string name="group_or_more">%d або більше</string>
+    <string name="group_named_or_more">%1$s, %2$d або більше</string>
+    <string name="group_opens_list">Відкриває список</string>
+    <plurals name="group_done_title">
+        <item quantity="one">Позначити %d розмову як готову?</item>
+        <item quantity="few">Позначити %d розмови як готові?</item>
+        <item quantity="many">Позначити %d розмов як готові?</item>
+        <item quantity="other">Позначити %d розмови як готові?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="one">Перемістити %d розмову в кошик?</item>
+        <item quantity="few">Перемістити %d розмови в кошик?</item>
+        <item quantity="many">Перемістити %d розмов у кошик?</item>
+        <item quantity="other">Перемістити %d розмови в кошик?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Видалити %d розмову назавжди? Цю дію не можна скасувати.</item>
+        <item quantity="few">Видалити %d розмови назавжди? Цю дію не можна скасувати.</item>
+        <item quantity="many">Видалити %d розмов назавжди? Цю дію не можна скасувати.</item>
+        <item quantity="other">Видалити %d розмови назавжди? Цю дію не можна скасувати.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">Із зірочкою: %d.</item>
+    </plurals>
+    <string name="group_older_stay">Старіші розмови з цим відправником залишаться.</string>
+</resources>

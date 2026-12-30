@@ -40,7 +40,6 @@
     <string name="delete_folder">Slet mappe</string>
     <string name="delete_label_gmail">Etiketten fjernes fra Gmail. Mailen, den sad på, bliver, hvor den er.</string>
     <string name="delete_label_jmap">Etiketten fjernes fra din mailserver. Mailen, den sad på, bliver, hvor den er.</string>
-    <string name="delete_folder_server">Mappen fjernes fra din mailserver. Mailen, der lå i den, bliver, hvor den er.</string>
     <string name="label_edit_ellipsis">Rediger…</string>
     <string name="new_label_inside">Ny etiket heri…</string>
     <string name="new_folder_inside">Ny mappe heri…</string>

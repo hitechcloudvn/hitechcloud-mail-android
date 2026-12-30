@@ -108,6 +108,7 @@ internal suspend fun AppModel.refreshMessages(key: ListingKey, again: Boolean = 
                 isUnavailable = false,
             )
         }
+        forgetFoundMail(key)
         askAttachmentFlags(key)
     } finally {
         if (generation == rowsGeneration) updateListingIfPresent(key) { it.copy(isRefreshing = false) }
@@ -134,7 +135,7 @@ internal suspend fun AppModel.loadMoreMessages(key: ListingKey) {
 }
 
 /** The accounts of the Space shown that have [mailbox], as the engine's own every-account lists take them. */
-private fun AppState.accountsWith(mailbox: Mailbox): List<String> = spaceAccounts.filter { account ->
+internal fun AppState.accountsWith(mailbox: Mailbox): List<String> = spaceAccounts.filter { account ->
     val split = InboxSplit.of(mailbox)
     when {
         split != null -> split in splits(account.id)
@@ -191,6 +192,7 @@ internal suspend fun AppModel.refreshEveryMessages(mailbox: Mailbox, again: Bool
                 isUnavailable = false,
             )
         }
+        forgetFoundMail(key)
         askAttachmentFlags(key)
     } finally {
         if (space == spaceGeneration && generation == rowsGeneration) updateListingIfPresent(key) { it.copy(isRefreshing = false) }
@@ -259,7 +261,7 @@ internal suspend fun AppModel.rowsChanged() {
     left.clear()
     preparing?.cancel()
     readingAhead?.cancel()
-    _state.update { it.copy(listings = emptyMap(), selection = null, search = it.search.copy(results = emptyList(), nextPages = emptyMap())) }
+    _state.update { it.copy(listings = emptyMap(), selection = null, search = it.search.copy(results = emptyList(), nextPages = emptyMap())).withoutSenderGroups() }
     if (_state.value.phase != Phase.SignedIn) return
     loadInbox()
     val state = _state.value

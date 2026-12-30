@@ -102,8 +102,7 @@ fun ThreadColumn(
     val colors = HiTechCloudMailTheme.colors
     val scope = rememberCoroutineScope()
     val snoozing = remember { mutableStateOf(false) }
-    val listed = state.threadKeys(list)
-    val (previous, next) = selection?.let { neighbours(listed, it) } ?: (null to null)
+    val (previous, next) = selection?.let { neighbours(state.threadKeys(list, it), it) } ?: (null to null)
 
     // The keyboard's Done, Snooze, Trash and the next thread; none while Snooze is up.
     SideEffect {

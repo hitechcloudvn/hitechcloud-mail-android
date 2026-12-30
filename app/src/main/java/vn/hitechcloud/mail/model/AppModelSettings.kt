@@ -31,6 +31,10 @@ internal suspend fun AppModel.setPreferences(changed: Preferences): Preferences?
     val before = _state.value.preferences
     if (before == changed) return changed
     _state.update { it.copy(preferences = changed) }
+    // Turned off: no group stays open, and nothing they found is kept.
+    if (before?.groupBySender == true && !changed.groupBySender) {
+        _state.update { state -> state.withoutSenderGroups().copy(selection = state.selection?.takeIf { it.sender == null }) }
+    }
     if (engine(null, report = true) { it.setPreferences(changed) } == null) {
         _state.update { it.copy(preferences = before) }
         return null

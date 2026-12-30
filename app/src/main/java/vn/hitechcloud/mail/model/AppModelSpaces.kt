@@ -12,8 +12,8 @@ import kotlinx.coroutines.launch
 // menu, the From menu and the default From. Sync, notifications (but a muted Space's), the
 // badge, the outbox, contacts and Settings › Accounts stay every account's.
 //
-// With fewer than two Spaces there are none: nothing is scoped, and the switcher shows Home
-// and "+". Where each Space was left (account, category, All inboxes) is remembered on the
+// One Space alone holds every account. Without Spaces nothing is scoped, and the switcher shows
+// Home and "+". Where each Space was left (account, category, All inboxes) is remembered on the
 // phone by its id ([DeviceSettings.spacePlace]), and a Space opens there.
 
 /** The Spaces as the engine has them: in order, the one shown, its accounts and its default. */
@@ -35,7 +35,12 @@ internal suspend fun AppModel.readSpaces(accounts: List<Account>): SpacesRead =
  */
 internal fun AppModel.everyListingsRescoped(keys: Set<ListingKey>) {
     for (key in keys) everyPerAccount.remove(key.mailbox)
+    _state.value.openGroup?.let { if (it.key in keys) closeSenderGroup(it.key) }
     _state.update { state -> if (state.selection?.key?.let { it in keys } == true) state.copy(selection = null) else state }
+    // What their groups found was the other accounts' too.
+    _state.update { state ->
+        state.copy(groupSearches = state.groupSearches.filterKeys { it.key !in keys }, wholeGroups = state.wholeGroups.filter { it.key !in keys }.toSet())
+    }
     work.launch { for (key in keys) showEvery(key.mailbox) }
 }
 
@@ -179,6 +184,11 @@ internal fun AppModel.landInSpace(on: String? = null) {
             showsEveryAccount = every,
             split = split?.takeIf { kept -> account != null && kept in it.splits(account) },
             selection = null,
+            openGroup = null,
+            openGroupRows = emptyList(),
+            groupAsk = null,
+            groupNeedsAccess = null,
+            groupMove = null,
             spaceLandings = it.spaceLandings + 1,
         )
     }
@@ -189,18 +199,16 @@ internal fun AppModel.landInSpace(on: String? = null) {
 
 /**
  * Makes a Space named [name] with [icon] and [color] (`#rrggbb` of the palette, or null for
- * the accent), and moves the [moving] accounts into it. With no Spaces yet, a first one
- * named [firstName] ("Personal", in the app's language) is made too, holding every other
- * account. [switches]: shown once made ("+" in the switcher); Settings' New Space leaves the
+ * the accent), with the [moving] accounts in it. With no Spaces yet, the accounts left out go
+ * in a first one named [firstName] ("Personal", in the app's language); with none left out,
+ * the new Space stands alone. [switches]: shown once made ("+" in the switcher); Settings' New Space leaves the
  * Space shown as it is. Disk.
  */
 fun AppModel.createSpace(firstName: String, name: String, icon: String?, color: String?, moving: List<String>, switches: Boolean) {
     work.launch {
         val before = _state.value
         val id = engine(null, report = true) { engine ->
-            val id = engine.addSpace(firstName, name, icon, color)
-            for (account in moving) engine.setAccountSpace(account, id)
-            id
+            engine.makeSpace(firstName, name, icon, color, moving)
         } ?: return@launch
         reloadAccounts()
         if (switches) switchSpaceNow(id) else spaceAccountsChanged(before)
@@ -238,7 +246,7 @@ fun AppModel.setSpaceColor(spaceId: String, color: String?) {
 
 /**
  * Deletes a Space, once confirmed: its accounts go to the first Space left (no mail is
- * touched), and down to one there are no Spaces. The Space shown, deleted, gives way to the
+ * touched), and with the last one there are no Spaces. The Space shown, deleted, gives way to the
  * first, which opens as a Space does. Disk.
  */
 fun AppModel.removeSpace(spaceId: String) {

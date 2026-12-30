@@ -45,7 +45,6 @@
     <string name="delete_folder">Delete folder</string>
     <string name="delete_label_gmail">The label is removed from Gmail. The mail it was on stays where it is.</string>
     <string name="delete_label_jmap">The label is removed from your mail server. The mail it was on stays where it is.</string>
-    <string name="delete_folder_server">The folder is removed from your mail server. The mail it was on stays where it is.</string>
 
     <!-- 06 · Mailboxes' labels (iOS: MailboxesView, LabelTreeRow) -->
     <string name="label_edit_ellipsis">Edit…</string>

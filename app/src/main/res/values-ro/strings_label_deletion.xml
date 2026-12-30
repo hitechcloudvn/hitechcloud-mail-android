@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">Este un dosar de pe serverul acestui cont: se șterge împreună cu mesajele din el.</string>
+    <string name="delete_folder_and_mail">Șterge dosarul și mesajele</string>
+    <string name="folder_deleted_with_mail">Dosar șters.</string>
+    <string name="delete_tag_server">Marcajul este eliminat de pe mesaje, pe serverul de e‑mail. Mesajele rămân unde sunt.</string>
+    <string name="delete_tag">Șterge marcajul</string>
+    <string name="tag_deleted">Marcaj șters.</string>
+    <string name="delete_label_proton">Eticheta este eliminată din Proton Mail. Mesajele care o aveau rămân unde sunt.</string>
+    <string name="delete_folder_proton">Dosarul este eliminat din Proton Mail. Mesajele din el rămân în „Toate mesajele”.</string>
+</resources>

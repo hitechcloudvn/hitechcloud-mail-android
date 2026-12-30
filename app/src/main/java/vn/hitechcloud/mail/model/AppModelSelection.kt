@@ -1,5 +1,6 @@
 package vn.hitechcloud.mail.model
 
+import kotlinx.coroutines.delay
 import vn.hitechcloud.mail.core.ThreadRow
 import kotlinx.coroutines.flow.update
 
@@ -14,10 +15,14 @@ const val SELECT_ALL_MOST = 2000
 /** Selecting in the list [key]. */
 fun AppState.isSelecting(key: ListingKey?): Boolean = key != null && selection?.key == key
 
-/** The threads a list shows, in its order, each with its thread: the Inbox's as its filter lets through. */
+/**
+ * The threads a list shows, in its order, each with its thread: the Inbox's as its filter lets
+ * through. Grouped ones are picked inside their group, not from the list.
+ */
 fun AppState.selectableThreads(key: ListingKey): List<Pair<ThreadKey, ThreadRow>> {
-    val threads = listings[key]?.threads.orEmpty()
-    val shown = if (key == inboxKey) inboxFilter.apply(threads) else threads
+    val sender = selection?.takeIf { it.key == key }?.sender
+    val shown = if (sender != null) members(sender, key, openGroupRows)
+    else entries(key).filterIsInstance<ListEntry.Conversation>().map { it.thread }
     return shown.map { ThreadKey(it.accountId ?: key.accountId, it.id) to it }
 }
 
@@ -47,9 +52,9 @@ val AppState.bulkOptions: BulkOptions?
         return BulkOptions.of(actsAs(selection.key), selectedThreads, { id -> account(id)?.kind?.hasLabels }, isShared = shared)
     }
 
-/** Starts selecting in [key], with [thread] picked (a row's Select). */
-fun AppModel.beginSelecting(key: ListingKey, thread: ThreadKey? = null) {
-    _state.update { it.copy(selection = ThreadSelection(key, setOfNotNull(thread), thread)) }
+/** Starts selecting in [key], or in its open group of [sender], with [thread] picked (a row's Select). */
+fun AppModel.beginSelecting(key: ListingKey, thread: ThreadKey? = null, sender: String? = null) {
+    _state.update { it.copy(selection = ThreadSelection(key, setOfNotNull(thread), thread, sender)) }
 }
 
 /** Cancel, Escape, or an action taken: nothing is picked any more. */
@@ -92,17 +97,48 @@ fun AppModel.deselectAll() = _state.update { state ->
  * Cancel). Network.
  */
 suspend fun AppModel.selectAll() {
-    val key = _state.value.selection?.key ?: return
+    val selection = _state.value.selection ?: return
+    val key = selection.key
     var picked = pickAll(key)
+    if (selection.sender != null) return selectAllOfSender(SenderGroupRef(key, selection.sender), picked)
+    val asked = mutableSetOf(_state.value.listings[key]?.nextPage)
     while (picked < SELECT_ALL_MOST && _state.value.listings[key]?.nextPage != null) {
+        val loaded = _state.value.listings[key]?.threads.orEmpty().size
+        // Mail in groups, or hidden by the Unread filter, is not picked: as much of it is
+        // loaded as may be picked, no more.
+        if (loaded >= SELECT_ALL_MOST) break
         loadMoreListing(key)
         // Changed meanwhile: what the person did since wins.
         val now = _state.value.selection
         if (now?.key != key || now.ids.size != picked) return
-        val before = picked
         picked = pickAll(key)
-        // Nothing more came (offline, or the page failed): stop rather than ask again.
-        if (picked == before) break
+        // No mail and no new page (offline, or it failed): stop rather than ask again. A page
+        // may add no row to pick, all of it in groups.
+        val listing = _state.value.listings[key]
+        val isNewPage = listing?.nextPage?.let(asked::add) == true
+        if (listing?.threads.orEmpty().size <= loaded && !isNewPage) break
+    }
+    if (picked >= SELECT_ALL_MOST) show(Toast(Toast.What.SelectedFirst(SELECT_ALL_MOST)))
+}
+
+/** Select all in an open group: the sender's older mail loads, up to [SELECT_ALL_MOST]. */
+private suspend fun AppModel.selectAllOfSender(ref: SenderGroupRef, first: Int) {
+    var picked = first
+    fun changed(): Boolean {
+        val now = _state.value.selection
+        return now?.key != ref.key || now.sender != ref.sender || now.ids.size != picked
+    }
+    while (picked < SELECT_ALL_MOST && _state.value.hasOlderMail(ref)) {
+        // A page the list is already loading comes first.
+        while (!changed() && _state.value.groupSearches[ref]?.isLoading == true) delay(50)
+        if (changed()) return
+        wakeOlderMail(ref)
+        val asked = _state.value.groupSearches[ref]?.ask
+        loadOlderMail(ref)
+        if (changed()) return
+        picked = pickAll(ref.key)
+        // The page failed: stop rather than ask again.
+        if (_state.value.groupSearches[ref]?.ask == asked) break
     }
     if (picked >= SELECT_ALL_MOST) show(Toast(Toast.What.SelectedFirst(SELECT_ALL_MOST)))
 }

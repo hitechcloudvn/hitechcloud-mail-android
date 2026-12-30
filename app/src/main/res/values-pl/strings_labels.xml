@@ -44,7 +44,6 @@
     <string name="delete_folder">Usuń folder</string>
     <string name="delete_label_gmail">Etykieta zostanie usunięta z Gmaila. Poczta, na której była, zostanie tam, gdzie jest.</string>
     <string name="delete_label_jmap">Etykieta zostanie usunięta z twojego serwera poczty. Poczta, na której była, zostanie tam, gdzie jest.</string>
-    <string name="delete_folder_server">Folder zostanie usunięty z twojego serwera poczty. Poczta, która w nim była, zostanie tam, gdzie jest.</string>
     <string name="label_edit_ellipsis">Edytuj…</string>
     <string name="new_label_inside">Nowa etykieta w środku…</string>
     <string name="new_folder_inside">Nowy folder w środku…</string>

@@ -110,6 +110,7 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
                 isOffline = if (page.failedAccounts == 0u) false else state.isOffline,
             )
         }
+        forgetFoundMail(key)
         askAttachmentFlags(key)
         if (mailbox.isInboxLike) inboxRefreshed(key, answers)
     } finally {

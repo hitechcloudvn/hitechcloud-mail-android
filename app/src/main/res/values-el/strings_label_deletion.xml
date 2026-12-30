@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">Είναι φάκελος στον διακομιστή αυτού του λογαριασμού: διαγράφεται μαζί με τα μηνύματα που περιέχει.</string>
+    <string name="delete_folder_and_mail">Διαγραφή φακέλου και μηνυμάτων</string>
+    <string name="folder_deleted_with_mail">Ο φάκελος διαγράφηκε.</string>
+    <string name="delete_tag_server">Η σήμανση αφαιρείται από τα μηνύματα στον διακομιστή αλληλογραφίας σας. Τα μηνύματα μένουν εκεί που είναι.</string>
+    <string name="delete_tag">Διαγραφή σήμανσης</string>
+    <string name="tag_deleted">Η σήμανση διαγράφηκε.</string>
+    <string name="delete_label_proton">Η ετικέτα αφαιρείται από το Proton Mail. Τα μηνύματα που την είχαν μένουν εκεί που είναι.</string>
+    <string name="delete_folder_proton">Ο φάκελος αφαιρείται από το Proton Mail. Τα μηνύματα που περιέχει μένουν στα «Όλα τα μηνύματα».</string>
+</resources>

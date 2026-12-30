@@ -40,7 +40,6 @@
     <string name="delete_folder">Fshi dosjen</string>
     <string name="delete_label_gmail">Etiketa hiqet nga Gmail. Posta ku ishte mbetet ku është.</string>
     <string name="delete_label_jmap">Etiketa hiqet nga serveri juaj i postës. Posta ku ishte mbetet ku është.</string>
-    <string name="delete_folder_server">Dosja hiqet nga serveri juaj i postës. Posta që ishte në të mbetet ku është.</string>
     <string name="label_edit_ellipsis">Redakto…</string>
     <string name="new_label_inside">Etiketë e re brenda…</string>
     <string name="new_folder_inside">Dosje e re brenda…</string>

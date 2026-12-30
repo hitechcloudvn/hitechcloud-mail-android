@@ -81,6 +81,7 @@ import vn.hitechcloud.mail.model.ThreadKey
 import vn.hitechcloud.mail.model.addAccount
 import vn.hitechcloud.mail.model.answerSender
 import vn.hitechcloud.mail.model.cancelToast
+import vn.hitechcloud.mail.model.closeSenderGroup
 import vn.hitechcloud.mail.model.endRelatedSearch
 import vn.hitechcloud.mail.model.isSelecting
 import vn.hitechcloud.mail.model.listShown
@@ -167,6 +168,7 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
         val notified = state.notifications.notifiedThread ?: return@LaunchedEffect
         tab = AppTab.Inbox
         gatekeeper = null
+        state.openGroup?.let { model.closeSenderGroup(it.key) }
         selection = notified
         model.notifiedThreadShown()
     }

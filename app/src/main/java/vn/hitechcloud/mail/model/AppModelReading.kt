@@ -164,7 +164,15 @@ fun AppModel.keepUnread(key: ThreadKey) {
 suspend fun AppModel.loadMessages(key: ThreadKey) {
     val host = host ?: return
     if (_state.value.thread(key) == null) return
-    _state.update { it.copy(unreadable = it.unreadable - key, unreadableReasons = it.unreadableReasons - key) }
+    _state.update { state ->
+        // An open group's older one stays, also once the group is closed and forgotten.
+        val older = if (state.opened[key] == null) state.foundCopies(key).values.firstOrNull() else null
+        state.copy(
+            unreadable = state.unreadable - key,
+            unreadableReasons = state.unreadableReasons - key,
+            opened = if (older == null) state.opened else state.opened + (key to OpenedThread(older)),
+        )
+    }
     // One already read stays as it is: a message's own is not kept, so offline it is still here.
     if (key.isMessage && _state.value.opened[key]?.messages?.isNotEmpty() == true) return
     val work: (MailEngine) -> MailThread = { it.threadOf(key) }
@@ -385,6 +393,8 @@ data class Removal(
     val places: List<Place>,
     /** It waited for an answer in Gatekeeper: back, it does again once looked up. */
     val waited: Boolean = false,
+    /** The groups whose search had it. */
+    val found: Map<SenderGroupRef, ThreadRow> = emptyMap(),
 ) {
     data class Place(val listing: ListingKey, val index: Int, val row: ThreadRow)
 }
@@ -411,9 +421,11 @@ fun AppState.canReportSpam(key: ThreadKey): Boolean {
 internal fun ThreadRow.isThread(key: ThreadKey, listing: ListingKey?): Boolean =
     id == key.threadId && (accountId ?: listing?.accountId) == key.accountId
 
-/** The listings that have the thread. */
-internal fun AppState.listingsOf(key: ThreadKey): List<ListingKey> =
-    listings.filter { (listing, value) -> value.threads.any { it.isThread(key, listing) } }.map { it.key }
+/** The lists the thread is shown in: those that have it, and those where a sender's group found it. */
+internal fun AppState.listingsOf(key: ThreadKey): List<ListingKey> {
+    val listed = listings.filter { (listing, value) -> value.threads.any { it.isThread(key, listing) } }.keys
+    return (listed + foundCopies(key).keys.map { it.key }).toList()
+}
 
 /** Whether the thread is listed in an inbox (its account's, a split category, or every account's). */
 fun AppState.isListedInInbox(key: ThreadKey): Boolean = listingsOf(key).any { actsAs(it).isInboxLike }
@@ -456,11 +468,13 @@ suspend fun AppModel.moveToInbox(key: ThreadKey): Removal? {
         else -> ThreadAction.MOVE_TO_INBOX
     }
     val leaves = from.takeIf { it == Mailbox.Trash || it == Mailbox.Spam || it == Mailbox.Done }
+    fun isLeft(listing: ListingKey) = listing.accountId == key.accountId && state.actsAs(listing) == leaves
     val places = state.listings.mapNotNull { (listing, value) ->
-        if (listing.accountId != key.accountId || state.actsAs(listing) != leaves) return@mapNotNull null
+        if (!isLeft(listing)) return@mapNotNull null
         val index = value.threads.indexOfFirst { it.isThread(key, listing) }
         if (index < 0) null else Removal.Place(listing, index, value.threads[index])
     }
+    val found = state.foundCopies(key).filterKeys { isLeft(it.key) }
     val before = state.listings
     // Back in the inbox: no longer kept out of it, only out of where it now left.
     forgetLeft(key)
@@ -470,11 +484,11 @@ suspend fun AppModel.moveToInbox(key: ThreadKey): Removal? {
             listings + (place.listing to listing.copy(threads = listing.threads.filterNot { it.isThread(key, place.listing) }))
         })
     }
-    noteLeft(key, places.map { it.listing })
+    noteLeft(key, places.map { it.listing } + leaveFound(setOf(key), ::isLeft)[key].orEmpty())
     val outcome = engine(key.accountId, report = true) { it.moveToInbox(key.accountId, key.threadId, from) }
     when (outcome) {
         null -> {
-            _state.update { it.copy(listings = before) }
+            _state.update { it.givingBack(key, found).copy(listings = before) }
             forgetLeft(key)
             return null
         }
@@ -484,7 +498,7 @@ suspend fun AppModel.moveToInbox(key: ThreadKey): Removal? {
     }
     if (outcome == ActionOutcome.DONE) loadCachedCounts(key.accountId)
     val inverse = functions.undoAction(action) ?: return null
-    val removal = Removal(key, inverse, places)
+    val removal = Removal(key, inverse, places, found = found)
     show(Toast(if (from == Mailbox.Trash) Toast.What.Restored else Toast.What.MovedToInbox)) { undo(removal) }
     return removal
 }
@@ -499,9 +513,10 @@ private suspend fun AppModel.removeUndoably(key: ThreadKey, action: ThreadAction
         if (index < 0) null else Removal.Place(listing, index, value.threads[index])
     }
     val waited = _state.value.waitingRow(key) != null
+    val found = _state.value.foundCopies(key)
     act(key, action, removes = true) ?: return null
     val inverse = functions.undoAction(action) ?: return null
-    val removal = Removal(key, inverse, places, waited)
+    val removal = Removal(key, inverse, places, waited, found)
     show(Toast(what)) { undo(removal) }
     return removal
 }
@@ -514,7 +529,7 @@ suspend fun AppModel.undo(removal: Removal) {
     // Back where it was: no longer kept out of there, whatever the inverse is (AppModelLeft).
     forgetLeft(removal.key)
     _state.update { state ->
-        state.copy(listings = removal.places.fold(state.listings) { listings, place ->
+        state.givingBack(removal.key, removal.found).copy(listings = removal.places.fold(state.listings) { listings, place ->
             val listing = listings[place.listing] ?: return@fold listings
             if (listing.threads.any { it.isThread(removal.key, place.listing) }) return@fold listings
             val threads = listing.threads.toMutableList().apply { add(minOf(place.index, size), place.row) }

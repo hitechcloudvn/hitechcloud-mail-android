@@ -27,6 +27,7 @@ import vn.hitechcloud.mail.core.DraftState
 import vn.hitechcloud.mail.core.FilterProblem
 import vn.hitechcloud.mail.core.FolderRole
 import vn.hitechcloud.mail.core.FoundPerson
+import vn.hitechcloud.mail.core.GroupOptions
 import vn.hitechcloud.mail.core.ImageKind
 import vn.hitechcloud.mail.core.InboxCategories
 import vn.hitechcloud.mail.core.InboxCategory
@@ -67,6 +68,7 @@ import vn.hitechcloud.mail.core.ScheduledSend
 import vn.hitechcloud.mail.core.SecurityCertificate
 import vn.hitechcloud.mail.core.SecurityScheme
 import vn.hitechcloud.mail.core.SendOutcome
+import vn.hitechcloud.mail.core.SenderGroup
 import vn.hitechcloud.mail.core.SenderPicture
 import vn.hitechcloud.mail.core.SenderPictureRequest
 import vn.hitechcloud.mail.core.SentCopy
@@ -133,8 +135,8 @@ class SampleEngine(
     private var firstSyncEnds: Long? = null
     private var accounts: List<Account> = accounts
     private val ids = accounts.map { it.id }.toSet()
-    /** The inboxes' threads. */
-    private val items = items.toMutableList()
+    /** The inboxes' threads, with more from Stripe when the demo starts with mail grouped. */
+    private val items = (items + if (preferences.groupBySender && items.isNotEmpty()) SampleData.groupedMail() else emptyList()).toMutableList()
     /** Threads outside the inboxes (Drafts, Sent, Done, Trash, Spam), each in its mailbox. */
     private val filed = SampleData.filed().filter { it.item.account.id in ids }.toMutableList()
     /** The first mail of the people who wait in Gatekeeper, out of every list. */
@@ -197,9 +199,9 @@ class SampleEngine(
 
     override fun spaceDefaultAccount(): String? = synchronized(lock) { spaceKeeper.defaultAccount(accounts.filter { !it.off }) }
 
-    override fun addSpace(firstName: String, name: String, icon: String?, color: String?): String {
+    override fun makeSpace(firstName: String, name: String, icon: String?, color: String?, accountIds: List<String>): String {
         val hexes = palette().map { it.hex }.toSet()
-        return synchronized(lock) { spaceKeeper.add(firstName, name, icon, color, hexes, accounts.map { it.id }) }
+        return synchronized(lock) { spaceKeeper.make(firstName, name, icon, color, accountIds, hexes, accounts) }
     }
 
     override fun updateSpace(spaceId: String, name: String, icon: String?, color: String?) {
@@ -584,7 +586,9 @@ class SampleEngine(
 
     override fun refreshMailbox(accountId: String, mailbox: Mailbox): ThreadPage {
         if (mailbox.isInboxLike) syncFirst(listOf(accountId))
-        return ThreadPage(cachedThreads(accountId, mailbox), null)
+        // While mail is grouped a sample inbox leaves a page unloaded, so a group's count ends in "+".
+        val more = mailbox.isInboxLike && synchronized(lock) { preferences.groupBySender }
+        return ThreadPage(cachedThreads(accountId, mailbox), if (more) OLDER_PAGE else null)
     }
 
     /**
@@ -601,7 +605,45 @@ class SampleEngine(
         synchronized(lock) { synced += accountIds }
     }
 
-    override fun loadMore(accountId: String, mailbox: Mailbox, page: String) = ThreadPage(emptyList(), null)
+    override fun loadMore(accountId: String, mailbox: Mailbox, page: String) =
+        ThreadPage(emptyList(), page.takeIf { it == OLDER_PAGE })
+
+    // Group mail by sender: a conversation with one other address shares a row with the rest
+    // of theirs, and each such sender has two older ones on the server.
+
+    override fun senderGroups(accountId: String?, mailbox: Mailbox, options: GroupOptions, rows: List<ThreadRow>): List<SenderGroup> {
+        if (mailbox in ungrouped) return emptyList()
+        return rows
+            .filterNot { (options.unreadOnly && !it.unread) || (options.starredApart && it.starred) }
+            .map { it.copy(accountId = it.accountId ?: accountId) }
+            .groupBy(::other)
+            .mapNotNull { (sender, threads) ->
+                if (sender == null || threads.size < 2) null else SenderGroup(sender, threads.sortedByDescending { it.timestampMs })
+            }
+    }
+
+    override fun senderThreads(accountId: String, mailbox: Mailbox, address: String, unreadOnly: Boolean, page: String?): ThreadPage {
+        if (offline) throw MailError.Offline
+        val listed = cachedThreads(accountId, mailbox).filter { other(it) == address }
+        val newest = listed.firstOrNull()
+        if (unreadOnly || newest == null) return ThreadPage(listed.filter { it.unread }, null)
+        val older = listOf("Your monthly statement", "A change to your payout schedule").mapIndexed { index, subject ->
+            val number = index + 1
+            newest.copy(
+                id = "${newest.id}-older$number", subject = subject,
+                timestampMs = listed.last().timestampMs - number * 8 * 86_400_000L, unread = false, starred = false,
+            )
+        }
+        return ThreadPage(older, null)
+    }
+
+    /** The one address other than the user's own a row is with. */
+    private fun other(row: ThreadRow): String? {
+        val mine = SampleData.accounts.flatMap { account -> listOf(account.email) + account.aliases.map { it.address } }
+            .map { it.lowercase() }.toSet()
+        val addresses = (row.senders + row.recipients).map { it.address } + listOfNotNull(row.senderAddress)
+        return (addresses.map { it.lowercase() }.toSet() - mine).singleOrNull()
+    }
 
     /** The sample rows already say. */
     override fun attachmentFlags(accountId: String, mailbox: Mailbox, threadIds: List<String>, newestMs: Long): List<Boolean?> =
@@ -1509,6 +1551,12 @@ class SampleEngine(
         val functions: EngineFunctions = object : EngineFunctions by EngineFunctions.Live {
             override fun fetchRemoteImage(url: String): ByteArray = SampleFiles.picture()
         }
+
+        /** The page a sample inbox leaves unloaded while mail is grouped. */
+        private const val OLDER_PAGE = "older"
+
+        /** The mailboxes whose mail is never grouped. */
+        private val ungrouped = setOf(Mailbox.Sent, Mailbox.Drafts, Mailbox.Snoozed, Mailbox.Reminders, Mailbox.Starred)
 
         private const val UNKNOWN_ACCOUNT = "There is no such account here."
         private const val NO_SIGN_IN = "The sample mail has no sign-in."

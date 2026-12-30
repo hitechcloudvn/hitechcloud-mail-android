@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="group_mail_by_sender">Levelek csoportosítása feladó szerint</string>
+    <string name="group_mail_by_sender_footnote">Az egy személlyel vagy szolgáltatással folytatott beszélgetések egy sorba kerülnek.</string>
+    <string name="group_or_more">%d vagy több</string>
+    <string name="group_named_or_more">%1$s, %2$d vagy több</string>
+    <string name="group_opens_list">Listát nyit meg</string>
+    <plurals name="group_done_title">
+        <item quantity="other">%d beszélgetés késznek jelölése?</item>
+    </plurals>
+    <plurals name="group_trash_title">
+        <item quantity="other">%d beszélgetés áthelyezése a Kukába?</item>
+    </plurals>
+    <plurals name="group_delete_title">
+        <item quantity="one">Végleg törli a(z) %d beszélgetést? Ez nem vonható vissza.</item>
+        <item quantity="other">Végleg törli a(z) %d beszélgetést? Ez nem vonható vissza.</item>
+    </plurals>
+    <plurals name="group_starred">
+        <item quantity="other">Csillagozott: %d.</item>
+    </plurals>
+    <string name="group_older_stay">A feladóval folytatott régebbi beszélgetések maradnak.</string>
+</resources>

@@ -40,7 +40,6 @@
     <string name="delete_folder">Ordner löschen</string>
     <string name="delete_label_gmail">Das Label wird aus Gmail entfernt. Die E-Mails damit bleiben, wo sie sind.</string>
     <string name="delete_label_jmap">Das Label wird von deinem Mailserver entfernt. Die E-Mails damit bleiben, wo sie sind.</string>
-    <string name="delete_folder_server">Der Ordner wird von deinem Mailserver entfernt. Die E-Mails darin bleiben, wo sie sind.</string>
     <string name="label_edit_ellipsis">Bearbeiten …</string>
     <string name="new_label_inside">Neues Label darin …</string>
     <string name="new_folder_inside">Neuer Ordner darin …</string>

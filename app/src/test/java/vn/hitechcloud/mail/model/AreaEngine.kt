@@ -32,6 +32,8 @@ class AreaEngine(val base: FakeEngine) : MailEngine by base {
     val unsearchable = mutableSetOf<String>()
     /** Calls that throw once, by name. */
     private val failing = mutableMapOf<String, HiTechCloudMailException>()
+    /** Called as a call throws what [fail] set (a test acting meanwhile). */
+    var onFail: (() -> Unit)? = null
 
     fun fail(method: String, error: HiTechCloudMailException) {
         failing[method] = error
@@ -39,7 +41,7 @@ class AreaEngine(val base: FakeEngine) : MailEngine by base {
 
     private fun record(call: String, method: String) {
         base.calls += call
-        failing.remove(method)?.let { throw it }
+        failing.remove(method)?.let { onFail?.invoke(); throw it }
     }
 
     private fun list(accountId: String) = labelLists.getOrPut(accountId) { mutableListOf(Label("L1", "Travel")) }

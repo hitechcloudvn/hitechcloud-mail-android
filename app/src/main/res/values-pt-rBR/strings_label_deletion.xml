@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What deleting a label, a tag or a folder does to the mail in it (LabelDeletion). -->
+<resources>
+    <string name="delete_folder_with_mail">É uma pasta no servidor desta conta: ela é excluída com os e‑mails que contém.</string>
+    <string name="delete_folder_and_mail">Excluir pasta e e‑mails</string>
+    <string name="folder_deleted_with_mail">Pasta excluída.</string>
+    <string name="delete_tag_server">A etiqueta é removida dos e‑mails no seu servidor de e‑mail. Os e‑mails ficam onde estão.</string>
+    <string name="delete_tag">Excluir etiqueta</string>
+    <string name="tag_deleted">Etiqueta excluída.</string>
+    <string name="delete_label_proton">O marcador é removido do Proton Mail. Os e‑mails que o tinham ficam onde estão.</string>
+    <string name="delete_folder_proton">A pasta é removida do Proton Mail. Os e‑mails nela ficam em “Todos os e‑mails”.</string>
+</resources>
