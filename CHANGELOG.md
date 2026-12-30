@@ -4,6 +4,11 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.1.5-hitechcloud.1] - 2026-12-30
+
+### Fixed
+- **Adding Gmail or Outlook reads in your language.** What it says under each of them on Add another inbox was in English in every language but Vietnamese.
+
 ## [0.1.4-hitechcloud.1] - 2026-12-30
 
 ### New
