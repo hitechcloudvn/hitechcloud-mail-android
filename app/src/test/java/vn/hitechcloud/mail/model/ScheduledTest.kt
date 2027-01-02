@@ -42,7 +42,7 @@ class ScheduledTest {
     private val draft = DraftMessage(
         "d1", "t1", "ana@example.com", "", "", "Lunch", "Friday?", "> When?", "<div>Friday?</div>",
         listOf(AttachmentInfo("m1", "p1", "a.pdf", "application/pdf", 9u)), ReplyRef("t0", "<m0@example.com>", emptyList()),
-        Person("Sales", "sales@example.com"), protection,
+        Person("Sales", "sales@example.com"), protection, urgent = true,
     )
 
     private suspend fun TestScope.scheduled(atMs: Long = now + 60_000): Pair<AppModel, ComposeEngine> {
@@ -89,6 +89,7 @@ class ScheduledTest {
             val kept = engine.queued.single().second
             assertEquals("Friday?\n\n> When?" to draft.html, kept.body to kept.html)
             assertEquals(listOf(draft.attachments, draft.reply, draft.from, protection), listOf(kept.kept, kept.reply, kept.from, kept.protection))
+            assertTrue(kept.urgent)
             assertTrue(engine.sentDue.isEmpty())
         }
     }

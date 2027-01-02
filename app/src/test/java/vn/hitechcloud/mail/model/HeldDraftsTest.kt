@@ -265,6 +265,7 @@ class HeldDraftsTest {
             protection = encrypted
             defaultsOf = "g1"
             wantsKey = false
+            urgent = true
         }
         assertTrue(store().keep(HeldDraft.of(composer, "one")))
         val back = store().load().drafts.single().composer(null, model.functions)
@@ -272,6 +273,7 @@ class HeldDraftsTest {
         assertEquals(listOf("a.bin", "b"), back.files.map { it.name })
         assertArrayEquals(byteArrayOf(1, 0, 2), back.files[0].bytes)
         assertTrue(back.files[1].isOwnKey)
+        assertTrue(back.urgent)
         assertEquals(composer.kind to composer.replyHome, back.kind to back.replyHome)
         assertEquals(listOf("d1", "g1", false, "one"), listOf(back.draftId, back.defaultsOf, back.wantsKey, back.heldAs))
         assertTrue(back.isDirty)

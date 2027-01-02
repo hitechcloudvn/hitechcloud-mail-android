@@ -134,4 +134,8 @@
     <string name="held_send_title">Uma mensagem agendada não foi enviada</string>
     <string name="held_send_body">Abra o HiTechCloud Mail para ver o motivo.</string>
     <string name="held_send_unreadable">O HiTechCloud Mail não consegue ler o rascunho neste telemóvel.</string>
+    <string name="high_importance">Importância alta</string>
+    <string name="message_has_no_subject">Esta mensagem não tem assunto.</string>
+    <string name="add_a_subject">Adicionar um assunto</string>
+    <string name="send_anyway">Enviar mesmo assim</string>
 </resources>

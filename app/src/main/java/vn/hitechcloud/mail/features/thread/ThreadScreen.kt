@@ -76,6 +76,7 @@ import vn.hitechcloud.mail.design.LoadingLines
 import vn.hitechcloud.mail.design.HiTechCloudMailIcon
 import vn.hitechcloud.mail.design.HiTechCloudMailTextStyle
 import vn.hitechcloud.mail.design.HiTechCloudMailTheme
+import vn.hitechcloud.mail.design.UrgentMark
 import vn.hitechcloud.mail.design.engineColor
 import vn.hitechcloud.mail.design.text
 import vn.hitechcloud.mail.engine.MailError
@@ -345,6 +346,7 @@ fun ThreadScreen(
                 if (row == null) return@Column
                 if (asked != null && onAnswer != null) GatekeeperQuestion(asked.waitingName, onAnswer)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (row.urgent) UrgentMark(Modifier.padding(top = 12.dp), size = 20.dp)
                     Text(
                         subject,
                         style = HiTechCloudMailTextStyle.Subject.style,

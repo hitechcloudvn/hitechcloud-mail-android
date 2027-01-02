@@ -134,4 +134,8 @@
     <string name="held_send_title">Un messaggio programmato non è stato inviato</string>
     <string name="held_send_body">Apri HiTechCloud Mail per sapere perché.</string>
     <string name="held_send_unreadable">HiTechCloud Mail non riesce a leggere la sua bozza su questo telefono.</string>
+    <string name="high_importance">Priorità alta</string>
+    <string name="message_has_no_subject">Questo messaggio non ha un oggetto.</string>
+    <string name="add_a_subject">Aggiungi un oggetto</string>
+    <string name="send_anyway">Invia comunque</string>
 </resources>

@@ -111,6 +111,35 @@ class ComposeTest {
         assertNull(composer.outgoing.from)
     }
 
+    @Test fun highImportanceIsSavedAndComesBackWithTheDraft() = runTest {
+        val (model) = started()
+        model.startCompose()
+        val composer = model.state.value.composer!!
+        assertFalse(composer.outgoing.urgent)
+        val edits = composer.edits
+        model.setUrgent(true, composer)
+        assertTrue(composer.outgoing.urgent)
+        // A change like any other: the draft is saved again.
+        assertEquals(edits + 1, composer.edits)
+        model.setUrgent(true, composer)
+        assertEquals(edits + 1, composer.edits)
+        val draft = DraftMessage("d3", "", "a@b.co", "", "", "Hi", "x", null, "<div>x</div>", emptyList(), null, null, urgent = true)
+        assertTrue(Composer.draft(draft, "g1", functions).outgoing.urgent)
+        assertFalse(Composer.draft(draft.copy(urgent = false), "g1", functions).outgoing.urgent)
+    }
+
+    @Test fun onlyAMessageThatAnswersNothingAsksForASubject() {
+        val composer = composer()
+        assertTrue(composer.asksForSubject)
+        composer.subject = "  "
+        assertTrue(composer.asksForSubject)
+        composer.subject = "Lunch"
+        assertFalse(composer.asksForSubject)
+        composer.subject = ""
+        composer.reply = ReplyRef("t1", "<m1@example.com>", emptyList())
+        assertFalse(composer.asksForSubject)
+    }
+
     // Addresses
 
     @Test fun aCommaOrSemicolonFinishesAnAddress() {

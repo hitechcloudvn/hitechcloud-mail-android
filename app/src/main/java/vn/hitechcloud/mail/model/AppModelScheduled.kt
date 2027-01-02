@@ -273,7 +273,7 @@ private val DraftMessage.asKept: OutgoingMessage
     get() = OutgoingMessage(
         to = to, cc = cc, bcc = bcc, subject = subject,
         body = quoted?.let { "$body\n\n$it" } ?: body,
-        html = html, files = emptyList(), kept = attachments, reply = reply, from = from, protection = protection,
+        html = html, files = emptyList(), kept = attachments, reply = reply, from = from, protection = protection, urgent = urgent,
     )
 
 // A scheduled draft opened and sent from Compose

@@ -127,4 +127,8 @@
     <string name="held_send_title">Ένα προγραμματισμένο μήνυμα δεν στάλθηκε</string>
     <string name="held_send_body">Ανοίξτε το HiTechCloud Mail για να δείτε γιατί.</string>
     <string name="held_send_unreadable">Το HiTechCloud Mail δεν μπορεί να διαβάσει το πρόχειρό του σε αυτό το τηλέφωνο.</string>
+    <string name="high_importance">Υψηλή σπουδαιότητα</string>
+    <string name="message_has_no_subject">Αυτό το μήνυμα δεν έχει θέμα.</string>
+    <string name="add_a_subject">Προσθήκη θέματος</string>
+    <string name="send_anyway">Αποστολή ούτως ή άλλως</string>
 </resources>

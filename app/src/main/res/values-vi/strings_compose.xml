@@ -119,4 +119,8 @@
     <string name="held_send_title">Có thư hẹn giờ chưa được gửi</string>
     <string name="held_send_body">Mở HiTechCloud Mail để xem lý do.</string>
     <string name="held_send_unreadable">HiTechCloud Mail không đọc được bản nháp của thư trên điện thoại này.</string>
+    <string name="high_importance">Mức quan trọng cao</string>
+    <string name="message_has_no_subject">Thư này chưa có tiêu đề.</string>
+    <string name="add_a_subject">Thêm tiêu đề</string>
+    <string name="send_anyway">Vẫn gửi</string>
 </resources>

@@ -143,4 +143,8 @@
     <string name="held_send_title">Zaplanowana wiadomość nie została wysłana</string>
     <string name="held_send_body">Otwórz HiTechCloud Mail, by poznać powód.</string>
     <string name="held_send_unreadable">HiTechCloud Mail nie może odczytać jej szkicu na tym telefonie.</string>
+    <string name="high_importance">Wysoka ważność</string>
+    <string name="message_has_no_subject">Ta wiadomość nie ma tematu.</string>
+    <string name="add_a_subject">Dodaj temat</string>
+    <string name="send_anyway">Wyślij mimo to</string>
 </resources>

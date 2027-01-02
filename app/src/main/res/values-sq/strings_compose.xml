@@ -127,4 +127,8 @@
     <string name="held_send_title">Një mesazh i planifikuar nuk u dërgua</string>
     <string name="held_send_body">Hapni HiTechCloud Mail për të parë pse.</string>
     <string name="held_send_unreadable">HiTechCloud Mail nuk mund ta lexojë draftin e tij në këtë telefon.</string>
+    <string name="high_importance">Rëndësi e lartë</string>
+    <string name="message_has_no_subject">Ky mesazh nuk ka subjekt.</string>
+    <string name="add_a_subject">Shto një subjekt</string>
+    <string name="send_anyway">Dërgo gjithsesi</string>
 </resources>

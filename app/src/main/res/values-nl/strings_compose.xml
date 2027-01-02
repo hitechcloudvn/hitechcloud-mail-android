@@ -127,4 +127,8 @@
     <string name="held_send_title">Een gepland bericht is niet verzonden</string>
     <string name="held_send_body">Open HiTechCloud Mail om te zien waarom.</string>
     <string name="held_send_unreadable">HiTechCloud Mail kan het concept op deze telefoon niet lezen.</string>
+    <string name="high_importance">Hoge urgentie</string>
+    <string name="message_has_no_subject">Dit bericht heeft geen onderwerp.</string>
+    <string name="add_a_subject">Onderwerp toevoegen</string>
+    <string name="send_anyway">Toch verzenden</string>
 </resources>

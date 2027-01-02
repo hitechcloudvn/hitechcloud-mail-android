@@ -127,4 +127,8 @@
     <string name="held_send_title">Eine geplante Nachricht wurde nicht gesendet</string>
     <string name="held_send_body">Öffne HiTechCloud Mail, um den Grund zu sehen.</string>
     <string name="held_send_unreadable">HiTechCloud Mail kann ihren Entwurf auf diesem Smartphone nicht lesen.</string>
+    <string name="high_importance">Hohe Wichtigkeit</string>
+    <string name="message_has_no_subject">Diese Nachricht hat keinen Betreff.</string>
+    <string name="add_a_subject">Betreff hinzufügen</string>
+    <string name="send_anyway">Trotzdem senden</string>
 </resources>
