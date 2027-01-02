@@ -3,7 +3,7 @@
 # HiTechCloud Mail (added by HiTechCloud; not in upstream Nimbra).
 # /hitechcloud:keep
 #
-# A tag like v0.1.0-hitechcloud.1 builds the release APK and publishes a GitHub Release
+# A tag like v1.1.0 (v0.1.8-hitechcloud.1 before 1.1.0) builds the release APK and publishes a GitHub Release
 # with it. The release carries:
 #   hitechcloud-mail-android-<version>.apk               signed with HiTechCloud's own key,
 #                                                        when the ANDROID_KEYSTORE_BASE64,
@@ -18,7 +18,7 @@ name: Release
 
 on:
   push:
-    tags: ["v*-hitechcloud.*"]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+", "v*-hitechcloud.*"]
 
 permissions:
   contents: write
@@ -47,6 +47,14 @@ jobs:
         run: |
           grep -Eq '^hitechcloudmail\.core\.sha256=[0-9a-f]{64}$' gradle.properties \
             || { echo "::error::gradle.properties has no core checksum: a release uses a core release."; exit 1; }
+
+      - name: The tag is the app's version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          name="$(sed -nE 's/^ *versionName = "([^"]+)"$/\1/p' app/build.gradle.kts)"
+          [ "$TAG" = "v$name" ] \
+            || { echo "::error::The tag is $TAG but app/build.gradle.kts has versionName $name."; exit 1; }
 
       - name: Test and build the release APK
         run: ./gradlew testDebugUnitTest assembleDebug assembleRelease
@@ -121,5 +129,8 @@ jobs:
           them on on its server; until then, add those accounts with IMAP/SMTP and an app
           password. Push (Firebase) and usage counts are off in this build.
           EOF
+          # A version with a suffix is a pre-release; 1.1.0 is a release like any other.
+          prerelease=()
+          [[ "$VERSION" != *-* ]] || prerelease=(--prerelease)
           gh release create "$TAG" out/*.apk out/SHA256SUMS.txt --title "HiTechCloud Mail for Android $VERSION" \
-            --notes-file notes.md --prerelease --verify-tag
+            --notes-file notes.md --verify-tag ${prerelease[@]+"${prerelease[@]}"}
