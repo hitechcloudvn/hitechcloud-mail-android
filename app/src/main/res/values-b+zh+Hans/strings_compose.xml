@@ -119,4 +119,8 @@
     <string name="held_send_title">一封定时邮件未发送</string>
     <string name="held_send_body">打开 HiTechCloud Mail 查看原因。</string>
     <string name="held_send_unreadable">HiTechCloud Mail 无法在此手机上读取其草稿。</string>
+    <string name="high_importance">高重要性</string>
+    <string name="message_has_no_subject">这封邮件没有主题。</string>
+    <string name="add_a_subject">添加主题</string>
+    <string name="send_anyway">仍然发送</string>
 </resources>

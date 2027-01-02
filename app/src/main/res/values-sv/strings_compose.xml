@@ -127,4 +127,8 @@
     <string name="held_send_title">Ett schemalagt meddelande skickades inte</string>
     <string name="held_send_body">Öppna HiTechCloud Mail för att se varför.</string>
     <string name="held_send_unreadable">HiTechCloud Mail kan inte läsa utkastet på den här telefonen.</string>
+    <string name="high_importance">Hög prioritet</string>
+    <string name="message_has_no_subject">Det här meddelandet har inget ämne.</string>
+    <string name="add_a_subject">Lägg till ett ämne</string>
+    <string name="send_anyway">Skicka ändå</string>
 </resources>

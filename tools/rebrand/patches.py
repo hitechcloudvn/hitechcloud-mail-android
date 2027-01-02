@@ -161,10 +161,12 @@ def desktop(root: Path):
 # --------------------------------------------------------------------------------------
 # hitechcloud-mail-android (from nimbra-mail/android)
 
-ANDROID_CORE_VERSION = "0.1.143-hitechcloud.1"
+# The app's own version: raise it here and in app/build.gradle.kts, with versionCode.
+ANDROID_APP_VERSION = "1.1.0"
+ANDROID_CORE_VERSION = "0.1.149-hitechcloud.1"
 # HiTechCloudMailCoreAndroid.zip of that release (hitechcloud-mail-desktop-core): set by
 # hand after the core release, as upstream does. Empty: CI builds the engine from core's main.
-ANDROID_CORE_SHA256 = "42bb706bca1184af520c2bedad2d5627b7e86e13f8b04b223a89758298c5d094"
+ANDROID_CORE_SHA256 = "b9354d74274b6972dcb744d5e9935a46438e892b377afd07f76e68409248bc14"
 
 README_BANNER = """<!-- hitechcloud:keep -->
 > **HiTechCloud Mail for Android** is a modified version of
@@ -188,9 +190,9 @@ def android(root: Path):
     else:
         edit(root, "gradle.properties", r"^hitechcloudmail\.core\.sha256=.*$",
              "hitechcloudmail.core.sha256=", regex=True)
-    # The version: upstream's, with HiTechCloud's release number.
-    edit(root, "app/build.gradle.kts", r'^(\s*versionName = )"(\d+\.\d+\.\d+)"$',
-         r'\1"\2-hitechcloud.1"', regex=True, optional=True)
+    # The version: HiTechCloud's own since 1.1.0 (upstream's with "-hitechcloud.N" before it).
+    edit(root, "app/build.gradle.kts", r'^(\s*versionName = )"[^"]*"$',
+         rf'\g<1>"{ANDROID_APP_VERSION}"', regex=True)
     # Who reviews: HiTechCloud's maintainer, not upstream's.
     edit(root, ".github/CODEOWNERS", "* @luangjokaj", "* @thanhan92f1")
     # Upstream's showcase picture shows its own logo and name: dropped.

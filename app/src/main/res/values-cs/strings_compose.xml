@@ -143,4 +143,8 @@
     <string name="held_send_title">Naplánovaná zpráva nebyla odeslána</string>
     <string name="held_send_body">Důvod zjistíte v Nimbře.</string>
     <string name="held_send_unreadable">HiTechCloud Mail nemůže na tomto telefonu přečíst její koncept.</string>
+    <string name="high_importance">Vysoká důležitost</string>
+    <string name="message_has_no_subject">Tato zpráva nemá předmět.</string>
+    <string name="add_a_subject">Přidat předmět</string>
+    <string name="send_anyway">Přesto odeslat</string>
 </resources>

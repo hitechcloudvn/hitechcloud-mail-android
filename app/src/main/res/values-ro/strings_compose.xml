@@ -135,4 +135,8 @@
     <string name="held_send_title">Un mesaj programat nu a fost trimis</string>
     <string name="held_send_body">Deschide HiTechCloud Mail ca să vezi de ce.</string>
     <string name="held_send_unreadable">HiTechCloud Mail nu poate citi ciorna lui pe acest telefon.</string>
+    <string name="high_importance">Importanță mare</string>
+    <string name="message_has_no_subject">Acest mesaj nu are subiect.</string>
+    <string name="add_a_subject">Adăugați un subiect</string>
+    <string name="send_anyway">Trimite oricum</string>
 </resources>

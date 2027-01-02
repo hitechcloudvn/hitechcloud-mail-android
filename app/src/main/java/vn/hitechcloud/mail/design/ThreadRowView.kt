@@ -114,6 +114,9 @@ data class RowPill(val name: String, val dot: Color, val icon: HiTechCloudMailIc
  * colour: a bar down the row's left edge, its whole height, so one account's rows read as
  * one bar (iOS: ThreadRow's accountStripe).
  *
+ * A conversation whose latest message came marked as of high importance has a red "!" before
+ * its subject ([UrgentMark]).
+ *
  * An unread row is in heavier type, its time in the accent. A tap on the avatar runs
  * [onAvatarClick] (it picks the thread), and [onStar] puts the star at the row's end; both are
  * among [actions] for TalkBack, as Select and Star.
@@ -243,6 +246,7 @@ fun ThreadRowView(
                 }
                 if (LocalSubjectOwnLine.current) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (row.urgent) UrgentMark()
                         Text(
                             row.subject.ifEmpty { stringResource(R.string.no_subject) },
                             style = HiTechCloudMailTextStyle.SubheadMedium.style.weighted(row.unread),
@@ -258,6 +262,7 @@ fun ThreadRowView(
                     Text(snippet, style = HiTechCloudMailTextStyle.Subhead.style, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(end = starRoom))
                 } else {
                     Row(Modifier.padding(end = starRoom), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (row.urgent) UrgentMark()
                         Text(
                             row.subject.ifEmpty { stringResource(R.string.no_subject) },
                             style = HiTechCloudMailTextStyle.SubheadMedium.style.weighted(row.unread),
@@ -289,6 +294,13 @@ fun ThreadRowView(
             }
         }
     }
+}
+
+/** The red "!" before a subject: the sender marked the message as of high importance. */
+@Composable
+internal fun UrgentMark(modifier: Modifier = Modifier, size: Dp = 14.dp) {
+    val label = stringResource(R.string.high_importance)
+    Icon(HiTechCloudMailIcon.Urgent, modifier.clearAndSetSemantics { this.text = AnnotatedString(label) }, size = size, tint = HiTechCloudMailTheme.colors.accentRose)
 }
 
 /** A row's words: heavier while the thread is unread. */

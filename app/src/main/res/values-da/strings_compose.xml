@@ -127,4 +127,8 @@
     <string name="held_send_title">En planlagt besked blev ikke sendt</string>
     <string name="held_send_body">Åbn HiTechCloud Mail for at se hvorfor.</string>
     <string name="held_send_unreadable">HiTechCloud Mail kan ikke læse kladden på denne telefon.</string>
+    <string name="high_importance">Høj prioritet</string>
+    <string name="message_has_no_subject">Denne besked har intet emne.</string>
+    <string name="add_a_subject">Tilføj et emne</string>
+    <string name="send_anyway">Send alligevel</string>
 </resources>

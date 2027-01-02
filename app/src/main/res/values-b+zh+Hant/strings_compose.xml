@@ -119,4 +119,8 @@
     <string name="held_send_title">一封排程郵件未傳送</string>
     <string name="held_send_body">開啟 HiTechCloud Mail 查看原因。</string>
     <string name="held_send_unreadable">HiTechCloud Mail 無法在這部手機上讀取其草稿。</string>
+    <string name="high_importance">高重要性</string>
+    <string name="message_has_no_subject">這封郵件沒有主旨。</string>
+    <string name="add_a_subject">加入主旨</string>
+    <string name="send_anyway">仍要傳送</string>
 </resources>

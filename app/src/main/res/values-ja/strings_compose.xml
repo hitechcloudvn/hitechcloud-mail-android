@@ -119,4 +119,8 @@
     <string name="held_send_title">送信予定のメッセージが送信されませんでした</string>
     <string name="held_send_body">HiTechCloud Mailを開いて理由を確認してください。</string>
     <string name="held_send_unreadable">このスマートフォンでは HiTechCloud Mail が下書きを読み取れません。</string>
+    <string name="high_importance">重要度: 高</string>
+    <string name="message_has_no_subject">このメッセージには件名がありません。</string>
+    <string name="add_a_subject">件名を追加</string>
+    <string name="send_anyway">このまま送信</string>
 </resources>

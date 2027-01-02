@@ -127,4 +127,8 @@
     <string name="held_send_title">Ajastettua viestiä ei lähetetty</string>
     <string name="held_send_body">Avaa HiTechCloud Mail nähdäksesi syyn.</string>
     <string name="held_send_unreadable">HiTechCloud Mail ei pysty lukemaan sen luonnosta tällä puhelimella.</string>
+    <string name="high_importance">Tärkeä</string>
+    <string name="message_has_no_subject">Tällä viestillä ei ole aihetta.</string>
+    <string name="add_a_subject">Lisää aihe</string>
+    <string name="send_anyway">Lähetä silti</string>
 </resources>

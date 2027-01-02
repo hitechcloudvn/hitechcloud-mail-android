@@ -143,4 +143,8 @@
     <string name="held_send_title">Запланированное письмо не отправлено</string>
     <string name="held_send_body">Откройте HiTechCloud Mail, чтобы узнать причину.</string>
     <string name="held_send_unreadable">HiTechCloud Mail не может прочитать его черновик на этом телефоне.</string>
+    <string name="high_importance">Высокая важность</string>
+    <string name="message_has_no_subject">У этого письма нет темы.</string>
+    <string name="add_a_subject">Добавить тему</string>
+    <string name="send_anyway">Всё равно отправить</string>
 </resources>

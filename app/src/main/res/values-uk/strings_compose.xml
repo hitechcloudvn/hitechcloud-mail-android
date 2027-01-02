@@ -143,4 +143,8 @@
     <string name="held_send_title">Запланований лист не надіслано</string>
     <string name="held_send_body">Відкрийте HiTechCloud Mail, щоб дізнатися чому.</string>
     <string name="held_send_unreadable">HiTechCloud Mail не може прочитати його чернетку на цьому телефоні.</string>
+    <string name="high_importance">Висока важливість</string>
+    <string name="message_has_no_subject">Цей лист не має теми.</string>
+    <string name="add_a_subject">Додати тему</string>
+    <string name="send_anyway">Усе одно надіслати</string>
 </resources>

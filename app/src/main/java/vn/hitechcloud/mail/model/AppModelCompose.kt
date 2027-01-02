@@ -268,6 +268,13 @@ fun AppModel.followDraft(saved: SavedDraft, composer: Composer) {
     composer.listedAs = thread
 }
 
+/** Marks the message as of high importance, or no longer; its draft is saved again so. */
+fun AppModel.setUrgent(urgent: Boolean, composer: Composer) {
+    if (composer.urgent == urgent) return
+    composer.urgent = urgent
+    composerChanged(composer)
+}
+
 // From and the signature
 
 /**

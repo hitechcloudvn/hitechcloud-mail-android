@@ -1164,7 +1164,7 @@ class SampleEngine(
         return DraftMessage(
             id = threadId, threadId = threadId, to = message.to, cc = message.cc, bcc = message.bcc, subject = message.subject,
             body = message.body, quoted = start?.quoted, html = message.html, attachments = message.kept, reply = message.reply,
-            from = message.from,
+            from = message.from, urgent = message.urgent,
         )
     }
 

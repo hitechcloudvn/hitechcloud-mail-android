@@ -109,6 +109,7 @@ import vn.hitechcloud.mail.design.HiTechCloudMailTheme
 import vn.hitechcloud.mail.design.NoticeRow
 import vn.hitechcloud.mail.design.RowDivider
 import vn.hitechcloud.mail.design.ToastView
+import vn.hitechcloud.mail.design.UrgentMark
 import vn.hitechcloud.mail.design.text
 import vn.hitechcloud.mail.features.inbox.CheckedItem
 import vn.hitechcloud.mail.features.templates.RenameTemplateSheet
@@ -141,6 +142,7 @@ import vn.hitechcloud.mail.model.setAttachesKey
 import vn.hitechcloud.mail.model.setFrom
 import vn.hitechcloud.mail.model.setProtection
 import vn.hitechcloud.mail.model.setSignature
+import vn.hitechcloud.mail.model.setUrgent
 import vn.hitechcloud.mail.model.showTemplates
 import vn.hitechcloud.mail.model.signatureShown
 import vn.hitechcloud.mail.model.signatures
@@ -212,6 +214,14 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
     fun Rect.inSpace() = translate(-origin)
     var signatureSpot by remember { mutableStateOf(Rect.Zero) }
     val fieldFrames = remember { mutableStateMapOf<Composer.Field, Rect>() }
+
+    /** What goes once the person says to send it without a subject (Send, or Send later at its time). */
+    var withoutSubject by remember { mutableStateOf<(() -> Unit)?>(null) }
+
+    /** Runs [go], asking first when the message has no subject. */
+    fun askingForSubject(go: () -> Unit) {
+        if (composer.asksForSubject) withoutSubject = go else go()
+    }
 
     /** Work that outlives the screen (sending, scheduling, a change of From). */
     fun later(block: suspend () -> Unit) {
@@ -335,7 +345,7 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                     (event.key == Key.Enter || event.key == Key.NumPadEnter) && (event.isCtrlPressed || event.isMetaPressed) -> {
                         if (!composer.isSending) {
                             focusManager.clearFocus()
-                            later { model.send(composer) }
+                            askingForSubject { later { model.send(composer) } }
                         }
                         true
                     }
@@ -378,9 +388,10 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                         editor.blur()
                         isSchedulingLater = true
                     },
+                    setUrgent = { model.setUrgent(it, composer) },
                 ) {
                     focusManager.clearFocus()
-                    later { model.send(composer) }
+                    askingForSubject { later { model.send(composer) } }
                 }
                 // The address rows over the message. They scroll on their own once they would
                 // leave the message too little room (ComposeWritingLayout), as with the keyboard up
@@ -675,7 +686,24 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
             functions = model.functions,
             times = remember { model.sendLaterTimes },
             onDismiss = { isSchedulingLater = false },
-            schedule = { at -> later { model.scheduleSend(composer, at) } },
+            schedule = { at -> askingForSubject { later { model.scheduleSend(composer, at) } } },
+        )
+    }
+    withoutSubject?.let { send ->
+        NoSubjectDialog(
+            add = {
+                withoutSubject = null
+                scope.launch {
+                    // Once the dialog has gone.
+                    delay(16)
+                    subjectFocus.requestFocus()
+                }
+            },
+            sendAnyway = {
+                withoutSubject = null
+                send()
+            },
+            cancel = { withoutSubject = null },
         )
     }
 }
@@ -702,7 +730,7 @@ private fun ComposeToast(said: ComposeSaid?, modifier: Modifier = Modifier) {
     }
 }
 
-/** Close, the title, Attach, Send (a spinner while it is being sent), and More: Templates and Send later. */
+/** Close, the title, Attach, Send (a spinner while it is being sent), and More: Templates, Send later and High importance. */
 @Composable
 private fun Header(
     composer: Composer,
@@ -711,6 +739,7 @@ private fun Header(
     attachFiles: () -> Unit,
     templates: () -> Unit,
     sendLater: () -> Unit,
+    setUrgent: (Boolean) -> Unit,
     onSend: () -> Unit,
 ) {
     val colors = HiTechCloudMailTheme.colors
@@ -743,6 +772,7 @@ private fun Header(
         BarMenu(HiTechCloudMailIcon.More, stringResource(R.string.more)) { pick ->
             MenuItem(stringResource(R.string.template_title), HiTechCloudMailIcon.FileText) { pick(templates) }
             MenuItem(stringResource(R.string.send_later), HiTechCloudMailIcon.Clock) { pick(sendLater) }
+            CheckedItem(stringResource(R.string.high_importance), checked = composer.urgent, icon = HiTechCloudMailIcon.Urgent) { pick { setUrgent(!composer.urgent) } }
         }
     }
 }
@@ -787,6 +817,8 @@ private fun SubjectField(composer: Composer, focus: FocusRequester, onChange: ()
     val label = stringResource(R.string.compose_subject)
     Box(modifier) {
     ComposeField(label, tap = { focus.requestFocus() }) {
+        // Marked in More: the same red "!" the recipient's list may show.
+        if (composer.urgent) UrgentMark(Modifier.padding(top = 2.dp), size = 16.dp)
         BasicTextField(
             value = composer.subject,
             onValueChange = {
@@ -879,6 +911,28 @@ private fun SignatureAnchor(
             )
         }
     }
+}
+
+/** Send, or a time in Send later, on a message with no subject: add one, send it as it is, or go on writing. */
+@Composable
+private fun NoSubjectDialog(add: () -> Unit, sendAnyway: () -> Unit, cancel: () -> Unit) {
+    val colors = HiTechCloudMailTheme.colors
+    AlertDialog(
+        onDismissRequest = cancel,
+        containerColor = colors.surfaceRaised,
+        titleContentColor = colors.textPrimary,
+        title = { Text(stringResource(R.string.message_has_no_subject), style = HiTechCloudMailTextStyle.Headline.style) },
+        confirmButton = {
+            TextButton(onClick = add) {
+                Text(stringResource(R.string.add_a_subject), style = HiTechCloudMailTextStyle.BodyMedium.style, color = colors.accent)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = sendAnyway) {
+                Text(stringResource(R.string.send_anyway), style = HiTechCloudMailTextStyle.Body.style, color = colors.accent)
+            }
+        },
+    )
 }
 
 /** Closing a new message with something in it: keep it as a draft, delete it, or go on writing. */

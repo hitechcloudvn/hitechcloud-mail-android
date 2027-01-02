@@ -127,4 +127,8 @@
     <string name="held_send_title">Zamanlanmış bir ileti gönderilmedi</string>
     <string name="held_send_body">Nedenini görmek için HiTechCloud Mail’yı açın.</string>
     <string name="held_send_unreadable">HiTechCloud Mail bu telefonda taslağını okuyamıyor.</string>
+    <string name="high_importance">Yüksek önem düzeyi</string>
+    <string name="message_has_no_subject">Bu iletinin konusu yok.</string>
+    <string name="add_a_subject">Konu ekle</string>
+    <string name="send_anyway">Yine de gönder</string>
 </resources>

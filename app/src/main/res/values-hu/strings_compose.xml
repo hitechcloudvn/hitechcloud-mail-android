@@ -127,4 +127,8 @@
     <string name="held_send_title">Egy ütemezett üzenet nem lett elküldve</string>
     <string name="held_send_body">Nyisd meg a HiTechCloud Mail az okért.</string>
     <string name="held_send_unreadable">A HiTechCloud Mail nem tudja elolvasni a piszkozatát ezen a telefonon.</string>
+    <string name="high_importance">Magas fontosság</string>
+    <string name="message_has_no_subject">Ennek az üzenetnek nincs tárgya.</string>
+    <string name="add_a_subject">Tárgy hozzáadása</string>
+    <string name="send_anyway">Küldés mégis</string>
 </resources>

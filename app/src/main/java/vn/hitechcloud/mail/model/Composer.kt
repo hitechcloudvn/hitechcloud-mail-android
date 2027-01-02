@@ -114,6 +114,11 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     /** Why its last save failed, or was not tried; null once saved. What it says is only here until then. */
     internal var saveRefused: MailError? = null
     var subject by mutableStateOf("")
+    /** Of high importance, which the recipient's mail app marks. Saved with the draft ([AppModel.setUrgent]). */
+    var urgent by mutableStateOf(false)
+        internal set
+    /** Send asks first about a message with no subject, as on the Mac; an answer goes without. */
+    val asksForSubject: Boolean get() = reply == null && subject.isBlank()
     /** What was written, as the editor's HTML (a `<div>` per line, as on the Mac). */
     var written by mutableStateOf("")
     /** What was written, as text. */
@@ -357,6 +362,7 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
                 reply = reply,
                 from = alias?.let { Person(it.name, it.address) },
                 protection = protection,
+                urgent = urgent,
             )
         }
 
@@ -376,6 +382,7 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
             composer.bcc = Recipients.chips(draft.bcc, isAddress)
             composer.showsCcBcc = composer.cc.isNotEmpty() || composer.bcc.isNotEmpty()
             composer.subject = draft.subject
+            composer.urgent = draft.urgent
             val html = draft.html ?: functions.textToHtml(draft.body)
             val quote = if (draft.quoted != null) functions.draftParts(html) else null
             val parts = if (quote != null) {

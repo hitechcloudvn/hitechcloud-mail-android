@@ -97,8 +97,8 @@ android {
         // Android 10: android.net.DnsResolver, which discovery's MX lookups go through.
         minSdk = 29
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.1.8-hitechcloud.1"
+        versionCode = 10
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // The engine is built for phones and for the emulator on Intel and CI.
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
@@ -134,6 +134,11 @@ android {
         disable += "InvalidFragmentVersionForActivityResult"
         // A call above minSdk crashes on older Android: fail the build (lintVitalRelease).
         fatal += "NewApi"
+    }
+
+    lint {
+        // HiTechCloud Mail: MainActivity is a ComponentActivity, not a FragmentActivity.
+        disable += "InvalidFragmentVersionForActivityResult"
     }
 
     buildFeatures {
@@ -268,6 +273,10 @@ dependencies {
     implementation(libs.androidx.work.runtime)
     // Push: FCM's data messages wake the app to check (no analytics, auto-init off).
     implementation(libs.firebase.messaging)
+    constraints {
+        // Play services bring Fragment 1.1.0, too old for the permission prompts' result API.
+        implementation(libs.androidx.fragment)
+    }
     // A foldable's hinge (book and tabletop postures) for the two-column layout.
     implementation(libs.androidx.window)
     implementation(platform(libs.compose.bom))

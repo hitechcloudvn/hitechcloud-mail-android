@@ -152,4 +152,11 @@
     <string name="held_send_title">A scheduled message was not sent</string>
     <string name="held_send_body">Open HiTechCloud Mail to see why.</string>
     <string name="held_send_unreadable">HiTechCloud Mail can’t read its draft on this phone.</string>
+
+    <!-- In Compose’s More, checked once on: marks the message as important for its recipients. Read out for the red “!” on a message that came so -->
+    <string name="high_importance">High importance</string>
+    <!-- Asked when a message with no subject is about to go, with the two buttons under it -->
+    <string name="message_has_no_subject">This message has no subject.</string>
+    <string name="add_a_subject">Add a subject</string>
+    <string name="send_anyway">Send anyway</string>
 </resources>

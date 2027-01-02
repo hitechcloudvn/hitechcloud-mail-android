@@ -61,6 +61,11 @@ can be made again after an upstream merge.
 2. **The phone's layout.** One list with a search bar and a drawer (`app/PhoneRoot.kt`) in place
    of the tab bar and the folding Spaces bar; tablets and foldables keep theirs. The rows, the
    conversation's bars, selecting and the composer's bar changed with it.
+3. Merged nimbra-mail/android up to commit `c301a55` (2026-12-31): a suggested person is never shown
+   under someone else's address. It needs HiTechCloud's core `0.1.149-hitechcloud.1`.
+4. Took these pull requests, still open upstream: #67 (groups of mail stay right as filters, inboxes
+   and accounts change), #71 (a list item's text beside its bullet) and #73 (release builds pass lint).
+   When upstream merges them, its version wins.
 
 ## 0.1.8-hitechcloud.1
 

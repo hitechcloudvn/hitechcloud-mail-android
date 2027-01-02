@@ -235,10 +235,11 @@ private fun InboxFilter.label(): Int = when (this) {
 
 /** A menu's choice, checked when it is the one on (a state for TalkBack too). */
 @Composable
-fun CheckedItem(text: String, checked: Boolean, onClick: () -> Unit) {
+fun CheckedItem(text: String, checked: Boolean, icon: HiTechCloudMailIcon? = null, onClick: () -> Unit) {
     DropdownMenuItem(
         text = { Text(text, style = HiTechCloudMailTextStyle.Body.style) },
         onClick = onClick,
+        leadingIcon = icon?.let { { Icon(it, size = 20.dp, tint = HiTechCloudMailTheme.colors.textPrimary) } },
         trailingIcon = if (checked) {
             { Icon(HiTechCloudMailIcon.Check, size = 18.dp, tint = HiTechCloudMailTheme.colors.accent) }
         } else {

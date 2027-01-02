@@ -101,6 +101,7 @@ enum class HiTechCloudMailIcon(@DrawableRes val drawable: Int) {
     Up(R.drawable.ic_up),
     UpDown(R.drawable.ic_updown),
     Upload(R.drawable.ic_upload),
+    Urgent(R.drawable.ic_urgent),
     User(R.drawable.ic_user),
     Users(R.drawable.ic_users),
     Zap(R.drawable.ic_zap),

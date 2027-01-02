@@ -64,6 +64,8 @@ class HeldDraft(
     val scheduledAt: Long? = null,
     val isOffSchedule: Boolean = false,
     val listedRecipients: Set<String> = emptySet(),
+    /** False too for one kept before HiTechCloud Mail 1.1.0. */
+    val urgent: Boolean = false,
 ) {
     @Serializable
     class Signature(val id: String?, val html: String, val saved: String?)
@@ -98,6 +100,7 @@ class HeldDraft(
         composer.typingBcc = typingBcc
         composer.showsCcBcc = !composer.ccAndBccAreEmpty
         composer.subject = subject
+        composer.urgent = urgent
         composer.written = written
         composer.text = text
         composer.signature = signature?.let { Composer.Signature(it.id, it.html, it.saved) }
@@ -154,6 +157,7 @@ class HeldDraft(
                 scheduledAt = composer.scheduledAt,
                 isOffSchedule = composer.isOffSchedule,
                 listedRecipients = composer.listedRecipients,
+                urgent = composer.urgent,
                 protection = composer.protection?.let { Protection(it.sign, it.encrypt, it.scheme == SecurityScheme.SMIME) },
                 hasDefaults = composer.defaultsOf == composer.from,
                 wantsKey = composer.wantsKey,
