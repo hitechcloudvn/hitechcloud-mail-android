@@ -50,12 +50,14 @@ import vn.hitechcloud.mail.model.ThreadGroup
 import vn.hitechcloud.mail.model.actsAs
 import vn.hitechcloud.mail.model.beginSelecting
 import vn.hitechcloud.mail.model.closeSenderGroup
+import vn.hitechcloud.mail.model.followOlderMail
 import vn.hitechcloud.mail.model.groupPerson
 import vn.hitechcloud.mail.model.hasOlderMail
 import vn.hitechcloud.mail.model.isSelecting
 import vn.hitechcloud.mail.model.keepGroupRows
 import vn.hitechcloud.mail.model.labelColor
 import vn.hitechcloud.mail.model.labelNames
+import vn.hitechcloud.mail.model.leavesWhenEmpty
 import vn.hitechcloud.mail.model.loadOlderMail
 import vn.hitechcloud.mail.model.members
 import vn.hitechcloud.mail.model.sharedFolder
@@ -83,20 +85,20 @@ fun SenderGroupScreen(
     val listed = state.members(ref.sender, key, state.openGroupRows)
     val more = state.hasOlderMail(ref)
     val search = state.groupSearches[ref]
-    // Offline, or every account resting: nothing more is coming by itself.
-    val stalled = search != null && !search.isLoading && search.next == null
+    val leaves = state.leavesWhenEmpty(ref)
     var hasListed by remember(ref) { mutableStateOf(false) }
     SideEffect {
         model.keepGroupRows(ref, listed)
         if (listed.isNotEmpty()) hasListed = true
     }
-    LaunchedEffect(listed.isEmpty(), more, stalled, hasListed) {
-        if (hasListed && listed.isEmpty() && (!more || stalled)) model.closeSenderGroup(key)
+    LaunchedEffect(listed.isEmpty(), leaves, hasListed) {
+        if (hasListed && listed.isEmpty() && leaves) model.closeSenderGroup(key)
     }
     BackHandler { model.closeSenderGroup(key) }
     val selecting = swipes.selecting
     SelectsThreads(state, key, selecting)
     val list = rememberLazyListState()
+    LaunchedEffect(ref) { model.followOlderMail(ref) }
     // A scroll with the end showing asks again what rested.
     LaunchedEffect(ref) {
         snapshotFlow { list.isScrollInProgress && list.layoutInfo.visibleItemsInfo.any { it.key == END } }
